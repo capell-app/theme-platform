@@ -33,9 +33,9 @@ Evidence: [`src/PlatformThemeServiceProvider.php`](src/PlatformThemeServiceProvi
 
 Screenshot contract: `docs/screenshots.json`.
 
-![Platform Homepage](docs/screenshots/platform-homepage.png)
+![Platform Homepage](docs/screenshots/platform-homepage.webp)
 
-![Platform Landing page](docs/screenshots/platform-landing.png)
+![Platform Landing page](docs/screenshots/platform-landing.webp)
 
 Desktop, tablet, and mobile variants remain defined in the screenshot contract; this list groups them by workflow.
 

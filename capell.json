@@ -135,22 +135,22 @@
         "description": "Platform provides a distinct theme definition, demo command, marketplace metadata, and public-safe Blade views for product-led SaaS, workflow platforms, technical operations tools, AI-assisted work products, and security-conscious teams that need inboxes, issues, roadmaps, reviews, automation, activity, integrations, customer proof, and security modules.",
         "screenshots": [
             {
-                "path": "docs/screenshots/platform-homepage.png",
+                "path": "docs/screenshots/platform-homepage.webp",
                 "alt": "Platform homepage preview",
                 "caption": "Platform Homepage"
             },
             {
-                "path": "docs/screenshots/platform-landing.png",
+                "path": "docs/screenshots/platform-landing.webp",
                 "alt": "Platform landing page preview",
                 "caption": "Platform Landing page"
             },
             {
-                "path": "docs/screenshots/platform-listing.png",
+                "path": "docs/screenshots/platform-listing.webp",
                 "alt": "Platform list page preview",
                 "caption": "Platform List page"
             },
             {
-                "path": "docs/screenshots/platform-search.png",
+                "path": "docs/screenshots/platform-search.webp",
                 "alt": "Platform search results preview",
                 "caption": "Platform Search results"
             }

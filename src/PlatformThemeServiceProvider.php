@@ -44,7 +44,7 @@ final class PlatformThemeServiceProvider extends ServiceProvider
             name: 'Platform',
             description: 'Near-black surfaces, refined borders, and product-UI shells for SaaS that works after dark. Roadmaps, changelogs, and security proof — all glowing quietly.',
             package: self::$packageName,
-            previewImage: '/vendor/capell/themes/platform.png',
+            previewImage: '/vendor/capell/themes/platform.webp',
             tags: ['Dark SaaS', 'Product System', 'Workflows', 'Automation', 'Security'],
             bestFit: ['Product-led SaaS', 'Workflow platforms', 'Technical operations tools', 'AI-assisted work products', 'Team planning systems'],
             includedSections: ['navigation', 'hero', 'system-hero', 'workflow-rails', 'agents-automation', 'planning-roadmap', 'changelog-integrations', 'security-proof', 'proof', 'content-listing', 'newsletter', 'cta', 'footer'],
@@ -53,7 +53,7 @@ final class PlatformThemeServiceProvider extends ServiceProvider
                     key: self::THEME_KEY,
                     name: 'Platform',
                     description: 'Platform visual preset for near-black surfaces, refined grey borders, soft functional glows, detailed product UI shells, inboxes, issues, roadmaps, reviews, automation, activity, planning, changelog, integrations, customer proof, and security.',
-                    previewImage: '/vendor/capell/themes/platform.png',
+                    previewImage: '/vendor/capell/themes/platform.webp',
                     values: [
                         'primaryColor' => '#6478ed',
                         'accentColor' => '#8b9cff',
@@ -79,7 +79,7 @@ final class PlatformThemeServiceProvider extends ServiceProvider
                     key: 'ember',
                     name: 'Ember',
                     description: 'Ember visual preset for warm charcoal surfaces, molten amber accents, and a denser, high-energy operations console for automation, incident response, and security workflows.',
-                    previewImage: '/vendor/capell/themes/platform.png',
+                    previewImage: '/vendor/capell/themes/platform.webp',
                     values: [
                         'primaryColor' => '#d96f3d',
                         'accentColor' => '#ff9d5c',

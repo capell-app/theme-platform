@@ -102,6 +102,10 @@ it('renders real header and footer chrome on the seeded homepage through the hea
 
     $html = $response->getContent();
 
+    if ($html === false) {
+        throw new RuntimeException('Expected the response to contain HTML.');
+    }
+
     expect($html)->toBeString();
 
     expect($html)
@@ -163,6 +167,10 @@ it('renders a complete contact journey with direct contact and query-free newsle
     $response->assertOk();
 
     $html = $response->getContent();
+
+    if ($html === false) {
+        throw new RuntimeException('Expected the response to contain HTML.');
+    }
 
     expect($html)->toBeString();
 
