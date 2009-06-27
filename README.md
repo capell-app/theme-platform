@@ -49,14 +49,54 @@ Desktop, tablet, and mobile variants remain defined in the screenshot contract; 
 
 ## Technical Shape
 
-- Service providers: `Capell\ThemePlatform\PlatformThemeServiceProvider`.
-- Actions: `InstallPlatformThemeDemoAction`.
-- Command signatures: `capell:theme-platform-demo`.
-- Console command classes: `DemoCommand`.
-- Manifest contributions: `admin-page: Capell\ThemePlatform\Manifest\ThemeManagementPageContribution`.
-- Health checks: `Capell\ThemePlatform\Health\ThemePlatformHealthCheck`.
-- Blade views: `packages/theme-platform/resources/views/footer.blade.php`, `packages/theme-platform/resources/views/header/index.blade.php`, `packages/theme-platform/resources/views/page.blade.php`, `packages/theme-platform/resources/views/sections/agents-automation.blade.php`, `packages/theme-platform/resources/views/sections/changelog-integrations.blade.php`, `packages/theme-platform/resources/views/sections/content-listing.blade.php`, `packages/theme-platform/resources/views/sections/cta.blade.php`, `packages/theme-platform/resources/views/sections/footer.blade.php`, `packages/theme-platform/resources/views/sections/hero.blade.php`, `packages/theme-platform/resources/views/sections/navigation.blade.php`, `packages/theme-platform/resources/views/sections/newsletter.blade.php`, `packages/theme-platform/resources/views/sections/planning-roadmap.blade.php`, `and 5 more`.
-- Cache tags: `theme-platform`.
+### Service providers
+
+- `Capell\ThemePlatform\PlatformThemeServiceProvider`
+
+### Actions
+
+- `InstallPlatformThemeDemoAction`
+
+### Command signatures
+
+- `capell:theme-platform-demo`
+
+### Console command classes
+
+- `DemoCommand`
+
+### Manifest contributions
+
+- `admin-page: Capell\ThemePlatform\Manifest\ThemeManagementPageContribution`
+
+### Health checks
+
+- `Capell\ThemePlatform\Health\ThemePlatformHealthCheck`
+
+### Blade views
+
+- `packages/theme-platform/resources/views/footer.blade.php`
+- `packages/theme-platform/resources/views/header/index.blade.php`
+- `packages/theme-platform/resources/views/page.blade.php`
+- `packages/theme-platform/resources/views/sections/agents-automation.blade.php`
+- `packages/theme-platform/resources/views/sections/changelog-integrations.blade.php`
+- `packages/theme-platform/resources/views/sections/content-listing.blade.php`
+- `packages/theme-platform/resources/views/sections/cta.blade.php`
+- `packages/theme-platform/resources/views/sections/footer.blade.php`
+- `packages/theme-platform/resources/views/sections/hero.blade.php`
+- `packages/theme-platform/resources/views/sections/navigation.blade.php`
+- `packages/theme-platform/resources/views/sections/newsletter.blade.php`
+- `packages/theme-platform/resources/views/sections/planning-roadmap.blade.php`
+- `packages/theme-platform/resources/views/sections/proof.blade.php`
+- `packages/theme-platform/resources/views/sections/security-proof.blade.php`
+- `packages/theme-platform/resources/views/sections/system-hero.blade.php`
+- `packages/theme-platform/resources/views/sections/workflow-rails.blade.php`
+- `packages/theme-platform/resources/views/widget/section.blade.php`
+
+### Cache tags
+
+- `theme-platform`
+
 
 ## Data Model
 
@@ -67,7 +107,7 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 - Required packages: `capell-app/core`, `capell-app/theme-foundation`, `capell-app/frontend`, `capell-app/layout-builder`.
 - Admin navigation: declares `admin-page: ThemeManagementPageContribution`; each Filament page or resource controls its own navigation visibility.
 - Admin/editor extensions: none declared.
-- Permissions: none declared in `capell.json`.
+- Permissions: no package permission declarations or Shield gates detected; host access rules still apply.
 - Public routes: none declared.
 - Database changes: no package migrations declared.
 - Config: no package config files.
@@ -92,7 +132,7 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 ## Quick Start
 
 1. Install the package: `composer require capell-app/theme-platform`.
-2. No package-specific setup command or migrations are declared.
+2. See it working: run `php artisan capell:theme-platform-demo`.
 3. Open `/theme-platform` and confirm the public output renders without admin state.
 
 ## Next Steps
