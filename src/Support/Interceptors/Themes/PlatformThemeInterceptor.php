@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capell\ThemeStudio\Platform\Support\Interceptors\Themes;
+namespace Capell\ThemePlatform\Support\Interceptors\Themes;
 
 use Capell\Core\Contracts\ModelInterceptors\ThemeInterceptorInterface;
 use Capell\Core\Models\Theme;
@@ -13,7 +13,7 @@ use Capell\Core\Models\Theme;
  * Registered scoped to `PlatformThemeServiceProvider::THEME_KEY` (see
  * `registerModelInterceptor(Theme::class, self::class, self::THEME_KEY)`),
  * so this only ever runs for a Theme whose `key` is `platform` — mirrors
- * `Capell\ThemeStudio\LiquidGlass\Support\Interceptors\Themes\LiquidGlassThemeInterceptor`
+ * `Capell\ThemeLiquidGlass\Support\Interceptors\Themes\LiquidGlassThemeInterceptor`
  * exactly. Both an unscoped `FoundationThemeInterceptor` and this scoped
  * interceptor run together for a Platform Theme, merged by
  * `HasModelInterceptors::mergeModelInterceptorData()`.

@@ -13,9 +13,9 @@ use Capell\FoundationTheme\Data\ThemeDemoInstallData;
 use Capell\FoundationTheme\Support\Demo\ThemeDemoPageInstaller;
 use Capell\LayoutBuilder\Models\Widget;
 use Capell\LayoutBuilder\Support\Creator\WidgetCreator;
-use Capell\ThemeStudio\Platform\Enums\WidgetComponentEnum;
-use Capell\ThemeStudio\Platform\PlatformThemeServiceProvider;
-use Capell\ThemeStudio\Platform\Support\Demo\PlatformDemoContent;
+use Capell\ThemePlatform\Enums\WidgetComponentEnum;
+use Capell\ThemePlatform\PlatformThemeServiceProvider;
+use Capell\ThemePlatform\Support\Demo\PlatformDemoContent;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\View;
 

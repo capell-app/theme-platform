@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Capell\ThemeStudio\Platform\Actions;
+namespace Capell\ThemePlatform\Actions;
 
 use Capell\FoundationTheme\Contracts\InstallsThemeDemo;
 use Capell\FoundationTheme\Data\ThemeDemoInstallData;
 use Capell\FoundationTheme\Support\Demo\ThemeDemoPageInstaller;
-use Capell\ThemeStudio\Platform\Support\Demo\PlatformDemoContent;
+use Capell\ThemePlatform\Support\Demo\PlatformDemoContent;
 use Lorisleiva\Actions\Concerns\AsObject;
 
 final class InstallPlatformThemeDemoAction implements InstallsThemeDemo

@@ -16,7 +16,7 @@ Status details:
 - Tier: premium
 - Bundle: themes
 - Composer package: `capell-app/theme-platform`
-- Namespace: `Capell\ThemeStudio\Platform`
+- Namespace: `Capell\ThemePlatform`
 - Theme key: `platform`
 
 ## Why It Matters
@@ -47,12 +47,12 @@ Screenshot contract: `docs/screenshots.json`.
 
 ## Technical Shape
 
-- Service providers: `Capell\ThemeStudio\Platform\PlatformThemeServiceProvider`.
+- Service providers: `Capell\ThemePlatform\PlatformThemeServiceProvider`.
 - Actions: `InstallPlatformThemeDemoAction`.
 - Command signatures: `capell:theme-platform-demo`.
 - Console command classes: `DemoCommand`.
-- Manifest contributions: `admin-page: Capell\ThemeStudio\Platform\Manifest\ThemeManagementPageContribution`.
-- Health checks: `Capell\ThemeStudio\Platform\Health\ThemePlatformHealthCheck`.
+- Manifest contributions: `admin-page: Capell\ThemePlatform\Manifest\ThemeManagementPageContribution`.
+- Health checks: `Capell\ThemePlatform\Health\ThemePlatformHealthCheck`.
 - Blade views: `packages/theme-platform/resources/views/livewire/page/page.blade.php`, `packages/theme-platform/resources/views/page.blade.php`, `packages/theme-platform/resources/views/sections/agents-automation.blade.php`, `packages/theme-platform/resources/views/sections/changelog-integrations.blade.php`, `packages/theme-platform/resources/views/sections/content-listing.blade.php`, `packages/theme-platform/resources/views/sections/cta.blade.php`, `packages/theme-platform/resources/views/sections/footer.blade.php`, `packages/theme-platform/resources/views/sections/hero.blade.php`, `packages/theme-platform/resources/views/sections/navigation.blade.php`, `packages/theme-platform/resources/views/sections/newsletter.blade.php`, `packages/theme-platform/resources/views/sections/planning-roadmap.blade.php`, `packages/theme-platform/resources/views/sections/proof.blade.php`, `and 3 more`.
 - Cache tags: `theme-platform`.
 

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Capell\ThemeStudio\Platform\Support\Demo;
+namespace Capell\ThemePlatform\Support\Demo;
 
 use Capell\Core\Enums\LayoutEnum;
 use Capell\Core\Enums\PageTypeEnum;
 use Capell\FoundationTheme\Contracts\ProvidesThemeDemoContent;
 use Capell\FoundationTheme\Support\Demo\ThemeDemoMedia;
 use Capell\FoundationTheme\Support\Demo\ThemeDemoPageDefinition;
-use Capell\ThemeStudio\Platform\Enums\WidgetComponentEnum;
-use Capell\ThemeStudio\Platform\PlatformThemeServiceProvider;
+use Capell\ThemePlatform\Enums\WidgetComponentEnum;
+use Capell\ThemePlatform\PlatformThemeServiceProvider;
 
 /**
  * Complete, vertical-authentic demo content for the Platform theme.

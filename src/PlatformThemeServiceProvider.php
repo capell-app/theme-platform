@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capell\ThemeStudio\Platform;
+namespace Capell\ThemePlatform;
 
 use Capell\Core\Data\RenderableDefinitionData;
 use Capell\Core\Data\VendorAssetData;
@@ -16,9 +16,9 @@ use Capell\Core\ThemeStudio\Data\ThemePresetData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
 use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
-use Capell\ThemeStudio\Platform\Console\Commands\DemoCommand;
-use Capell\ThemeStudio\Platform\Enums\WidgetComponentEnum;
-use Capell\ThemeStudio\Platform\Support\Interceptors\Themes\PlatformThemeInterceptor;
+use Capell\ThemePlatform\Console\Commands\DemoCommand;
+use Capell\ThemePlatform\Enums\WidgetComponentEnum;
+use Capell\ThemePlatform\Support\Interceptors\Themes\PlatformThemeInterceptor;
 use Illuminate\Support\ServiceProvider;
 use Override;
 

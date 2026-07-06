@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Capell\ThemeStudio\Platform\Enums;
+namespace Capell\ThemePlatform\Enums;
 
-use Capell\ThemeStudio\Platform\PlatformThemeServiceProvider;
+use Capell\ThemePlatform\PlatformThemeServiceProvider;
 
 /**
  * Platform's own bespoke layout-builder widget component keys.
@@ -12,7 +12,7 @@ use Capell\ThemeStudio\Platform\PlatformThemeServiceProvider;
  * These are registered against the shared, cross-package
  * `Capell\Core\Support\Renderables\RenderableRegistry` (type
  * `layout-widget`) by {@see PlatformThemeServiceProvider}, mirroring the
- * pattern `Capell\ThemeStudio\LiquidGlass\Enums\WidgetComponentEnum`
+ * pattern `Capell\ThemeLiquidGlass\Enums\WidgetComponentEnum`
  * established for the reference layout-native theme conversion.
  *
  * These three are Platform's own bespoke, non-foundation sections

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Capell\ThemeStudio\Platform\Support\Demo\PlatformDemoContent;
+use Capell\ThemePlatform\Support\Demo\PlatformDemoContent;
 
 /**
  * Proves the section-builder→layout-builder conversion did not silently

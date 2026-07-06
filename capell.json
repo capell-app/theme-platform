@@ -12,7 +12,7 @@
         "tier": "premium",
         "bundle": "themes"
     },
-    "namespace": "Capell\\ThemeStudio\\Platform",
+    "namespace": "Capell\\ThemePlatform",
     "surfaces": ["frontend"],
     "dependencies": {
         "requires": [
@@ -32,16 +32,14 @@
     "providers": {
         "metadata": [],
         "install": [],
-        "runtime": [
-            "Capell\\ThemeStudio\\Platform\\PlatformThemeServiceProvider"
-        ],
+        "runtime": ["Capell\\ThemePlatform\\PlatformThemeServiceProvider"],
         "admin": [],
         "frontend": []
     },
     "contributes": [
         {
             "type": "admin-page",
-            "class": "Capell\\ThemeStudio\\Platform\\Manifest\\ThemeManagementPageContribution",
+            "class": "Capell\\ThemePlatform\\Manifest\\ThemeManagementPageContribution",
             "pageClass": "Capell\\Marketplace\\Filament\\Pages\\ThemeExtensionPage",
             "pageParameters": {
                 "themeKey": "platform"
@@ -126,7 +124,7 @@
         {
             "key": "theme-platform.package-health",
             "label": "Platform package surfaces, providers, and install health are discoverable by Diagnostics.",
-            "class": "Capell\\ThemeStudio\\Platform\\Health\\ThemePlatformHealthCheck",
+            "class": "Capell\\ThemePlatform\\Health\\ThemePlatformHealthCheck",
             "severity": "critical",
             "surface": "frontend"
         }

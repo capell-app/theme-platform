@@ -5,8 +5,8 @@ declare(strict_types=1);
 use Capell\Core\Enums\VendorAssetEnum;
 use Capell\Core\Facades\CapellCore;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
-use Capell\ThemeStudio\Platform\Health\ThemePlatformHealthCheck;
-use Capell\ThemeStudio\Platform\PlatformThemeServiceProvider;
+use Capell\ThemePlatform\Health\ThemePlatformHealthCheck;
+use Capell\ThemePlatform\PlatformThemeServiceProvider;
 
 it('defines the platform renderer contract', function (): void {
     $definition = PlatformThemeServiceProvider::definition();
