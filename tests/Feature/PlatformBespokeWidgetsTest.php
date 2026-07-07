@@ -133,9 +133,11 @@ it('renders each bespoke widget view with real seeded copy and expected content 
 
     $demoContent = new PlatformDemoContent;
     $homepageCopy = $demoContent->sectionCopy('homepage');
+    $contactCopy = $demoContent->sectionCopy('contact');
     $changelogSection = nightShiftSectionOfType($homepageCopy, 'changelog-integrations');
     $workflowRailsSection = nightShiftSectionOfType($homepageCopy, 'workflow-rails');
     $securityProofSection = nightShiftSectionOfType($homepageCopy, 'security-proof');
+    $newsletterSection = nightShiftSectionOfType($contactCopy, 'newsletter');
 
     $changelogWidget = resolve(WidgetCreator::class)->bespokeContentWidget(
         key: 'platform-changelog-integrations-render-test-1',
@@ -155,10 +157,17 @@ it('renders each bespoke widget view with real seeded copy and expected content 
         component: WidgetComponentEnum::SecurityProof->value,
         meta: $securityProofSection,
     );
+    $newsletterWidget = resolve(WidgetCreator::class)->bespokeContentWidget(
+        key: 'platform-newsletter-render-test-1',
+        name: 'Newsletter render test',
+        component: WidgetComponentEnum::Newsletter->value,
+        meta: $newsletterSection,
+    );
 
     $changelogHtml = view('capell-theme-platform::widget.changelog-integrations', ['widget' => $changelogWidget])->render();
     $workflowRailsHtml = view('capell-theme-platform::widget.workflow-rails', ['widget' => $workflowRailsWidget])->render();
     $securityProofHtml = view('capell-theme-platform::widget.security-proof', ['widget' => $securityProofWidget])->render();
+    $newsletterHtml = view('capell-theme-platform::widget.newsletter', ['widget' => $newsletterWidget])->render();
 
     expect($changelogHtml)
         ->toContain('Changelog and integrations, always in sync')
@@ -173,6 +182,12 @@ it('renders each bespoke widget view with real seeded copy and expected content 
     expect($securityProofHtml)
         ->toContain('Security and trust, proven not promised')
         ->toContain('SOC 2 Type II')
+        ->not->toContain('capell-app/theme-platform');
+
+    expect($newsletterHtml)
+        ->toContain('Prefer to just follow along?')
+        ->toContain('<form')
+        ->toContain('type="email"')
         ->not->toContain('capell-app/theme-platform');
 
     CapellCore::clearPackages();
@@ -206,9 +221,12 @@ it('creates distinctly-keyed security-proof widgets per surface so copy does not
     // bespoke widgets), so it reliably gets its own widgets seeded.
     $homepageSecurityProof = Widget::query()->where('key', 'platform-security-proof-homepage-1')->firstOrFail();
     $contactSecurityProof = Widget::query()->where('key', 'platform-security-proof-contact-1')->firstOrFail();
+    $contactNewsletter = Widget::query()->where('key', 'platform-newsletter-contact-1')->firstOrFail();
 
     expect($homepageSecurityProof->meta['heading'] ?? null)->toBe('Security and trust, proven not promised')
         ->and($contactSecurityProof->meta['heading'] ?? null)->toBe('The security questions, answered first')
+        ->and($contactNewsletter->component)->toBe(WidgetComponentEnum::Newsletter->value)
+        ->and($contactNewsletter->meta['heading'] ?? null)->toBe('Prefer to just follow along?')
         ->and($homepageSecurityProof->getKey())->not->toBe($contactSecurityProof->getKey());
 
     CapellCore::clearPackages();
@@ -222,6 +240,9 @@ it('throws a clear error naming the missing key when a widget references an unre
 
     expect($registry->get('layout-widget', WidgetComponentEnum::ChangelogIntegrations->value)->blade)
         ->toBe('capell-theme-platform::widget.changelog-integrations');
+
+    expect($registry->get('layout-widget', WidgetComponentEnum::Newsletter->value)->blade)
+        ->toBe('capell-theme-platform::widget.newsletter');
 
     expect(fn () => $registry->get('layout-widget', 'capell.widget.platform.does-not-exist'))
         ->toThrow(InvalidArgumentException::class, 'Renderable [capell.widget.platform.does-not-exist] of type [layout-widget] is not registered.');
@@ -281,6 +302,30 @@ it('seeds real Layout containers and a page-content Widget through ThemeDemoPage
 
     expect($securityProofWidget->component)->toBe('capell.widget.platform.security-proof')
         ->and($securityProofWidget->meta['heading'] ?? null)->toBe('Security and trust, proven not promised');
+
+    $contact = Page::query()
+        ->where('meta->theme_demo->theme_key', PlatformThemeServiceProvider::THEME_KEY)
+        ->where('meta->theme_demo->surface', 'contact')
+        ->firstOrFail();
+
+    $contactLayout = $contact->layout;
+
+    throw_unless($contactLayout instanceof Layout, RuntimeException::class, 'Expected the seeded contact page to have a Layout.');
+
+    expect($contactLayout->containers)->toBe([
+        'main' => [
+            'widgets' => [
+                ['widget_key' => 'page-content', 'occurrence' => 1],
+                ['widget_key' => 'platform-security-proof-contact-1', 'occurrence' => 1],
+                ['widget_key' => 'platform-newsletter-contact-1', 'occurrence' => 1],
+            ],
+        ],
+    ]);
+
+    $newsletterWidget = Widget::query()->where('key', 'platform-newsletter-contact-1')->firstOrFail();
+
+    expect($newsletterWidget->component)->toBe('capell.widget.platform.newsletter')
+        ->and($newsletterWidget->meta['heading'] ?? null)->toBe('Prefer to just follow along?');
 
     CapellCore::clearPackages();
     resolve(ThemeRegistry::class)->reset();

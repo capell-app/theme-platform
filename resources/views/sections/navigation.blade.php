@@ -27,7 +27,7 @@
             </span>
         </a>
 
-        <ul class="dps-navbar-links">
+        <ul class="dps-navbar-links capell-desktop-nav">
             @foreach ($links as $link)
                 <li>
                     <a
@@ -39,7 +39,7 @@
             @endforeach
         </ul>
 
-        <div class="dps-navbar-actions">
+        <div class="dps-navbar-actions capell-desktop-nav-action">
             <a
                 class="dps-navbar-signin"
                 href="/#security-proof"
@@ -55,5 +55,11 @@
                 </a>
             @endif
         </div>
+
+        {!! view('capell-theme-foundation::theme.partials.mobile-navigation', [
+            'links' => $links,
+            'ctaLabel' => $ctaLabel,
+            'ctaUrl' => $ctaUrl,
+        ])->render() !!}
     </div>
 </nav>

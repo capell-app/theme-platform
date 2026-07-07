@@ -169,7 +169,7 @@ final class PlatformThemeServiceProvider extends ServiceProvider
      *
      * NOTE on scope (deliberately deferred, not overlooked): `hero`,
      * `system-hero`, `agents-automation`, `planning-roadmap`, `proof`,
-     * `content-listing`, `newsletter`, and `cta` are NOT given bespoke
+     * `content-listing`, and `cta` are NOT given bespoke
      * Platform treatment in this conversion. Those map to *shared*
      * foundation widget views resolved through the single, global,
      * theme-unaware `Capell\LayoutBuilder\Models\Widget::getComponent()` ->
@@ -191,11 +191,11 @@ final class PlatformThemeServiceProvider extends ServiceProvider
 
     /**
      * Registers Platform's own bespoke layout-builder widget component
-     * keys (`capell.widget.platform.{changelog-integrations,workflow-rails,security-proof}`)
+     * keys (`capell.widget.platform.{changelog-integrations,workflow-rails,security-proof,newsletter}`)
      * against the shared `RenderableRegistry`, mirroring
      * `LiquidGlassThemeServiceProvider::registerBespokeWidgetRenderables()`.
      *
-     * These three keys are new and owned solely by Platform — registering
+     * These four keys are new and owned solely by Platform — registering
      * brand-new keys here is additive and cannot collide with or change any
      * other theme's rendering.
      *
@@ -217,6 +217,7 @@ final class PlatformThemeServiceProvider extends ServiceProvider
             WidgetComponentEnum::ChangelogIntegrations->value => 'capell-theme-platform::widget.changelog-integrations',
             WidgetComponentEnum::WorkflowRails->value => 'capell-theme-platform::widget.workflow-rails',
             WidgetComponentEnum::SecurityProof->value => 'capell-theme-platform::widget.security-proof',
+            WidgetComponentEnum::Newsletter->value => 'capell-theme-platform::widget.newsletter',
         ];
 
         foreach (WidgetComponentEnum::cases() as $widgetComponent) {

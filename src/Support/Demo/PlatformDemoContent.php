@@ -21,9 +21,9 @@ use Capell\ThemePlatform\PlatformThemeServiceProvider;
  * instead of the legacy section-rendering pipeline. Each surface below seeds
  * a `containers` payload (a 'main' container carrying a `page-content`
  * widget plus one bespoke Platform widget instance per
- * `changelog-integrations` / `workflow-rails` / `security-proof` entry in
- * that surface's {@see sectionCopy()}) plus the matching `widgets` blueprint
- * `ThemeDemoPageInstaller` dispatches through
+ * `changelog-integrations` / `workflow-rails` / `security-proof` /
+ * `newsletter` entry in that surface's {@see sectionCopy()}) plus the
+ * matching `widgets` blueprint `ThemeDemoPageInstaller` dispatches through
  * `Capell\LayoutBuilder\Support\Creator\WidgetCreator` before writing the
  * containers onto the page's Layout. The page's own `content`/`title` (kept
  * verbatim per surface) is what the page-content widget renders — copy is
@@ -33,11 +33,11 @@ use Capell\ThemePlatform\PlatformThemeServiceProvider;
  * WIDGET WIRING SCOPE (mirrors Liquid Glass's task "C2"): {@see sectionCopy()}
  * recovers the real, previously-authored per-surface copy that the
  * section-builder→layout-builder conversion stopped rendering. Of the nine
- * section types that copy covers, three — `changelog-integrations`,
- * `workflow-rails`, `security-proof` — are Platform's own bespoke,
- * signature sections (the theme's most distinctive product-UI shells) and
- * are wired below into real
- * `capell.widget.platform.{changelog-integrations,workflow-rails,security-proof}`
+ * section types that copy covers, four — `changelog-integrations`,
+ * `workflow-rails`, `security-proof`, `newsletter` — are Platform's own
+ * bespoke, signature sections (the theme's most distinctive product-UI
+ * shells) and are wired below into real
+ * `capell.widget.platform.{changelog-integrations,workflow-rails,security-proof,newsletter}`
  * widget instances (one per occurrence per surface, via
  * `WidgetCreator::bespokeContentWidget()`, since each surface's copy differs
  * and a single shared `Widget` row per type would have one surface clobber
@@ -46,8 +46,8 @@ use Capell\ThemePlatform\PlatformThemeServiceProvider;
  * wired separately, through `PlatformThemeInterceptor`'s `header_file` /
  * `footer_file` Theme defaults, not through this class. `hero`,
  * `system-hero`, `agents-automation`, `planning-roadmap`, `proof`,
- * `content-listing`, `newsletter`, and `cta` are NOT wired to bespoke
- * widgets in this conversion — see
+ * `content-listing`, and `cta` are NOT wired to bespoke widgets in this
+ * conversion — see
  * `PlatformThemeServiceProvider::registerLayoutAreas()`'s "NOTE on scope"
  * for why (no per-theme override seam exists yet for the shared foundation
  * widget views those sections would otherwise map to). Their copy remains
@@ -71,6 +71,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
         'changelog-integrations' => WidgetComponentEnum::ChangelogIntegrations,
         'workflow-rails' => WidgetComponentEnum::WorkflowRails,
         'security-proof' => WidgetComponentEnum::SecurityProof,
+        'newsletter' => WidgetComponentEnum::Newsletter,
     ];
 
     /**
@@ -98,7 +99,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
      * in `render_data['sections']`.
      *
      * {@see bespokeSectionsForSurface()} reads this to seed real
-     * `capell.widget.platform.{changelog-integrations,workflow-rails,security-proof}`
+     * `capell.widget.platform.{changelog-integrations,workflow-rails,security-proof,newsletter}`
      * widgets (see class docblock "WIDGET WIRING SCOPE"); the `hero`,
      * `system-hero`, `agents-automation`, `planning-roadmap`, `proof`,
      * `content-listing`, `newsletter`, and `cta` entries this method also
@@ -540,8 +541,9 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
      * (so the seeded page's own title/content, kept per-surface above,
      * renders through `x-capell::layout`) followed by one bespoke Night
      * Shift widget instance per `changelog-integrations` / `workflow-rails`
-     * / `security-proof` entry in this surface's {@see sectionCopy()}, in
-     * the same order that copy used to render in `render_data['sections']`.
+     * / `security-proof` / `newsletter` entry in this surface's
+     * {@see sectionCopy()}, in the same order that copy used to render in
+     * `render_data['sections']`.
      *
      * @return array<string, array<string, mixed>>
      */
@@ -602,7 +604,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
 
     /**
      * The ordered list of this surface's `changelog-integrations` /
-     * `workflow-rails` / `security-proof` section-copy entries (see
+     * `workflow-rails` / `security-proof` / `newsletter` section-copy entries (see
      * {@see BESPOKE_SECTION_WIDGETS}), each resolved to the widget key,
      * display name, component, and meta {@see containers()} and
      * {@see widgets()} need. Surface-scoped, 1-indexed-occurrence widget
