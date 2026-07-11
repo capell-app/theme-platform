@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use Capell\Core\Enums\VendorAssetEnum;
 use Capell\Core\Facades\CapellCore;
+use Capell\Core\ThemeStudio\Assets\ThemeTokenRenderer;
+use Capell\Core\ThemeStudio\Data\BrandProfileData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\ThemePlatform\Health\ThemePlatformHealthCheck;
 use Capell\ThemePlatform\PlatformThemeServiceProvider;
@@ -17,12 +19,23 @@ it('defines the platform renderer contract', function (): void {
         ->and($definition->description)->toContain('Near-black surfaces')
         ->and($definition->tags)->toContain('Dark SaaS', 'Product System', 'Workflows', 'Automation', 'Security')
         ->and($definition->bestFit)->toContain('Product-led SaaS', 'Workflow platforms', 'Technical operations tools')
+        ->and($definition->includedSections)->toContain('workflow-rails', 'changelog-integrations', 'security-proof', 'newsletter')
         ->and($definition->assets)->toBe(['css' => 'vendor/capell/themes/platform.css'])
         ->and($definition->presets)->toHaveCount(2)
         ->and($definition->presets[0]->key)->toBe('platform')
         ->and($definition->runtime->value)->toBe('blade')
         ->and($definition->extends)->toBe('default')
         ->and(ThemePlatformHealthCheck::compatibleCapellApiVersion())->toBe('^4.0');
+});
+
+it('ships dark presets that pass the runtime token contrast gate', function (): void {
+    $renderer = new ThemeTokenRenderer;
+
+    foreach (PlatformThemeServiceProvider::definition()->presets as $preset) {
+        $brand = (new BrandProfileData)->merge($preset->values);
+
+        expect($renderer->contrastIssues($brand))->toBe([], "Platform preset [{$preset->key}] must not fall back to Foundation tokens.");
+    }
 });
 
 it('registers Platform as definition-only with no legacy renderer', function (): void {
@@ -60,4 +73,11 @@ it('registers Platform theme assets when the package is installed', function ():
         ->and($packageSources)->toContain('resources/views/**/*.blade.php');
 
     CapellCore::clearPackages();
+});
+
+it('keeps the inherited layout-native hero readable on the dark Platform surface', function (): void {
+    $css = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/css/theme-platform.css');
+
+    expect($css)->toContain('.theme-hero h1')
+        ->and($css)->toContain('color: var(--theme-foreground, #f4f6ff);');
 });

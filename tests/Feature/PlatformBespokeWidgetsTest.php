@@ -117,6 +117,7 @@ it('renders real header and footer chrome on the seeded homepage through the hea
     expect($html)->toBeString();
 
     expect($html)
+        ->toContain('class="dps-shell')
         ->toContain('<header')
         ->toContain('<footer')
         ->toContain('id="main-content"')

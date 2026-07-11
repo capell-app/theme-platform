@@ -60,6 +60,56 @@
     line-height: 1.6;
 }
 
+/* Layout-native pages still inherit Foundation's legacy hero for the page
+   title/summary that precedes the theme-owned widget containers. Platform's
+   asset is only loaded for the active Platform theme, so make that inherited
+   seam honour the same dark token contract instead of leaving Foundation's
+   hard-coded slate text unreadable on the near-black surface. */
+.theme-hero {
+    background: var(--theme-surface, #090a10);
+    border-color: color-mix(
+        in srgb,
+        var(--theme-foreground, #f4f6ff) 12%,
+        transparent
+    );
+}
+
+.theme-hero h1 {
+    color: var(--theme-foreground, #f4f6ff);
+}
+
+.theme-hero p {
+    color: color-mix(
+        in srgb,
+        var(--theme-foreground, #f4f6ff) 70%,
+        transparent
+    );
+}
+
+/* The layout-native demo uses Foundation's page-content widget as its
+   leading introduction rather than the legacy `.theme-hero` section. Its
+   utility classes assume a light canvas, so keep that shared seam readable
+   when Platform's always-dark preset is active. */
+.capell-standard-page-content {
+    color: color-mix(
+        in srgb,
+        var(--theme-foreground, #f4f6ff) 70%,
+        transparent
+    );
+}
+
+.capell-standard-page-content :is(h1, h2, h3, h4, h5, h6) {
+    color: var(--theme-foreground, #f4f6ff);
+}
+
+.capell-standard-page-content :is(p, li) {
+    color: color-mix(
+        in srgb,
+        var(--theme-foreground, #f4f6ff) 70%,
+        transparent
+    );
+}
+
 .dps-shell h1,
 .dps-shell h2,
 .dps-shell h3 {
