@@ -19,7 +19,7 @@
       "useCase": "Platform preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": ".dps-shell",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -40,7 +40,7 @@
       "useCase": "Platform preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": ".dps-shell",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -61,7 +61,7 @@
       "useCase": "Platform preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": ".dps-shell",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -82,7 +82,7 @@
       "useCase": "Platform feature preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": ".dps-shell",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -103,7 +103,7 @@
       "useCase": "Platform feature preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": ".dps-shell",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -124,7 +124,7 @@
       "useCase": "Platform feature preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": ".dps-shell",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -145,7 +145,7 @@
       "useCase": "Platform archive preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": ".dps-shell",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -166,7 +166,7 @@
       "useCase": "Platform archive preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": ".dps-shell",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -187,7 +187,7 @@
       "useCase": "Platform archive preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": ".dps-shell",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -209,7 +209,7 @@
       "useCase": "Platform discovery preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": ".dps-shell",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -231,7 +231,7 @@
       "useCase": "Platform discovery preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": ".dps-shell",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -253,7 +253,7 @@
       "useCase": "Platform discovery preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": ".dps-shell",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -274,7 +274,7 @@
       "useCase": "Platform conversion preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": "#contact-form",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -295,7 +295,7 @@
       "useCase": "Platform conversion preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": "#contact-form",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -316,7 +316,7 @@
       "useCase": "Platform conversion preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": "#contact-form",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -337,7 +337,7 @@
       "useCase": "Platform error-state preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": "body",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -358,7 +358,7 @@
       "useCase": "Platform error-state preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": "body",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -379,7 +379,7 @@
       "useCase": "Platform error-state preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": "body",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -400,7 +400,7 @@
       "useCase": "Platform call-to-action preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": ".dps-shell",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -421,7 +421,7 @@
       "useCase": "Platform call-to-action preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": ".dps-shell",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
@@ -442,7 +442,7 @@
       "useCase": "Platform call-to-action preview",
       "package": "theme-platform",
       "scenario": "frontend-page",
-      "waitFor": ".dps-shell",
+      "waitFor": "#main",
       "colorSchemes": [
     "light"
   ],
