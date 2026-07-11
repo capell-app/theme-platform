@@ -40,6 +40,7 @@ final class PlatformThemeServiceProvider extends ServiceProvider
             previewImage: '/vendor/capell/themes/platform.png',
             tags: ['Dark SaaS', 'Product System', 'Workflows', 'Automation', 'Security'],
             bestFit: ['Product-led SaaS', 'Workflow platforms', 'Technical operations tools', 'AI-assisted work products', 'Team planning systems'],
+            includedSections: ['navigation', 'hero', 'system-hero', 'workflow-rails', 'agents-automation', 'planning-roadmap', 'changelog-integrations', 'security-proof', 'proof', 'content-listing', 'newsletter', 'form', 'cta', 'footer'],
             presets: [
                 new ThemePresetData(
                     key: self::THEME_KEY,
@@ -47,9 +48,9 @@ final class PlatformThemeServiceProvider extends ServiceProvider
                     description: 'Platform visual preset for near-black surfaces, refined grey borders, soft functional glows, detailed product UI shells, inboxes, issues, roadmaps, reviews, automation, activity, planning, changelog, integrations, customer proof, and security.',
                     previewImage: '/vendor/capell/themes/platform.png',
                     values: [
-                        'primaryColor' => '#07080d',
+                        'primaryColor' => '#8b9cff',
                         'accentColor' => '#8b9cff',
-                        'neutralColor' => '#11131c',
+                        'neutralColor' => '#c8cedf',
                         'surfaceColor' => '#090a10',
                         'foregroundColor' => '#f4f6ff',
                         'headingFont' => 'sora',
@@ -72,9 +73,9 @@ final class PlatformThemeServiceProvider extends ServiceProvider
                     description: 'Ember visual preset for warm charcoal surfaces, molten amber accents, and a denser, high-energy operations console for automation, incident response, and security workflows.',
                     previewImage: '/vendor/capell/themes/platform.png',
                     values: [
-                        'primaryColor' => '#0d0906',
+                        'primaryColor' => '#ff9d5c',
                         'accentColor' => '#ff9d5c',
-                        'neutralColor' => '#1c140d',
+                        'neutralColor' => '#e9c9ae',
                         'surfaceColor' => '#0f0a07',
                         'foregroundColor' => '#fdf1e6',
                         'headingFont' => 'sora',

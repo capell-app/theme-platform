@@ -14,9 +14,8 @@
                 {{ data_get($section, 'summary', __('capell-theme-platform::sections.newsletter.summary')) }}
             </p>
         </div>
-        <form
-            method="get"
-            action="{{ data_get($section, 'action', '#newsletter') }}"
+        <x-capell::newsletter-form
+            :fallback-action="(string) data_get($section, 'action', '#newsletter')"
             class="dps-form"
         >
             <label for="dps-newsletter-email">
@@ -39,6 +38,6 @@
             <p class="dps-form-note">
                 {{ __('capell-theme-platform::sections.newsletter.note') }}
             </p>
-        </form>
+        </x-capell::newsletter-form>
     </div>
 </section>

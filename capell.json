@@ -21,12 +21,7 @@
             "capell-app/frontend",
             "capell-app/layout-builder"
         ],
-        "supports": [
-            "capell-app/blog",
-            "capell-app/form-builder",
-            "capell-app/newsletter",
-            "capell-app/shopify-commerce"
-        ],
+        "supports": ["capell-app/newsletter"],
         "conflicts": []
     },
     "providers": {
