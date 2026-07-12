@@ -4,7 +4,7 @@
     "slug": "theme-platform",
     "displayName": "Theme Platform",
     "kind": "theme",
-    "capellApiVersion": "^0.0",
+    "capellApiVersion": "^4.0",
     "version": "0.0.x-dev",
     "description": "Near-black surfaces, refined borders, and product-UI shells for SaaS that works after dark. Roadmaps, changelogs, and security proof — all glowing quietly. Renders through the shared layout-builder container pipeline.",
     "product": {
