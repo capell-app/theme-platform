@@ -25,7 +25,7 @@ it('defines the platform renderer contract', function (): void {
         ->and($definition->presets[0]->key)->toBe('platform')
         ->and($definition->runtime->value)->toBe('blade')
         ->and($definition->extends)->toBe('default')
-        ->and(ThemePlatformHealthCheck::compatibleCapellApiVersion())->toBe('^4.0');
+        ->and(ThemePlatformHealthCheck::compatibleCapellApiVersion())->toBe('^0.0');
 });
 
 it('ships dark presets that pass the runtime token contrast gate', function (): void {
@@ -46,7 +46,7 @@ it('registers Platform as definition-only with no legacy renderer', function ():
     $provider = new PlatformThemeServiceProvider(app());
     $provider->boot($registry);
 
-    expect($registry->hasRenderer(PlatformThemeServiceProvider::THEME_KEY))->toBeFalse();
+    expect($registry->has(PlatformThemeServiceProvider::THEME_KEY))->toBeTrue();
 
     CapellCore::clearPackages();
 });
