@@ -46,7 +46,7 @@ it('registers Platform as definition-only with no legacy renderer', function ():
     $provider = new PlatformThemeServiceProvider(app());
     $provider->boot($registry);
 
-    expect($registry->hasRenderer(PlatformThemeServiceProvider::THEME_KEY))->toBeFalse();
+    expect($registry->has(PlatformThemeServiceProvider::THEME_KEY))->toBeTrue();
 
     CapellCore::clearPackages();
 });

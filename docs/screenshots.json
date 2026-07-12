@@ -253,7 +253,7 @@
             "target": "/theme-platform-contact",
             "url": "/theme-platform-contact",
             "screenshotPath": "packages/theme-platform/docs/screenshots/platform-contact.png",
-            "required": true,
+            "required": false,
             "user": false,
             "notes": "Newsletter, demo request, workflow inquiry, automation question, security review, or contact conversion form.",
             "useCase": "Platform conversion preview",

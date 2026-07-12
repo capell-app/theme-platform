@@ -2,7 +2,7 @@
     "name": "capell-app/theme-platform",
     "description": "Platform is a first-party Capell theme for product-led SaaS teams, workflow platforms, technical operations tools, and AI-assisted work products that need inboxes, issues, roadmaps, reviews, automation, and security proof.",
     "type": "library",
-    "license": "MIT",
+    "license": "proprietary",
     "require": {
         "php": "^8.4",
         "capell-app/core": "^1.0",
