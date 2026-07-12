@@ -153,11 +153,6 @@
                 "path": "docs/screenshots/platform-search.png",
                 "alt": "Platform search results preview",
                 "caption": "Platform Search results"
-            },
-            {
-                "path": "docs/screenshots/platform-contact.png",
-                "alt": "Platform contact form preview",
-                "caption": "Platform Contact form"
             }
         ],
         "categories": ["frontend", "themes"]

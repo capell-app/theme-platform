@@ -20,9 +20,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": ".dps-shell",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "desktop",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "homepage"
         },
         {
             "id": "platform-homepage-tablet",
@@ -39,9 +40,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": ".dps-shell",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "tablet",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "homepage"
         },
         {
             "id": "platform-homepage-mobile",
@@ -58,9 +60,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": ".dps-shell",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "mobile",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "homepage"
         },
         {
             "id": "platform-landing-page",
@@ -77,9 +80,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": ".dps-shell",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "desktop",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "detail"
         },
         {
             "id": "platform-landing-page-tablet",
@@ -96,9 +100,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": ".dps-shell",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "tablet",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "detail"
         },
         {
             "id": "platform-landing-page-mobile",
@@ -115,9 +120,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": ".dps-shell",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "mobile",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "detail"
         },
         {
             "id": "platform-list-page",
@@ -134,9 +140,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": ".dps-shell",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "desktop",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "directory"
         },
         {
             "id": "platform-list-page-tablet",
@@ -153,9 +160,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": ".dps-shell",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "tablet",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "directory"
         },
         {
             "id": "platform-list-page-mobile",
@@ -172,9 +180,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": ".dps-shell",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "mobile",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "directory"
         },
         {
             "id": "platform-search-results",
@@ -192,7 +201,7 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": ".dps-shell",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "desktop",
             "fullPage": true
         },
@@ -212,7 +221,7 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": ".dps-shell",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "tablet",
             "fullPage": true
         },
@@ -232,7 +241,7 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": ".dps-shell",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "mobile",
             "fullPage": true
         },
@@ -251,9 +260,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": "#contact-form",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "desktop",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "contact"
         },
         {
             "id": "platform-contact-form-tablet",
@@ -270,9 +280,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": "#contact-form",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "tablet",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "contact"
         },
         {
             "id": "platform-contact-form-mobile",
@@ -289,9 +300,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": "#contact-form",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "mobile",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "contact"
         },
         {
             "id": "platform-not-found",
@@ -308,9 +320,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": "body",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "desktop",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "not-found"
         },
         {
             "id": "platform-not-found-tablet",
@@ -327,9 +340,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": "body",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "tablet",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "not-found"
         },
         {
             "id": "platform-not-found-mobile",
@@ -346,9 +360,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": "body",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "mobile",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "not-found"
         },
         {
             "id": "platform-cta",
@@ -365,9 +380,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": ".dps-shell",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "desktop",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "cta"
         },
         {
             "id": "platform-cta-tablet",
@@ -384,9 +400,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": ".dps-shell",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "tablet",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "cta"
         },
         {
             "id": "platform-cta-mobile",
@@ -403,9 +420,10 @@
             "package": "theme-platform",
             "scenario": "frontend-page",
             "waitFor": ".dps-shell",
-            "colorSchemes": ["dark"],
+            "colorSchemes": ["light"],
             "viewport": "mobile",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "cta"
         }
     ]
 }
