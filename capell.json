@@ -13,7 +13,9 @@
         "bundle": "themes"
     },
     "namespace": "Capell\\ThemePlatform",
-    "surfaces": ["frontend"],
+    "surfaces": [
+        "frontend"
+    ],
     "dependencies": {
         "requires": [
             "capell-app/core",
@@ -21,13 +23,17 @@
             "capell-app/frontend",
             "capell-app/layout-builder"
         ],
-        "supports": ["capell-app/newsletter"],
+        "supports": [
+            "capell-app/newsletter"
+        ],
         "conflicts": []
     },
     "providers": {
         "metadata": [],
         "install": [],
-        "runtime": ["Capell\\ThemePlatform\\PlatformThemeServiceProvider"],
+        "runtime": [
+            "Capell\\ThemePlatform\\PlatformThemeServiceProvider"
+        ],
         "admin": [],
         "frontend": []
     },
@@ -51,12 +57,19 @@
         "install": null,
         "setup": null,
         "demo": "capell:theme-platform-demo",
-        "demoParams": ["url", "languages", "sites"],
+        "demoParams": [
+            "url",
+            "languages",
+            "sites"
+        ],
         "doctor": null
     },
     "settings": [],
     "permissions": [],
-    "capabilities": ["theme-platform", "theme-platform-frontend"],
+    "capabilities": [
+        "theme-platform",
+        "theme-platform-frontend"
+    ],
     "security": {
         "riskTier": "low",
         "publicSurface": {
@@ -93,23 +106,38 @@
     "performance": {
         "criticalCss": {
             "required": true,
-            "parityViewports": ["mobile", "tablet", "desktop"]
+            "parityViewports": [
+                "mobile",
+                "tablet",
+                "desktop"
+            ]
         },
         "frontendRenderBudgetMs": 20,
         "adminQueryBudget": 0,
-        "cacheTags": ["theme-platform"],
+        "cacheTags": [
+            "theme-platform"
+        ],
         "cacheSafety": {
             "cacheable": false,
-            "variesBy": ["site", "locale"],
+            "variesBy": [
+                "site",
+                "locale"
+            ],
             "sensitiveOutput": false,
             "invalidationSources": [
                 {
                     "model": "Capell\\Core\\Models\\Layout",
-                    "events": ["saved", "deleted"]
+                    "events": [
+                        "saved",
+                        "deleted"
+                    ]
                 },
                 {
                     "model": "Capell\\LayoutBuilder\\Models\\Widget",
-                    "events": ["saved", "deleted"]
+                    "events": [
+                        "saved",
+                        "deleted"
+                    ]
                 }
             ],
             "queueInvalidation": false
@@ -153,14 +181,12 @@
                 "path": "docs/screenshots/platform-search.png",
                 "alt": "Platform search results preview",
                 "caption": "Platform Search results"
-            },
-            {
-                "path": "docs/screenshots/platform-contact.png",
-                "alt": "Platform contact form preview",
-                "caption": "Platform Contact form"
             }
         ],
-        "categories": ["frontend", "themes"]
+        "categories": [
+            "frontend",
+            "themes"
+        ]
     },
     "extends": "default",
     "themeKey": "platform"
