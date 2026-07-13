@@ -29,10 +29,6 @@ Status details:
 
 Screenshot contract: `docs/screenshots.json`.
 
-![Platform Homepage](docs/screenshots/platform-homepage.png)
-
-![Platform Landing page](docs/screenshots/platform-landing.png)
-
 - Platform Homepage (frontend, required).
 - Platform Homepage - Tablet (frontend, optional).
 - Platform Homepage - Mobile (frontend, optional).
