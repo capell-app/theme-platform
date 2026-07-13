@@ -187,7 +187,8 @@ it('renders each bespoke widget view with real seeded copy and expected content 
 
     expect($newsletterHtml)
         ->toContain('Prefer to just follow along?')
-        ->toContain('<form')
+        ->toContain('data-newsletter-unavailable')
+        ->not->toContain('<form')
         ->toContain('type="email"')
         ->not->toContain('capell-app/theme-platform');
 

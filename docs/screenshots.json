@@ -22,8 +22,7 @@
             "waitFor": ".dps-shell",
             "colorSchemes": ["light"],
             "viewport": "desktop",
-            "fullPage": true,
-            "surfaceName": "homepage"
+            "fullPage": true
         },
         {
             "id": "platform-homepage-tablet",
@@ -31,7 +30,7 @@
             "surface": "frontend",
             "targetType": "frontend-url",
             "target": "/theme-platform",
-            "url": "/theme-platform",
+            "url": "/theme-platform-tablet",
             "screenshotPath": "packages/theme-platform/docs/screenshots/platform-homepage-tablet.png",
             "required": false,
             "user": false,
@@ -42,8 +41,7 @@
             "waitFor": ".dps-shell",
             "colorSchemes": ["light"],
             "viewport": "tablet",
-            "fullPage": true,
-            "surfaceName": "homepage"
+            "fullPage": true
         },
         {
             "id": "platform-homepage-mobile",
@@ -51,7 +49,7 @@
             "surface": "frontend",
             "targetType": "frontend-url",
             "target": "/theme-platform",
-            "url": "/theme-platform",
+            "url": "/theme-platform-mobile",
             "screenshotPath": "packages/theme-platform/docs/screenshots/platform-homepage-mobile.png",
             "required": false,
             "user": false,
@@ -62,8 +60,7 @@
             "waitFor": ".dps-shell",
             "colorSchemes": ["light"],
             "viewport": "mobile",
-            "fullPage": true,
-            "surfaceName": "homepage"
+            "fullPage": true
         },
         {
             "id": "platform-landing-page",
@@ -82,8 +79,7 @@
             "waitFor": ".dps-shell",
             "colorSchemes": ["light"],
             "viewport": "desktop",
-            "fullPage": true,
-            "surfaceName": "detail"
+            "fullPage": true
         },
         {
             "id": "platform-landing-page-tablet",
@@ -91,7 +87,7 @@
             "surface": "frontend",
             "targetType": "frontend-url",
             "target": "/theme-platform-detail",
-            "url": "/theme-platform-detail",
+            "url": "/theme-platform-detail-tablet",
             "screenshotPath": "packages/theme-platform/docs/screenshots/platform-landing-tablet.png",
             "required": false,
             "user": false,
@@ -102,8 +98,7 @@
             "waitFor": ".dps-shell",
             "colorSchemes": ["light"],
             "viewport": "tablet",
-            "fullPage": true,
-            "surfaceName": "detail"
+            "fullPage": true
         },
         {
             "id": "platform-landing-page-mobile",
@@ -111,7 +106,7 @@
             "surface": "frontend",
             "targetType": "frontend-url",
             "target": "/theme-platform-detail",
-            "url": "/theme-platform-detail",
+            "url": "/theme-platform-detail-mobile",
             "screenshotPath": "packages/theme-platform/docs/screenshots/platform-landing-mobile.png",
             "required": false,
             "user": false,
@@ -122,8 +117,7 @@
             "waitFor": ".dps-shell",
             "colorSchemes": ["light"],
             "viewport": "mobile",
-            "fullPage": true,
-            "surfaceName": "detail"
+            "fullPage": true
         },
         {
             "id": "platform-list-page",
@@ -142,8 +136,7 @@
             "waitFor": ".dps-shell",
             "colorSchemes": ["light"],
             "viewport": "desktop",
-            "fullPage": true,
-            "surfaceName": "directory"
+            "fullPage": true
         },
         {
             "id": "platform-list-page-tablet",
@@ -151,7 +144,7 @@
             "surface": "frontend",
             "targetType": "frontend-url",
             "target": "/theme-platform-directory",
-            "url": "/theme-platform-directory",
+            "url": "/theme-platform-directory-tablet",
             "screenshotPath": "packages/theme-platform/docs/screenshots/platform-listing-tablet.png",
             "required": false,
             "user": false,
@@ -162,8 +155,7 @@
             "waitFor": ".dps-shell",
             "colorSchemes": ["light"],
             "viewport": "tablet",
-            "fullPage": true,
-            "surfaceName": "directory"
+            "fullPage": true
         },
         {
             "id": "platform-list-page-mobile",
@@ -171,7 +163,7 @@
             "surface": "frontend",
             "targetType": "frontend-url",
             "target": "/theme-platform-directory",
-            "url": "/theme-platform-directory",
+            "url": "/theme-platform-directory-mobile",
             "screenshotPath": "packages/theme-platform/docs/screenshots/platform-listing-mobile.png",
             "required": false,
             "user": false,
@@ -182,8 +174,7 @@
             "waitFor": ".dps-shell",
             "colorSchemes": ["light"],
             "viewport": "mobile",
-            "fullPage": true,
-            "surfaceName": "directory"
+            "fullPage": true
         },
         {
             "id": "platform-search-results",
@@ -212,7 +203,7 @@
             "surface": "frontend",
             "targetType": "frontend-url",
             "target": "/theme-platform-empty",
-            "url": "/theme-platform-empty",
+            "url": "/theme-platform-empty-tablet",
             "screenshotPath": "packages/theme-platform/docs/screenshots/platform-search-tablet.png",
             "required": false,
             "user": false,
@@ -232,7 +223,7 @@
             "surface": "frontend",
             "targetType": "frontend-url",
             "target": "/theme-platform-empty",
-            "url": "/theme-platform-empty",
+            "url": "/theme-platform-empty-mobile",
             "screenshotPath": "packages/theme-platform/docs/screenshots/platform-search-mobile.png",
             "required": false,
             "user": false,
@@ -262,8 +253,7 @@
             "waitFor": "#contact-form",
             "colorSchemes": ["light"],
             "viewport": "desktop",
-            "fullPage": true,
-            "surfaceName": "contact"
+            "fullPage": true
         },
         {
             "id": "platform-contact-form-tablet",
@@ -271,7 +261,7 @@
             "surface": "frontend",
             "targetType": "frontend-url",
             "target": "/theme-platform-contact",
-            "url": "/theme-platform-contact",
+            "url": "/theme-platform-contact-tablet",
             "screenshotPath": "packages/theme-platform/docs/screenshots/platform-contact-tablet.png",
             "required": false,
             "user": false,
@@ -282,8 +272,7 @@
             "waitFor": "#contact-form",
             "colorSchemes": ["light"],
             "viewport": "tablet",
-            "fullPage": true,
-            "surfaceName": "contact"
+            "fullPage": true
         },
         {
             "id": "platform-contact-form-mobile",
@@ -291,7 +280,7 @@
             "surface": "frontend",
             "targetType": "frontend-url",
             "target": "/theme-platform-contact",
-            "url": "/theme-platform-contact",
+            "url": "/theme-platform-contact-mobile",
             "screenshotPath": "packages/theme-platform/docs/screenshots/platform-contact-mobile.png",
             "required": false,
             "user": false,
@@ -302,8 +291,7 @@
             "waitFor": "#contact-form",
             "colorSchemes": ["light"],
             "viewport": "mobile",
-            "fullPage": true,
-            "surfaceName": "contact"
+            "fullPage": true
         },
         {
             "id": "platform-not-found",
@@ -322,8 +310,7 @@
             "waitFor": "body",
             "colorSchemes": ["light"],
             "viewport": "desktop",
-            "fullPage": true,
-            "surfaceName": "not-found"
+            "fullPage": true
         },
         {
             "id": "platform-not-found-tablet",
@@ -331,7 +318,7 @@
             "surface": "frontend",
             "targetType": "frontend-url",
             "target": "/theme-platform-404",
-            "url": "/theme-platform-404",
+            "url": "/theme-platform-404-tablet",
             "screenshotPath": "packages/theme-platform/docs/screenshots/platform-not-found-tablet.png",
             "required": false,
             "user": false,
@@ -342,8 +329,7 @@
             "waitFor": "body",
             "colorSchemes": ["light"],
             "viewport": "tablet",
-            "fullPage": true,
-            "surfaceName": "not-found"
+            "fullPage": true
         },
         {
             "id": "platform-not-found-mobile",
@@ -351,7 +337,7 @@
             "surface": "frontend",
             "targetType": "frontend-url",
             "target": "/theme-platform-404",
-            "url": "/theme-platform-404",
+            "url": "/theme-platform-404-mobile",
             "screenshotPath": "packages/theme-platform/docs/screenshots/platform-not-found-mobile.png",
             "required": false,
             "user": false,
@@ -362,8 +348,7 @@
             "waitFor": "body",
             "colorSchemes": ["light"],
             "viewport": "mobile",
-            "fullPage": true,
-            "surfaceName": "not-found"
+            "fullPage": true
         },
         {
             "id": "platform-cta",
@@ -382,8 +367,7 @@
             "waitFor": ".dps-shell",
             "colorSchemes": ["light"],
             "viewport": "desktop",
-            "fullPage": true,
-            "surfaceName": "cta"
+            "fullPage": true
         },
         {
             "id": "platform-cta-tablet",
@@ -391,7 +375,7 @@
             "surface": "frontend",
             "targetType": "frontend-url",
             "target": "/theme-platform-cta",
-            "url": "/theme-platform-cta",
+            "url": "/theme-platform-cta-tablet",
             "screenshotPath": "packages/theme-platform/docs/screenshots/platform-cta-tablet.png",
             "required": false,
             "user": false,
@@ -402,8 +386,7 @@
             "waitFor": ".dps-shell",
             "colorSchemes": ["light"],
             "viewport": "tablet",
-            "fullPage": true,
-            "surfaceName": "cta"
+            "fullPage": true
         },
         {
             "id": "platform-cta-mobile",
@@ -411,7 +394,7 @@
             "surface": "frontend",
             "targetType": "frontend-url",
             "target": "/theme-platform-cta",
-            "url": "/theme-platform-cta",
+            "url": "/theme-platform-cta-mobile",
             "screenshotPath": "packages/theme-platform/docs/screenshots/platform-cta-mobile.png",
             "required": false,
             "user": false,
@@ -422,8 +405,7 @@
             "waitFor": ".dps-shell",
             "colorSchemes": ["light"],
             "viewport": "mobile",
-            "fullPage": true,
-            "surfaceName": "cta"
+            "fullPage": true
         }
     ]
 }
