@@ -2,11 +2,11 @@
 
 <!-- prettier-ignore-start -->
 
-## What This Extension Adds
+## What This Plugin Adds
 
 Theme Platform is an **Available**, **No schema impact** Capell theme in the **Capell Themes** product group. It ships as `capell-app/theme-platform` and extends these surfaces: frontend.
 
-Near-black surfaces, refined borders, and product-UI shells for SaaS that works after dark. Roadmaps, changelogs, and security proof - all glowing quietly.
+Near-black surfaces, refined borders, and product-UI shells for SaaS that works after dark. Roadmaps, changelogs, and security proof - all glowing quietly. Renders through the shared layout-builder container pipeline.
 
 After install, admins can select the theme through the core theme management surface. Editors keep using normal Capell content workflows while the package controls public presentation.
 
@@ -29,21 +29,27 @@ Status details:
 
 Screenshot contract: `docs/screenshots.json`.
 
-- Platform Homepage (frontend, optional).
+- Platform Homepage (frontend, required).
 - Platform Homepage - Tablet (frontend, optional).
 - Platform Homepage - Mobile (frontend, optional).
-- Platform Landing page (frontend, optional).
+- Platform Landing page (frontend, required).
 - Platform Landing page - Tablet (frontend, optional).
 - Platform Landing page - Mobile (frontend, optional).
-- Platform List page (frontend, optional).
+- Platform List page (frontend, required).
 - Platform List page - Tablet (frontend, optional).
 - Platform List page - Mobile (frontend, optional).
-- Platform Search results (frontend, optional).
+- Platform Search results (frontend, required).
 - Platform Search results - Tablet (frontend, optional).
 - Platform Search results - Mobile (frontend, optional).
-- Platform Contact form (frontend, optional).
+- Platform Contact form (frontend, required).
 - Platform Contact form - Tablet (frontend, optional).
 - Platform Contact form - Mobile (frontend, optional).
+- Platform Page Not Found (frontend, optional).
+- Platform Page Not Found - Tablet (frontend, optional).
+- Platform Page Not Found - Mobile (frontend, optional).
+- Platform Call To Action (frontend, optional).
+- Platform Call To Action - Tablet (frontend, optional).
+- Platform Call To Action - Mobile (frontend, optional).
 
 ## Technical Shape
 
@@ -53,7 +59,7 @@ Screenshot contract: `docs/screenshots.json`.
 - Console command classes: `DemoCommand`.
 - Manifest contributions: `admin-page: Capell\ThemePlatform\Manifest\ThemeManagementPageContribution`.
 - Health checks: `Capell\ThemePlatform\Health\ThemePlatformHealthCheck`.
-- Blade views: `packages/theme-platform/resources/views/page.blade.php`, `packages/theme-platform/resources/views/sections/agents-automation.blade.php`, `packages/theme-platform/resources/views/sections/changelog-integrations.blade.php`, `packages/theme-platform/resources/views/sections/content-listing.blade.php`, `packages/theme-platform/resources/views/sections/cta.blade.php`, `packages/theme-platform/resources/views/sections/footer.blade.php`, `packages/theme-platform/resources/views/sections/hero.blade.php`, `packages/theme-platform/resources/views/sections/navigation.blade.php`, `packages/theme-platform/resources/views/sections/newsletter.blade.php`, `packages/theme-platform/resources/views/sections/planning-roadmap.blade.php`, `packages/theme-platform/resources/views/sections/proof.blade.php`, `and 3 more`.
+- Blade views: `packages/theme-platform/resources/views/footer.blade.php`, `packages/theme-platform/resources/views/header/index.blade.php`, `packages/theme-platform/resources/views/page.blade.php`, `packages/theme-platform/resources/views/sections/agents-automation.blade.php`, `packages/theme-platform/resources/views/sections/changelog-integrations.blade.php`, `packages/theme-platform/resources/views/sections/content-listing.blade.php`, `packages/theme-platform/resources/views/sections/cta.blade.php`, `packages/theme-platform/resources/views/sections/footer.blade.php`, `packages/theme-platform/resources/views/sections/hero.blade.php`, `packages/theme-platform/resources/views/sections/navigation.blade.php`, `packages/theme-platform/resources/views/sections/newsletter.blade.php`, `packages/theme-platform/resources/views/sections/planning-roadmap.blade.php`, `and 8 more`.
 - Cache tags: `theme-platform`.
 
 ## Data Model
@@ -95,10 +101,11 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 - [Package docs](docs/README.md)
 - [Overview](docs/overview.md)
 - [Screenshot contract](docs/screenshots.json)
+- [Marketplace assets](docs/assets/marketplace/)
 - [Capell content language plan](../../docs/CONTENT_LANGUAGE_PLAN.md)
 - [Capell documentation design system](../../docs/DESIGN_SYSTEM.md)
 - [Capell and package ERD notes](../../docs/erd/capell-and-package-erds.md)
-- Related packages: [Blog](../blog/README.md), [Form Builder](../form-builder/README.md), [Newsletter](../newsletter/README.md), [Shopify Commerce](../shopify-commerce/README.md).
+- Related packages: [Theme Foundation](../theme-foundation/README.md), [Layout Builder](../layout-builder/README.md), [Newsletter](../newsletter/README.md).
 - Focused tests: `vendor/bin/pest packages/theme-platform/tests --configuration=phpunit.xml`.
 
 <!-- prettier-ignore-end -->
