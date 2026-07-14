@@ -90,7 +90,9 @@
    leading introduction rather than the legacy `.theme-hero` section. Its
    utility classes assume a light canvas, so keep that shared seam readable
    when Platform's always-dark preset is active. */
+.capell-page-content,
 .capell-standard-page-content {
+    background: var(--theme-surface, #090a10);
     color: color-mix(
         in srgb,
         var(--theme-foreground, #f4f6ff) 70%,
@@ -98,11 +100,33 @@
     );
 }
 
+.capell-page-content > :is(h1, h2),
+.capell-page-content > div > :is(h1, h2),
 .capell-standard-page-content :is(h1, h2, h3, h4, h5, h6) {
     color: var(--theme-foreground, #f4f6ff);
 }
 
 .capell-standard-page-content :is(p, li) {
+    color: color-mix(
+        in srgb,
+        var(--theme-foreground, #f4f6ff) 70%,
+        transparent
+    );
+}
+
+/* Foundation's shared hero widget uses light-canvas utility colours. Platform's
+   asset is scoped to this active theme, so restore the preset's dark surface
+   and foreground tokens at the integration seam. */
+.capell-widget-hero {
+    background: var(--theme-surface, #090a10);
+    color: var(--theme-foreground, #f4f6ff);
+}
+
+.capell-widget-hero h2 {
+    color: var(--theme-foreground, #f4f6ff);
+}
+
+.capell-widget-hero > section > div {
     color: color-mix(
         in srgb,
         var(--theme-foreground, #f4f6ff) 70%,
