@@ -63,7 +63,7 @@
             "fullPage": true
         },
         {
-            "id": "platform-landing-page",
+            "id": "platform-detail",
             "title": "Platform Landing page",
             "surface": "frontend",
             "targetType": "frontend-url",
@@ -82,7 +82,7 @@
             "fullPage": true
         },
         {
-            "id": "platform-landing-page-tablet",
+            "id": "platform-detail-tablet",
             "title": "Platform Landing page — Tablet",
             "surface": "frontend",
             "targetType": "frontend-url",
@@ -101,7 +101,7 @@
             "fullPage": true
         },
         {
-            "id": "platform-landing-page-mobile",
+            "id": "platform-detail-mobile",
             "title": "Platform Landing page — Mobile",
             "surface": "frontend",
             "targetType": "frontend-url",
@@ -120,7 +120,7 @@
             "fullPage": true
         },
         {
-            "id": "platform-list-page",
+            "id": "platform-directory",
             "title": "Platform List page",
             "surface": "frontend",
             "targetType": "frontend-url",
@@ -139,7 +139,7 @@
             "fullPage": true
         },
         {
-            "id": "platform-list-page-tablet",
+            "id": "platform-directory-tablet",
             "title": "Platform List page — Tablet",
             "surface": "frontend",
             "targetType": "frontend-url",
@@ -158,7 +158,7 @@
             "fullPage": true
         },
         {
-            "id": "platform-list-page-mobile",
+            "id": "platform-directory-mobile",
             "title": "Platform List page — Mobile",
             "surface": "frontend",
             "targetType": "frontend-url",
@@ -177,7 +177,7 @@
             "fullPage": true
         },
         {
-            "id": "platform-search-results",
+            "id": "platform-empty",
             "title": "Platform Search results",
             "surfaceName": "empty",
             "surface": "frontend",
@@ -197,7 +197,7 @@
             "fullPage": true
         },
         {
-            "id": "platform-search-results-tablet",
+            "id": "platform-empty-tablet",
             "title": "Platform Search results — Tablet",
             "surfaceName": "empty",
             "surface": "frontend",
@@ -217,7 +217,7 @@
             "fullPage": true
         },
         {
-            "id": "platform-search-results-mobile",
+            "id": "platform-empty-mobile",
             "title": "Platform Search results — Mobile",
             "surfaceName": "empty",
             "surface": "frontend",
@@ -237,7 +237,7 @@
             "fullPage": true
         },
         {
-            "id": "platform-contact-form",
+            "id": "platform-contact",
             "title": "Platform Contact form",
             "surface": "frontend",
             "targetType": "frontend-url",
@@ -256,7 +256,7 @@
             "fullPage": true
         },
         {
-            "id": "platform-contact-form-tablet",
+            "id": "platform-contact-tablet",
             "title": "Platform Contact form — Tablet",
             "surface": "frontend",
             "targetType": "frontend-url",
@@ -275,7 +275,7 @@
             "fullPage": true
         },
         {
-            "id": "platform-contact-form-mobile",
+            "id": "platform-contact-mobile",
             "title": "Platform Contact form — Mobile",
             "surface": "frontend",
             "targetType": "frontend-url",
