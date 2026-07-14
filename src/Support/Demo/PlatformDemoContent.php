@@ -25,10 +25,11 @@ use Capell\ThemePlatform\PlatformThemeServiceProvider;
  * `newsletter` entry in that surface's {@see sectionCopy()}) plus the
  * matching `widgets` blueprint `ThemeDemoPageInstaller` dispatches through
  * `Capell\LayoutBuilder\Support\Creator\WidgetCreator` before writing the
- * containers onto the page's Layout. The page's own `content`/`title` (kept
- * verbatim per surface) is what the page-content widget renders — copy is
- * mined verbatim from the previous section-renderer so the demo still reads
- * like a real product-led SaaS site.
+ * containers onto the page's Layout. The page's own `content`/`title` is what
+ * the page-content widget renders. Most copy is preserved from the previous
+ * section renderer, while the commercial-readiness pass deliberately replaces
+ * unverifiable customer, certification, and performance claims with evaluation
+ * scenarios and evidence categories.
  *
  * WIDGET WIRING SCOPE (mirrors Liquid Glass's task "C2"): {@see sectionCopy()}
  * recovers the real, previously-authored per-surface copy that the
@@ -95,8 +96,9 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
     /**
      * The real, previously-authored per-surface section copy that the
      * section-builder→layout-builder conversion stopped rendering. Recovered
-     * here verbatim, keyed by `surface`, in the same order it used to appear
-     * in `render_data['sections']`.
+     * here, keyed by `surface`, in the same order it used to appear in
+     * `render_data['sections']`. Buyer-facing claims may be revised when the
+     * demo cannot substantiate them.
      *
      * {@see bespokeSectionsForSurface()} reads this to seed real
      * `capell.widget.platform.{changelog-integrations,workflow-rails,security-proof,newsletter}`
@@ -151,12 +153,12 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
                     media: $media,
                 ),
                 $this->securityProofSection(
-                    heading: 'Security and trust, proven not promised',
-                    summary: 'SOC 2 Type II, SSO, audit logs, and granular roles — the controls security teams ask for first.',
+                    heading: 'Security review, organised for real decisions',
+                    summary: 'Identity, audit, data handling, and reliability evidence arranged around the questions security teams ask first.',
                 ),
                 $this->proofSection(
-                    heading: 'Teams ship more once the system carries the load',
-                    summary: 'Outcomes from teams running on Northwind System.',
+                    heading: 'What teams can evaluate in one guided pilot',
+                    summary: 'Concrete workflow signals to verify before expanding beyond the first team.',
                 ),
                 $this->ctaSection(
                     heading: 'See your team in the system',
@@ -195,19 +197,19 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
             ],
             'detail' => [
                 $this->heroSection(
-                    eyebrow: 'Customer story',
-                    heading: 'Helios Robotics cut release lead time in half',
-                    summary: 'A hardware-software team drowning in tool sprawl moved every workflow onto one dark surface — and watched the queue finally clear.',
+                    eyebrow: 'Evaluation scenario',
+                    heading: 'Follow a representative release workflow from intake to shipped notes',
+                    summary: 'This guided scenario shows how a hardware and software team can replace fragmented handoffs with one traceable operating flow.',
                     media: $media,
                     mediaKey: 'detail',
-                    mediaAlt: 'Helios Robotics team working in Northwind System',
+                    mediaAlt: 'Product team reviewing a release workflow in Northwind System',
                     primaryUrl: '/theme-' . $themeKey . '-contact',
                     secondaryUrl: '#system-hero',
                     secondaryLabel: 'See how it works',
                 ),
                 $this->systemHeroSection(
-                    heading: 'What changed when the work moved into one system',
-                    summary: 'Three surfaces replaced six tools, and the handoffs between them disappeared.',
+                    heading: 'What to evaluate when the work moves into one system',
+                    summary: 'Follow ownership, automation, and planning signals through the same release scenario.',
                     media: $media,
                     mediaKey: 'proof',
                 ),
@@ -221,7 +223,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
                     url: '#planning-roadmap',
                 ),
                 $this->ctaSection(
-                    heading: 'Want results like Helios?',
+                    heading: 'Map your own release workflow',
                     summary: 'Most teams start with a guided pilot on one workflow. Tell us yours and we will scope it.',
                     primaryUrl: '/theme-' . $themeKey . '-contact',
                     secondaryUrl: '#agents-automation',
@@ -318,12 +320,12 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
                     secondaryLabel: 'Email solutions',
                 ),
                 $this->securityProofSection(
-                    heading: 'The controls that clear procurement',
+                    heading: 'The evidence procurement asks to review',
                     summary: 'Everything security and IT review before a rollout.',
                 ),
                 $this->proofSection(
                     heading: 'Why teams move to Northwind System',
-                    summary: 'The numbers behind the switch.',
+                    summary: 'The workflow signals worth verifying during a pilot.',
                 ),
                 $this->ctaSection(
                     heading: 'One pilot away',
@@ -419,15 +421,15 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
     {
         return new ThemeDemoPageDefinition(
             surface: 'detail',
-            name: self::BRAND . ' Customer Story',
-            title: 'Helios Robotics — Customer Story — ' . self::BRAND,
+            name: self::BRAND . ' Workflow Scenario',
+            title: 'Release workflow evaluation | ' . self::BRAND,
             slug: 'theme-' . $themeKey . '-detail',
             content: $this->prose(
-                'How Helios Robotics cut release lead time in half',
-                'A 60-person hardware-software team moved triage, planning, and release onto Northwind System and shipped twice as often.',
+                'How a product team can simplify release coordination',
+                'A representative hardware and software workflow showing triage, planning, and release in one system.',
             ),
             renderData: [
-                'summary' => 'How Helios Robotics consolidated triage, planning, and release onto Northwind System and halved release lead time.',
+                'summary' => 'An evaluation scenario for consolidating triage, planning, and release into a traceable workflow.',
                 'navigation' => $this->navigation(),
                 'footer' => $this->footer(),
             ],
@@ -800,10 +802,29 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
             'type' => 'security-proof',
             'heading' => $heading,
             'summary' => $summary,
+            'evidence_label' => 'Procurement evidence categories',
+            'badges' => [
+                'Identity review',
+                'Audit review',
+                'Data review',
+                'Reliability review',
+            ],
             'items' => [
-                ['title' => 'SOC 2 Type II', 'summary' => 'Independently audited controls, with the report available under NDA.'],
-                ['title' => 'SSO and SCIM', 'summary' => 'SAML single sign-on and automated provisioning across your identity provider.'],
-                ['title' => 'Audit logs and roles', 'summary' => 'Every action is logged, and granular roles keep access scoped to the work.'],
+                [
+                    'title' => 'Identity and access',
+                    'summary' => "Map sign-in, provisioning, role boundaries, and access review against the buyer's identity requirements.",
+                    'meta' => 'Configuration walkthrough',
+                ],
+                [
+                    'title' => 'Audit and change history',
+                    'summary' => 'Walk through the events, exports, and review points available for operational investigation.',
+                    'meta' => 'Export and retention review',
+                ],
+                [
+                    'title' => 'Data governance',
+                    'summary' => 'Review retention, subprocessors, regional handling, and deletion expectations before a pilot starts.',
+                    'meta' => 'Policy and vendor review',
+                ],
             ],
         ];
     }
@@ -818,9 +839,9 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
             'heading' => $heading,
             'summary' => $summary,
             'items' => [
-                ['value' => '2x', 'label' => 'Faster release cadence after the first quarter on the system.'],
-                ['value' => '6 to 1', 'label' => 'Tools consolidated into a single product surface, on average.'],
-                ['value' => '1 day', 'label' => 'Reply to every demo request, from a real solutions engineer.'],
+                ['value' => 'Traceable', 'label' => 'Every roadmap promise links back to owned work and a visible release decision.'],
+                ['value' => 'Reversible', 'label' => 'Automated actions expose their changes, review points, and recovery path.'],
+                ['value' => 'Responsive', 'label' => 'A solutions engineer maps the pilot around the team\'s real workflow and review needs.'],
             ],
         ];
     }
@@ -933,7 +954,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
                 'title' => 'Trust',
                 'links' => [
                     ['label' => 'Security', 'url' => '/#security-proof'],
-                    ['label' => 'Customer stories', 'url' => '/theme-platform-detail'],
+                    ['label' => 'Workflow scenario', 'url' => '/theme-platform-detail'],
                     ['label' => 'Changelog', 'url' => '/#changelog-integrations'],
                 ],
             ],

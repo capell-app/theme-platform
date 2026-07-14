@@ -4,12 +4,16 @@
         ['title' => __('capell-theme-platform::sections.authors.advice_title'), 'summary' => __('capell-theme-platform::sections.authors.advice_summary')],
         ['title' => __('capell-theme-platform::sections.authors.company_title'), 'summary' => __('capell-theme-platform::sections.authors.company_summary')],
     ]);
-    $badges = [
-        __('capell-theme-platform::sections.authors.badge_soc2'),
-        __('capell-theme-platform::sections.authors.badge_sso'),
-        __('capell-theme-platform::sections.authors.badge_gdpr'),
-        __('capell-theme-platform::sections.authors.badge_uptime'),
-    ];
+    $badgeMeta = data_get($section, 'badges');
+    $badges = is_array($badgeMeta)
+        ? $badgeMeta
+        : [
+            __('capell-theme-platform::sections.authors.badge_identity'),
+            __('capell-theme-platform::sections.authors.badge_audit'),
+            __('capell-theme-platform::sections.authors.badge_data'),
+            __('capell-theme-platform::sections.authors.badge_reliability'),
+        ];
+    $evidenceLabel = (string) data_get($section, 'evidence_label', __('capell-theme-platform::sections.authors.evidence_label'));
 @endphp
 
 <section
@@ -27,11 +31,14 @@
             {{ data_get($section, 'summary', __('capell-theme-platform::sections.authors.summary')) }}
         </p>
 
-        <div class="dps-badge-row">
+        <ul
+            class="dps-badge-row"
+            aria-label="{{ $evidenceLabel }}"
+        >
             @foreach ($badges as $badge)
-                <span class="dps-badge">{{ $badge }}</span>
+                <li class="dps-badge">{{ $badge }}</li>
             @endforeach
-        </div>
+        </ul>
 
         <div
             class="dps-grid"
@@ -43,6 +50,9 @@
                         {{ data_get($item, 'title', data_get($item, 'name', '')) }}
                     </h3>
                     <p>{{ data_get($item, 'summary', '') }}</p>
+                    @if (filled(data_get($item, 'meta')))
+                        <p class="dps-meta">{{ data_get($item, 'meta') }}</p>
+                    @endif
                 </article>
             @endforeach
         </div>

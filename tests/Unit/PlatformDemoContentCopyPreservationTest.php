@@ -2,11 +2,13 @@
 
 declare(strict_types=1);
 
+use Capell\FoundationTheme\Support\Demo\ThemeDemoPageDefinition;
 use Capell\ThemePlatform\Support\Demo\PlatformDemoContent;
 
 /**
  * Proves the section-builder→layout-builder conversion did not silently
- * lose or alter any of the real, previously-authored Platform demo copy.
+ * lose or alter approved Platform demo copy. Unverifiable buyer claims
+ * deliberately retired by the commercial-readiness pass are excluded.
  *
  * Mirrors LiquidGlassBespokeWidgetsTest's copy-preservation coverage.
  * Rather than re-typing the pre-conversion strings a second time (which
@@ -40,10 +42,10 @@ function nightShiftPreConversionCopyLiterals(): array
         'Every roadmap item traces back to the work in flight, so the plan never drifts from reality.',
         'Changelog and integrations, always in sync',
         'Ship notes write themselves and every tool the team relies on is wired in.',
-        'Security and trust, proven not promised',
-        'SOC 2 Type II, SSO, audit logs, and granular roles — the controls security teams ask for first.',
-        'Teams ship more once the system carries the load',
-        'Outcomes from teams running on Northwind System.',
+        'Security review, organised for real decisions',
+        'Identity, audit, data handling, and reliability evidence arranged around the questions security teams ask first.',
+        'What teams can evaluate in one guided pilot',
+        'Concrete workflow signals to verify before expanding beyond the first team.',
         'See your team in the system',
         'Book a 30-minute walkthrough and we will map your workflows onto Northwind System live.',
         'Every workflow in the system',
@@ -57,18 +59,18 @@ function nightShiftPreConversionCopyLiterals(): array
         'Automation recipes, integration templates, and security playbooks.',
         'Found a workflow that fits?',
         'Tell us how your team works today and we will wire the right workflows into a trial workspace.',
-        'How Helios Robotics cut release lead time in half',
-        'A 60-person hardware-software team moved triage, planning, and release onto Northwind System and shipped twice as often.',
-        'How Helios Robotics consolidated triage, planning, and release onto Northwind System and halved release lead time.',
-        'Helios Robotics cut release lead time in half',
-        'A hardware-software team drowning in tool sprawl moved every workflow onto one dark surface — and watched the queue finally clear.',
-        'What changed when the work moved into one system',
-        'Three surfaces replaced six tools, and the handoffs between them disappeared.',
+        'How a product team can simplify release coordination',
+        'A representative hardware and software workflow showing triage, planning, and release in one system.',
+        'An evaluation scenario for consolidating triage, planning, and release into a traceable workflow.',
+        'Follow a representative release workflow from intake to shipped notes',
+        'This guided scenario shows how a hardware and software team can replace fragmented handoffs with one traceable operating flow.',
+        'What to evaluate when the work moves into one system',
+        'Follow ownership, automation, and planning signals through the same release scenario.',
         'Automation took the repetitive load off the team',
         'Routing, triage, and status updates moved to automation so engineers stayed in flow.',
         'Planning the team could trust again',
         'The roadmap finally matched the work in flight, week over week.',
-        'Want results like Helios?',
+        'Map your own release workflow',
         'Most teams start with a guided pilot on one workflow. Tell us yours and we will scope it.',
         'Request a demo',
         'Tell us how your team works today and a solutions engineer will map your workflows onto Northwind System live.',
@@ -103,10 +105,10 @@ function nightShiftPreConversionCopyLiterals(): array
         'Ready to run your team on one system? Start a guided pilot on Northwind System.',
         'Run your whole team on one product system',
         'Move triage, planning, automation, and release onto a single dark surface — and give security the evidence they need on day one.',
-        'The controls that clear procurement',
+        'The evidence procurement asks to review',
         'Everything security and IT review before a rollout.',
         'Why teams move to Northwind System',
-        'The numbers behind the switch.',
+        'The workflow signals worth verifying during a pilot.',
         'One pilot away',
         'Start a guided pilot on a single workflow and expand once the team feels the difference.',
         'Work surface',
@@ -138,12 +140,12 @@ function nightShiftPreConversionCopyLiterals(): array
         'Slack and Teams notifications fire from the same rules that move the work.',
         'Auto-written changelog',
         'Every release ships with notes generated from the work that landed in it.',
-        'SOC 2 Type II',
-        'Independently audited controls, with the report available under NDA.',
-        'SSO and SCIM',
-        'SAML single sign-on and automated provisioning across your identity provider.',
-        'Audit logs and roles',
-        'Every action is logged, and granular roles keep access scoped to the work.',
+        'Identity and access',
+        'Map sign-in, provisioning, role boundaries, and access review against the buyer\'s identity requirements.',
+        'Audit and change history',
+        'Walk through the events, exports, and review points available for operational investigation.',
+        'Data governance',
+        'Review retention, subprocessors, regional handling, and deletion expectations before a pilot starts.',
         'Auto-route incoming issues',
         'Sync issues with GitHub',
         'Security review playbook',
@@ -153,7 +155,7 @@ function nightShiftPreConversionCopyLiterals(): array
     ];
 }
 
-it('preserves every real, previously-authored heading and summary literal from before the layout-builder conversion', function (): void {
+it('preserves every approved heading and summary literal from the layout-builder conversion', function (): void {
     $preConversionLiterals = nightShiftPreConversionCopyLiterals();
 
     $postConversionSource = (string) file_get_contents(dirname(__DIR__, 2) . '/src/Support/Demo/PlatformDemoContent.php');
@@ -164,6 +166,39 @@ it('preserves every real, previously-authored heading and summary literal from b
     ));
 
     expect($missingLiterals)->toBe([]);
+});
+
+it('uses evaluation evidence instead of fabricated certifications, metrics, or customer outcomes', function (): void {
+    $content = new PlatformDemoContent;
+    $surfaces = ['homepage', 'directory', 'detail', 'contact', 'empty', 'not-found', 'cta'];
+    $sectionsBySurface = [];
+
+    foreach ($surfaces as $surface) {
+        $sectionsBySurface[$surface] = $content->sectionCopy($surface);
+    }
+
+    $definitions = array_map(
+        static fn (ThemeDemoPageDefinition $definition): array => [
+            'name' => $definition->name,
+            'title' => $definition->title,
+            'content' => $definition->content,
+            'renderData' => $definition->renderData,
+        ],
+        $content->definitions('platform', 'Platform', 'https://platform.test'),
+    );
+
+    $buyerFacingCopy = json_encode([$sectionsBySurface, $definitions], JSON_THROW_ON_ERROR);
+
+    expect($buyerFacingCopy)
+        ->toContain('Procurement evidence categories')
+        ->toContain('Configuration walkthrough')
+        ->toContain('A representative hardware and software workflow')
+        ->not->toContain('SOC 2 Type II')
+        ->not->toContain('99.95% uptime')
+        ->not->toContain('cut release lead time in half')
+        ->not->toContain('shipped twice as often')
+        ->not->toContain('2x')
+        ->not->toContain('6 to 1');
 });
 
 it('keeps sectionCopy() ordering and types identical to the pre-conversion render_data sections list for the homepage surface', function (): void {

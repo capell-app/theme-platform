@@ -2,12 +2,16 @@
     $heading = (string) ($widget->getMeta('heading') ?? __('capell-theme-platform::sections.authors.heading'));
     $summary = (string) ($widget->getMeta('summary') ?? __('capell-theme-platform::sections.authors.summary'));
     $items = is_array($widget->getMeta('items')) ? $widget->getMeta('items') : [];
-    $badges = [
-        __('capell-theme-platform::sections.authors.badge_soc2'),
-        __('capell-theme-platform::sections.authors.badge_sso'),
-        __('capell-theme-platform::sections.authors.badge_gdpr'),
-        __('capell-theme-platform::sections.authors.badge_uptime'),
-    ];
+    $badgeMeta = $widget->getMeta('badges');
+    $badges = is_array($badgeMeta)
+        ? $badgeMeta
+        : [
+            __('capell-theme-platform::sections.authors.badge_identity'),
+            __('capell-theme-platform::sections.authors.badge_audit'),
+            __('capell-theme-platform::sections.authors.badge_data'),
+            __('capell-theme-platform::sections.authors.badge_reliability'),
+        ];
+    $evidenceLabel = (string) ($widget->getMeta('evidence_label') ?? __('capell-theme-platform::sections.authors.evidence_label'));
 @endphp
 
 {{--
@@ -25,11 +29,14 @@
         <h2>{{ $heading }}</h2>
         <p class="dps-lede">{{ $summary }}</p>
 
-        <div class="dps-badge-row">
+        <ul
+            class="dps-badge-row"
+            aria-label="{{ $evidenceLabel }}"
+        >
             @foreach ($badges as $badge)
-                <span class="dps-badge">{{ $badge }}</span>
+                <li class="dps-badge">{{ $badge }}</li>
             @endforeach
-        </div>
+        </ul>
 
         <div
             class="dps-grid"
@@ -41,6 +48,9 @@
                         {{ data_get($item, 'title', data_get($item, 'name', '')) }}
                     </h3>
                     <p>{{ data_get($item, 'summary', '') }}</p>
+                    @if (filled(data_get($item, 'meta')))
+                        <p class="dps-meta">{{ data_get($item, 'meta') }}</p>
+                    @endif
                 </article>
             @endforeach
         </div>

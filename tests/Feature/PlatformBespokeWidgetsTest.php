@@ -181,8 +181,12 @@ it('renders each bespoke widget view with real seeded copy and expected content 
         ->not->toContain('capell-app/theme-platform');
 
     expect($securityProofHtml)
-        ->toContain('Security and trust, proven not promised')
-        ->toContain('SOC 2 Type II')
+        ->toContain('Security review, organised for real decisions')
+        ->toContain('Identity review')
+        ->toContain('Configuration walkthrough')
+        ->toContain('aria-label="Procurement evidence categories"')
+        ->not->toContain('SOC 2 Type II')
+        ->not->toContain('99.95% uptime')
         ->not->toContain('capell-app/theme-platform');
 
     expect($newsletterHtml)
@@ -225,7 +229,7 @@ it('creates distinctly-keyed security-proof widgets per surface so copy does not
     $contactSecurityProof = Widget::query()->where('key', 'platform-security-proof-contact-1')->firstOrFail();
     $contactNewsletter = Widget::query()->where('key', 'platform-newsletter-contact-1')->firstOrFail();
 
-    expect($homepageSecurityProof->meta['heading'] ?? null)->toBe('Security and trust, proven not promised')
+    expect($homepageSecurityProof->meta['heading'] ?? null)->toBe('Security review, organised for real decisions')
         ->and($contactSecurityProof->meta['heading'] ?? null)->toBe('The security questions, answered first')
         ->and($contactNewsletter->component)->toBe(WidgetComponentEnum::Newsletter->value)
         ->and($contactNewsletter->meta['heading'] ?? null)->toBe('Prefer to just follow along?')
@@ -303,7 +307,7 @@ it('seeds real Layout containers and a page-content Widget through ThemeDemoPage
     $securityProofWidget = Widget::query()->where('key', 'platform-security-proof-homepage-1')->firstOrFail();
 
     expect($securityProofWidget->component)->toBe('capell.widget.platform.security-proof')
-        ->and($securityProofWidget->meta['heading'] ?? null)->toBe('Security and trust, proven not promised');
+        ->and($securityProofWidget->meta['heading'] ?? null)->toBe('Security review, organised for real decisions');
 
     $contact = Page::query()
         ->where('meta->theme_demo->theme_key', PlatformThemeServiceProvider::THEME_KEY)
