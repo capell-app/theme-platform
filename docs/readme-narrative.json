@@ -1,0 +1,38 @@
+{
+    "whatThisPluginAdds": {
+        "text": "Theme Platform adds product presentation for workflows, planning roadmaps, changelogs, and security proof. Product content stays in Capell and Layout Builder; the theme controls its public rendering.",
+        "evidence": [
+            "src/PlatformThemeServiceProvider.php",
+            "resources/views/widget/workflow-rails.blade.php",
+            "resources/views/widget/security-proof.blade.php",
+            "resources/views/sections/planning-roadmap.blade.php"
+        ]
+    },
+    "surfaceOutcome": {
+        "text": "Editors can compose product pages in Layout Builder, and visitors see a dark product interface with roadmap, workflow, and assurance sections.",
+        "evidence": [
+            "capell.json",
+            "tests/Feature/PlatformBespokeWidgetsTest.php",
+            "tests/Unit/PublicOutputSafetyTest.php"
+        ]
+    },
+    "whyItMatters": {
+        "developers": {
+            "text": "The layout-native provider registers typed bespoke widget keys through the shared Layout Builder pipeline.",
+            "evidence": [
+                "src/PlatformThemeServiceProvider.php",
+                "src/Enums/WidgetComponentEnum.php",
+                "tests/Unit/PlatformThemeDefinitionTest.php"
+            ]
+        },
+        "teams": {
+            "text": "Product teams can explain capabilities, plans, releases, and security in one consistent public presentation without duplicating source copy.",
+            "evidence": [
+                "resources/views/widget/workflow-rails.blade.php",
+                "resources/views/widget/security-proof.blade.php",
+                "resources/views/sections/planning-roadmap.blade.php",
+                "tests/Unit/PlatformDemoContentCopyPreservationTest.php"
+            ]
+        }
+    }
+}
