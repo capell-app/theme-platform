@@ -81,3 +81,13 @@ it('keeps the inherited layout-native hero readable on the dark Platform surface
     expect($css)->toContain('.theme-hero h1')
         ->and($css)->toContain('color: var(--theme-foreground, #f4f6ff);');
 });
+
+it('keeps compact chrome touch-safe without clipping the footer reveal', function (): void {
+    $css = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/css/theme-platform.css');
+
+    expect($css)
+        ->toContain('@media (max-width: 1023px)')
+        ->toContain('.dps-shell .capell-mobile-nav')
+        ->toContain('min-block-size: 2.75rem;')
+        ->toContain('.dps-section:not(.dps-footer)');
+});

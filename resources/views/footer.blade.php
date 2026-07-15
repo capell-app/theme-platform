@@ -4,6 +4,11 @@
     $site = Frontend::site();
     $layout = Frontend::layout();
     $siteTitle = $site?->translation?->title ?? $site?->name;
+    $footerWidgets = data_get($layout?->containers, 'footer.widgets', []);
+    $hasFooterWidgets = is_array($footerWidgets) && $footerWidgets !== [];
+    $footer = data_get($layout?->containers, 'footer.meta.footer', []);
+    $footer = is_array($footer) ? $footer : [];
+    $footer = array_replace(['brand' => $siteTitle], $footer);
 @endphp
 
 {{--
@@ -22,22 +27,26 @@
     `@container dps-tokens style(--theme-*: ...)` rules, now that no
     page-level wrapper carries that class any more.
 --}}
-<footer
-    id="footer"
-    class="dps-shell dps-section dps-footer"
->
-    <h2 class="sr-only">{{ __('capell-theme-platform::generic.footer') }}</h2>
+@if ($hasFooterWidgets)
+    <footer
+        id="footer"
+        class="dps-shell dps-section dps-footer"
+    >
+        <h2 class="sr-only">
+            {{ __('capell-theme-platform::generic.footer') }}
+        </h2>
 
-    <div class="dps-section-inner">
-        <div class="dps-footer-brand">
-            <p class="dps-footer-wordmark">{{ $siteTitle }}</p>
-        </div>
+        <div class="dps-section-inner">
+            <div class="dps-footer-brand">
+                <p class="dps-footer-wordmark">{{ $siteTitle }}</p>
+            </div>
 
-        <div class="mt-8">
             <x-capell::layout.area
                 area="footer"
                 :layout="$layout"
             />
         </div>
-    </div>
-</footer>
+    </footer>
+@else
+    @include ('capell-theme-platform::sections.footer', ['section' => $footer])
+@endif

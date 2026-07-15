@@ -4,6 +4,16 @@
     $site = Frontend::site();
     $layout = Frontend::layout();
     $siteTitle = $site?->translation?->title ?? $site?->name;
+    $homeUrl = $site?->siteDomain?->url ?? '/';
+    $headerWidgets = data_get($layout?->containers, 'header.widgets', []);
+    $hasHeaderWidgets = is_array($headerWidgets) && $headerWidgets !== [];
+    $navigation = data_get($layout?->containers, 'header.meta.navigation', []);
+    $navigation = is_array($navigation) ? $navigation : [];
+    $navigation = array_replace([
+        'brand' => $siteTitle,
+        'homeUrl' => $homeUrl,
+        'items' => [],
+    ], $navigation);
 @endphp
 
 {{--
@@ -29,23 +39,27 @@
     wrapper every other layout-native theme's chrome also renders inside.
 --}}
 <header class="dps-shell dps-navbar">
-    <div class="dps-navbar-inner">
-        <a
-            href="{{ $site?->siteDomain?->url ?? '/' }}"
-            class="dps-navbar-brand"
-        >
-            <span
-                class="dps-navbar-mark"
-                aria-hidden="true"
-            ></span>
-            <span class="dps-navbar-wordmark"> {{ $siteTitle }} </span>
-        </a>
+    @if ($hasHeaderWidgets)
+        <div class="dps-navbar-inner">
+            <a
+                href="{{ $homeUrl }}"
+                class="dps-navbar-brand"
+            >
+                <span
+                    class="dps-navbar-mark"
+                    aria-hidden="true"
+                ></span>
+                <span class="dps-navbar-wordmark">{{ $siteTitle }}</span>
+            </a>
 
-        <x-capell::layout.area
-            area="header"
-            :layout="$layout"
-        />
-    </div>
+            <x-capell::layout.area
+                area="header"
+                :layout="$layout"
+            />
+        </div>
+    @else
+        @include ('capell-theme-platform::sections.navigation', ['section' => $navigation, 'embedded' => true])
+    @endif
 </header>
 
 <span

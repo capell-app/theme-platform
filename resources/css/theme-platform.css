@@ -4,20 +4,12 @@
 /*
  * Layout-native conversion note (mirrors Liquid Glass's task C2): Night
  * Shift no longer ships a `ThemeRenderer`/`page.blade.php` page shell (see
- * `PlatformThemeServiceProvider`), so nothing renders a single
- * page-level `.dps-shell` wrapper any more. `--theme-*` preset tokens are
- * already injected at `:root` by the frontend package's head-token
- * component (not scoped to any per-theme shell element), so `.dps-shell`
- * remains valid wherever it is applied — it has just moved from a
- * page-level wrapper onto each of this theme's real, still-rendered chrome
- * and widget roots instead: `resources/views/header/index.blade.php`,
- * `resources/views/footer.blade.php`, and the three bespoke
- * `resources/views/widget/{changelog-integrations,workflow-rails,security-proof}.blade.php`
- * views. The inert `resources/views/sections/*.blade.php` views (no longer
- * registered with any renderer) still carry `.dps-shell`-free markup and
- * are preserved as-is for a future follow-up design decision — see
- * `PlatformThemeServiceProvider::registerLayoutAreas()`'s "NOTE on
- * scope".
+ * `PlatformThemeServiceProvider`). The demo's real main Layout container,
+ * owned header/footer chrome, and standalone bespoke widgets therefore each
+ * carry `.dps-shell`. `--theme-*` preset tokens are injected at `:root` by
+ * the frontend package's head-token component, so every one of those public
+ * rendering seams resolves the same Platform token contract without a
+ * legacy renderer.
  *
  * `.dps-shell` is intentionally NOT repointed at the shared
  * `.site-theme-shell` wrapper class (`packages/theme-foundation`'s
@@ -90,24 +82,64 @@
    leading introduction rather than the legacy `.theme-hero` section. Its
    utility classes assume a light canvas, so keep that shared seam readable
    when Platform's always-dark preset is active. */
-.capell-standard-page-content {
+.dps-shell .capell-page-content {
+    background:
+        radial-gradient(
+            ellipse 48rem 24rem at 12% 0%,
+            color-mix(in srgb, var(--dps-accent) 15%, transparent),
+            transparent 68%
+        ),
+        var(--dps-paper);
+    border-bottom: 1px solid var(--dps-line-soft);
+    margin-block: 0;
+}
+
+.dps-shell .capell-standard-page {
+    max-width: 78rem;
+}
+
+.dps-shell .capell-standard-page-content {
     color: color-mix(
         in srgb,
         var(--theme-foreground, #f4f6ff) 70%,
         transparent
     );
+    max-width: 58rem;
+    padding-block: clamp(5rem, 10vw, 9rem);
 }
 
-.capell-standard-page-content :is(h1, h2, h3, h4, h5, h6) {
+.dps-shell .capell-standard-page-content :is(h1, h2, h3, h4, h5, h6) {
     color: var(--theme-foreground, #f4f6ff);
 }
 
-.capell-standard-page-content :is(p, li) {
+.dps-shell .capell-standard-page-content :is(p, li) {
     color: color-mix(
         in srgb,
         var(--theme-foreground, #f4f6ff) 70%,
         transparent
     );
+}
+
+.dps-shell .capell-standard-page-content > h2 {
+    color: var(--dps-accent);
+    font-family:
+        var(--theme-mono-font, 'JetBrains Mono'), ui-monospace, monospace;
+    font-size: clamp(0.88rem, 1.5vw, 1.05rem);
+    letter-spacing: 0.02em;
+    margin-top: 2rem;
+}
+
+.dps-shell .capell-standard-page-content > p {
+    font-size: clamp(1rem, 0.5vw + 0.95rem, 1.2rem);
+    max-width: 44rem;
+}
+
+.dps-shell .capell-standard-page-content a {
+    align-items: center;
+    color: var(--dps-accent);
+    display: inline-flex;
+    min-block-size: 2.75rem;
+    text-underline-offset: 0.25rem;
 }
 
 .dps-shell h1,
@@ -293,6 +325,7 @@
     color: var(--dps-ink);
     display: inline-flex;
     gap: 0.55rem;
+    min-block-size: 2.75rem;
     text-decoration: none;
 }
 
@@ -325,10 +358,13 @@
 }
 
 .dps-shell .dps-navbar-links a {
+    align-items: center;
     border-radius: 0.5rem;
     color: var(--dps-muted);
+    display: inline-flex;
     font-size: 0.88rem;
     font-weight: 550;
+    min-block-size: 2.75rem;
     padding: 0.5rem 0.75rem;
     text-decoration: none;
 }
@@ -482,7 +518,7 @@
     font-size: 0.92rem;
     font-weight: 650;
     gap: 0.5rem;
-    min-height: 2.6rem;
+    min-height: 2.75rem;
     padding: 0 1.1rem;
     text-decoration: none;
     transition: box-shadow 0.12s var(--dps-ease);
@@ -539,7 +575,7 @@
     }
 
     @supports (animation-timeline: view()) {
-        .dps-section {
+        .dps-section:not(.dps-footer) {
             animation: dps-boot-reveal linear both;
             animation-range: entry 0% cover 30%;
             animation-timeline: view();
@@ -1033,7 +1069,10 @@
 }
 
 .dps-footer-links a {
+    align-items: center;
     color: var(--dps-muted);
+    display: inline-flex;
+    min-block-size: 2.75rem;
     text-decoration: none;
 }
 
@@ -1372,13 +1411,13 @@
     font-weight: 700;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
     .capell-desktop-nav,
     .capell-desktop-nav-action {
         display: none !important;
     }
 
-    .capell-mobile-nav {
+    .dps-shell .capell-mobile-nav {
         display: block;
     }
 }

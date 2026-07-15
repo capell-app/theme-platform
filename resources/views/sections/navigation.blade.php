@@ -1,22 +1,26 @@
 @php
     $links = data_get($section, 'items', [
-        ['label' => __('capell-theme-platform::sections.navigation.product'), 'url' => '/#workflow-rails'],
-        ['label' => __('capell-theme-platform::sections.navigation.automation'), 'url' => '/#agents-automation'],
-        ['label' => __('capell-theme-platform::sections.navigation.roadmap'), 'url' => '/#planning-roadmap'],
-        ['label' => __('capell-theme-platform::sections.navigation.security'), 'url' => '/#security-proof'],
+        ['label' => __('capell-theme-platform::sections.navigation.product'), 'url' => '/theme-platform#workflow-rails'],
+        ['label' => __('capell-theme-platform::sections.navigation.workflow_library'), 'url' => '/theme-platform-directory'],
+        ['label' => __('capell-theme-platform::sections.navigation.integrations'), 'url' => '/theme-platform#changelog-integrations'],
+        ['label' => __('capell-theme-platform::sections.navigation.security'), 'url' => '/theme-platform#security-proof'],
     ]);
+    $embedded = ($embedded ?? false) === true;
+    $homeUrl = data_get($section, 'homeUrl', '/theme-platform');
     $ctaLabel = data_get($section, 'ctaLabel', data_get($section, 'cta_label'));
-    $ctaUrl = data_get($section, 'ctaUrl', data_get($section, 'cta_url', '/'));
+    $ctaUrl = data_get($section, 'ctaUrl', data_get($section, 'cta_url', '/theme-platform-contact'));
+    $secondaryLabel = data_get($section, 'secondaryLabel', data_get($section, 'secondary_label'));
+    $secondaryUrl = data_get($section, 'secondaryUrl', data_get($section, 'secondary_url'));
 @endphp
 
 <nav
-    class="dps-navbar"
+    class="{{ $embedded ? 'dps-navbar-navigation' : 'dps-navbar' }}"
     aria-label="{{ __('capell-theme-platform::sections.navigation.aria_label') }}"
 >
     <div class="dps-navbar-inner">
         <a
             class="dps-navbar-brand"
-            href="/"
+            href="{{ $homeUrl }}"
         >
             <span
                 class="dps-navbar-mark"
@@ -40,12 +44,14 @@
         </ul>
 
         <div class="dps-navbar-actions capell-desktop-nav-action">
-            <a
-                class="dps-navbar-signin"
-                href="/#security-proof"
-            >
-                {{ __('capell-theme-platform::sections.navigation.signin') }}
-            </a>
+            @if (filled($secondaryLabel) && filled($secondaryUrl))
+                <a
+                    class="dps-navbar-signin"
+                    href="{{ $secondaryUrl }}"
+                >
+                    {{ $secondaryLabel }}
+                </a>
+            @endif
             @if (filled($ctaLabel))
                 <a
                     class="dps-button"

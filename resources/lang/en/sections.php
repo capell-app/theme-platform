@@ -16,6 +16,8 @@ return [
         'brand' => 'Northwind System',
         'aria_label' => 'Primary',
         'product' => 'Workflows',
+        'workflow_library' => 'Workflow library',
+        'integrations' => 'Integrations',
         'automation' => 'Automation',
         'roadmap' => 'Roadmap',
         'security' => 'Security',

@@ -10,8 +10,10 @@
 
 <footer
     id="footer"
-    class="dps-section dps-footer"
+    class="dps-shell dps-section dps-footer"
 >
+    <h2 class="sr-only">{{ __('capell-theme-platform::generic.footer') }}</h2>
+
     <div class="dps-section-inner">
         <div class="dps-footer-grid">
             @if (filled($brand))

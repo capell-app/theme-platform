@@ -43,9 +43,10 @@ use Capell\ThemePlatform\PlatformThemeServiceProvider;
  * `WidgetCreator::bespokeContentWidget()`, since each surface's copy differs
  * and a single shared `Widget` row per type would have one surface clobber
  * another's copy — the same singleton constraint `page-content` has, worked
- * around here with per-surface keys instead). `navigation` / `footer` are
- * wired separately, through `PlatformThemeInterceptor`'s `header_file` /
- * `footer_file` Theme defaults, not through this class. `hero`,
+ * around here with per-surface keys instead). `navigation` / `footer` use
+ * `PlatformThemeInterceptor`'s `header_file` / `footer_file` Theme defaults,
+ * with this class supplying their portable link and label data through the
+ * page Layout's header/footer container metadata. `hero`,
  * `system-hero`, `agents-automation`, `planning-roadmap`, `proof`,
  * `content-listing`, and `cta` are NOT wired to bespoke widgets in this
  * conversion — see
@@ -58,6 +59,8 @@ use Capell\ThemePlatform\PlatformThemeServiceProvider;
 final class PlatformDemoContent implements ProvidesThemeDemoContent
 {
     private const string BRAND = 'Northwind System';
+
+    private const string HOME_URL = '/theme-platform';
 
     private const string SOLUTIONS_EMAIL = 'solutions@northwind-system.example';
 
@@ -497,10 +500,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
             name: self::BRAND . ' 404',
             title: 'Page not found — ' . self::BRAND,
             slug: 'theme-' . $themeKey . '-404',
-            content: $this->prose(
-                'Page not found',
-                'A not-found page that routes visitors back into the workflows and demo paths.',
-            ),
+            content: $this->recoveryProse(),
             renderData: [
                 'summary' => 'That page has moved or never existed — here is the way back into the system.',
                 'navigation' => $this->navigation(),
@@ -539,13 +539,16 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
 
     /**
      * The layout-builder container payload for a Platform demo surface: a
-     * single 'main' container carrying the shared `page-content` widget
+     * header/footer metadata for the owned Platform chrome, plus a 'main'
+     * container carrying the shared `page-content` widget
      * (so the seeded page's own title/content, kept per-surface above,
      * renders through `x-capell::layout`) followed by one bespoke Night
      * Shift widget instance per `changelog-integrations` / `workflow-rails`
      * / `security-proof` / `newsletter` entry in this surface's
      * {@see sectionCopy()}, in the same order that copy used to render in
-     * `render_data['sections']`.
+     * `render_data['sections']`. The main container carries `dps-shell` so
+     * inherited page content resolves the same dark token scope as the
+     * package-owned widgets that follow it.
      *
      * @return array<string, array<string, mixed>>
      */
@@ -563,8 +566,17 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
         }
 
         return [
+            'header' => [
+                'meta' => ['navigation' => $this->navigation()],
+                'widgets' => [],
+            ],
             'main' => [
+                'meta' => ['html_class' => 'dps-shell'],
                 'widgets' => $widgets,
+            ],
+            'footer' => [
+                'meta' => ['footer' => $this->footer()],
+                'widgets' => [],
             ],
         ];
     }
@@ -921,11 +933,12 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
         return [
             'brand' => self::BRAND,
             'brandName' => self::BRAND,
+            'homeUrl' => self::HOME_URL,
             'items' => [
-                ['label' => 'Workflows', 'url' => '/#workflow-rails'],
-                ['label' => 'Automation', 'url' => '/#agents-automation'],
-                ['label' => 'Roadmap', 'url' => '/#planning-roadmap'],
-                ['label' => 'Security', 'url' => '/#security-proof'],
+                ['label' => 'Workflows', 'url' => self::HOME_URL . '#workflow-rails'],
+                ['label' => 'Workflow library', 'url' => self::HOME_URL . '-directory'],
+                ['label' => 'Integrations', 'url' => self::HOME_URL . '#changelog-integrations'],
+                ['label' => 'Security', 'url' => self::HOME_URL . '#security-proof'],
             ],
             'ctaLabel' => 'Request a demo',
             'ctaUrl' => '/theme-platform-contact',
@@ -943,19 +956,18 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
                 'heading' => 'Product',
                 'title' => 'Product',
                 'links' => [
-                    ['label' => 'Workflows', 'url' => '/#workflow-rails'],
-                    ['label' => 'Automation', 'url' => '/#agents-automation'],
-                    ['label' => 'Roadmap', 'url' => '/#planning-roadmap'],
-                    ['label' => 'Integrations', 'url' => '/#changelog-integrations'],
+                    ['label' => 'Workflows', 'url' => self::HOME_URL . '#workflow-rails'],
+                    ['label' => 'Workflow library', 'url' => self::HOME_URL . '-directory'],
+                    ['label' => 'Integrations', 'url' => self::HOME_URL . '#changelog-integrations'],
                 ],
             ],
             [
                 'heading' => 'Trust',
                 'title' => 'Trust',
                 'links' => [
-                    ['label' => 'Security', 'url' => '/#security-proof'],
+                    ['label' => 'Security', 'url' => self::HOME_URL . '#security-proof'],
                     ['label' => 'Workflow scenario', 'url' => '/theme-platform-detail'],
-                    ['label' => 'Changelog', 'url' => '/#changelog-integrations'],
+                    ['label' => 'Changelog', 'url' => self::HOME_URL . '#changelog-integrations'],
                 ],
             ],
             [
@@ -980,5 +992,16 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
     private function prose(string $heading, string $summary): string
     {
         return sprintf('<h2>%s</h2><p>%s</p>', e($heading), e($summary));
+    }
+
+    private function recoveryProse(): string
+    {
+        return '<h2>Page not found</h2>'
+            . '<p>A not-found page that routes visitors back into the workflows and demo paths.</p>'
+            . '<ul>'
+            . '<li><a href="/theme-platform">Back to Northwind System</a></li>'
+            . '<li><a href="/theme-platform-directory">Browse the workflow library</a></li>'
+            . '<li><a href="/theme-platform-contact">Request a guided demo</a></li>'
+            . '</ul>';
     }
 }

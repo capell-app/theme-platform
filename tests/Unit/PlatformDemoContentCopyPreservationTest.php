@@ -201,6 +201,18 @@ it('uses evaluation evidence instead of fabricated certifications, metrics, or c
         ->not->toContain('6 to 1');
 });
 
+it('keeps the recovery page useful with portable semantic links', function (): void {
+    $notFound = collect((new PlatformDemoContent)->definitions('platform', 'Platform', 'https://platform.test'))
+        ->first(static fn (ThemeDemoPageDefinition $definition): bool => $definition->surface === 'not-found');
+
+    throw_unless($notFound instanceof ThemeDemoPageDefinition, RuntimeException::class, 'Expected a Platform not-found definition.');
+
+    expect($notFound->content)
+        ->toContain('<a href="/theme-platform">Back to Northwind System</a>')
+        ->toContain('<a href="/theme-platform-directory">Browse the workflow library</a>')
+        ->not->toContain('class=');
+});
+
 it('keeps sectionCopy() ordering and types identical to the pre-conversion render_data sections list for the homepage surface', function (): void {
     $content = new PlatformDemoContent;
 

@@ -119,9 +119,16 @@ it('renders real header and footer chrome on the seeded homepage through the hea
     expect($html)
         ->toContain('class="dps-shell')
         ->toContain('<header')
+        ->toContain('<nav')
         ->toContain('<footer')
         ->toContain('id="main-content"')
-        ->toContain('Platform Chrome Render Test')
+        ->toContain('Northwind System')
+        ->toContain('href="/theme-platform"')
+        ->toContain('Workflows')
+        ->toContain('Request a demo')
+        ->toContain('Product')
+        ->toContain('Trust')
+        ->toContain('Company')
         ->not->toContain('capell-app/theme-platform')
         ->not->toContain('authoring');
 
@@ -279,16 +286,17 @@ it('seeds real Layout containers and a page-content Widget through ThemeDemoPage
 
     throw_unless($layout instanceof Layout, RuntimeException::class, 'Expected the seeded homepage to have a Layout.');
 
-    expect($layout->containers)->toBe([
-        'main' => [
-            'widgets' => [
-                ['widget_key' => 'page-content', 'occurrence' => 1],
-                ['widget_key' => 'platform-workflow-rails-homepage-1', 'occurrence' => 1],
-                ['widget_key' => 'platform-changelog-integrations-homepage-1', 'occurrence' => 1],
-                ['widget_key' => 'platform-security-proof-homepage-1', 'occurrence' => 1],
-            ],
-        ],
-    ]);
+    expect(data_get($layout->containers, 'header.meta.navigation.homeUrl'))->toBe('/theme-platform')
+        ->and(data_get($layout->containers, 'header.widgets'))->toBe([])
+        ->and(data_get($layout->containers, 'main.meta.html_class'))->toBe('dps-shell')
+        ->and(data_get($layout->containers, 'main.widgets'))->toBe([
+            ['widget_key' => 'page-content', 'occurrence' => 1],
+            ['widget_key' => 'platform-workflow-rails-homepage-1', 'occurrence' => 1],
+            ['widget_key' => 'platform-changelog-integrations-homepage-1', 'occurrence' => 1],
+            ['widget_key' => 'platform-security-proof-homepage-1', 'occurrence' => 1],
+        ])
+        ->and(data_get($layout->containers, 'footer.meta.footer.columns'))->toHaveCount(3)
+        ->and(data_get($layout->containers, 'footer.widgets'))->toBe([]);
 
     $widget = Widget::query()->firstWhere('key', 'page-content');
 
@@ -318,15 +326,14 @@ it('seeds real Layout containers and a page-content Widget through ThemeDemoPage
 
     throw_unless($contactLayout instanceof Layout, RuntimeException::class, 'Expected the seeded contact page to have a Layout.');
 
-    expect($contactLayout->containers)->toBe([
-        'main' => [
-            'widgets' => [
-                ['widget_key' => 'page-content', 'occurrence' => 1],
-                ['widget_key' => 'platform-security-proof-contact-1', 'occurrence' => 1],
-                ['widget_key' => 'platform-newsletter-contact-1', 'occurrence' => 1],
-            ],
-        ],
-    ]);
+    expect(data_get($contactLayout->containers, 'header.meta.navigation.ctaUrl'))->toBe('/theme-platform-contact')
+        ->and(data_get($contactLayout->containers, 'main.meta.html_class'))->toBe('dps-shell')
+        ->and(data_get($contactLayout->containers, 'main.widgets'))->toBe([
+            ['widget_key' => 'page-content', 'occurrence' => 1],
+            ['widget_key' => 'platform-security-proof-contact-1', 'occurrence' => 1],
+            ['widget_key' => 'platform-newsletter-contact-1', 'occurrence' => 1],
+        ])
+        ->and(data_get($contactLayout->containers, 'footer.meta.footer.columns'))->toHaveCount(3);
 
     $newsletterWidget = Widget::query()->where('key', 'platform-newsletter-contact-1')->firstOrFail();
 
