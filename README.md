@@ -6,9 +6,11 @@
 
 Theme Platform is an **Available**, **No schema impact** Capell theme in the **Capell Themes** product group. It ships as `capell-app/theme-platform` and extends these surfaces: frontend.
 
-Near-black surfaces, refined borders, and product-UI shells for SaaS that works after dark. Roadmaps, changelogs, and security proof - all glowing quietly. Renders through the shared layout-builder container pipeline.
+Theme Platform adds product presentation for workflows, planning roadmaps, changelogs, and security proof. Product content stays in Capell and Layout Builder; the theme controls its public rendering.
 
-After install, admins can select the theme through the core theme management surface. Editors keep using normal Capell content workflows while the package controls public presentation.
+Editors can compose product pages in Layout Builder, and visitors see a dark product interface with roadmap, workflow, and assurance sections.
+
+Evidence: [`src/PlatformThemeServiceProvider.php`](src/PlatformThemeServiceProvider.php), [`resources/views/widget/workflow-rails.blade.php`](resources/views/widget/workflow-rails.blade.php), [`resources/views/widget/security-proof.blade.php`](resources/views/widget/security-proof.blade.php), [`resources/views/sections/planning-roadmap.blade.php`](resources/views/sections/planning-roadmap.blade.php), [`capell.json`](capell.json), [`tests/Feature/PlatformBespokeWidgetsTest.php`](tests/Feature/PlatformBespokeWidgetsTest.php), [`tests/Unit/PublicOutputSafetyTest.php`](tests/Unit/PublicOutputSafetyTest.php).
 
 Status details:
 
@@ -21,9 +23,11 @@ Status details:
 
 ## Why It Matters
 
-**For developers:** The package gives developers package-owned service providers, Actions, and Blade views instead of pushing this behaviour into core or application code.
+**For developers:** The layout-native provider registers typed bespoke widget keys through the shared Layout Builder pipeline.
 
-**For teams:** Near-black surfaces, refined borders, and product-UI shells for SaaS that works after dark.
+**For teams:** Product teams can explain capabilities, plans, releases, and security in one consistent public presentation without duplicating source copy.
+
+Evidence: [`src/PlatformThemeServiceProvider.php`](src/PlatformThemeServiceProvider.php), [`src/Enums/WidgetComponentEnum.php`](src/Enums/WidgetComponentEnum.php), [`tests/Unit/PlatformThemeDefinitionTest.php`](tests/Unit/PlatformThemeDefinitionTest.php), [`resources/views/widget/workflow-rails.blade.php`](resources/views/widget/workflow-rails.blade.php), [`resources/views/widget/security-proof.blade.php`](resources/views/widget/security-proof.blade.php), [`resources/views/sections/planning-roadmap.blade.php`](resources/views/sections/planning-roadmap.blade.php), [`tests/Unit/PlatformDemoContentCopyPreservationTest.php`](tests/Unit/PlatformDemoContentCopyPreservationTest.php).
 
 ## Screens And Workflow
 
@@ -33,27 +37,15 @@ Screenshot contract: `docs/screenshots.json`.
 
 ![Platform Landing page](docs/screenshots/platform-landing.png)
 
+Desktop, tablet, and mobile variants remain defined in the screenshot contract; this list groups them by workflow.
+
 - Platform Homepage (frontend, required).
-- Platform Homepage - Tablet (frontend, optional).
-- Platform Homepage - Mobile (frontend, optional).
 - Platform Landing page (frontend, required).
-- Platform Landing page - Tablet (frontend, optional).
-- Platform Landing page - Mobile (frontend, optional).
 - Platform List page (frontend, required).
-- Platform List page - Tablet (frontend, optional).
-- Platform List page - Mobile (frontend, optional).
 - Platform Search results (frontend, required).
-- Platform Search results - Tablet (frontend, optional).
-- Platform Search results - Mobile (frontend, optional).
 - Platform Contact form (frontend, required).
-- Platform Contact form - Tablet (frontend, optional).
-- Platform Contact form - Mobile (frontend, optional).
 - Platform Page Not Found (frontend, optional).
-- Platform Page Not Found - Tablet (frontend, optional).
-- Platform Page Not Found - Mobile (frontend, optional).
 - Platform Call To Action (frontend, optional).
-- Platform Call To Action - Tablet (frontend, optional).
-- Platform Call To Action - Mobile (frontend, optional).
 
 ## Technical Shape
 
@@ -72,38 +64,42 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 
 ## Install Impact
 
-- Admin navigation: contributes admin extension points through `capell.json`.
+- Required packages: `capell-app/core`, `capell-app/theme-foundation`, `capell-app/frontend`, `capell-app/layout-builder`.
+- Admin navigation: declares `admin-page: ThemeManagementPageContribution`; each Filament page or resource controls its own navigation visibility.
+- Admin/editor extensions: none declared.
 - Permissions: none declared in `capell.json`.
-- Public routes: none detected in package route files.
+- Public routes: none declared.
 - Database changes: no package migrations declared.
+- Config: no package config files.
 - Settings: no package settings declared.
-- Queues or schedules: none detected in standard package paths.
+- Queues or schedules: none declared.
 - Cache tags: `theme-platform`.
 - Commands: `capell:theme-platform-demo`.
 
 ## Common Pitfalls
 
+- Keep required Capell packages on compatible v4 releases: `capell-app/core`, `capell-app/theme-foundation`, `capell-app/frontend`, `capell-app/layout-builder`.
 - Keep public Blade and cached HTML free of authoring markers, model IDs, permissions, signed editor URLs, and lazy database queries.
-- Keep `composer.json`, `composer.local.json`, `capell.json`, docs, screenshots, and tests aligned when the package surface changes.
+- Custom write integrations must preserve invalidation for `theme-platform` cache tags.
 
 ## Troubleshooting
 
 | Symptom | Likely cause | Check | Fix |
 | --- | --- | --- | --- |
 | Package surface is missing after install | Provider or manifest is not loaded | Confirm `capell.json`, package `composer.json`, and provider registration | Reinstall the package, refresh Composer autoload, and clear host caches |
-| Background work does not run | Queue worker or scheduled command is not active | Check package jobs, commands, and host scheduler configuration | Start the queue or scheduler, then run the focused command or package test |
 | Public output leaks unexpected state | Render data, cache variation, or authoring boundary has regressed | Check public Blade, cache tags, and public-output safety tests | Move data loading out of Blade and rerun the package public-output tests |
 
 ## Quick Start
 
 1. Install the package: `composer require capell-app/theme-platform`.
-2. Run the required setup: `php artisan capell:theme-platform-demo`.
-3. Verify the package provider is registered and the related frontend, command, or extension point is active.
+2. No package-specific setup command or migrations are declared.
+3. Open the Platform Homepage and confirm the public output renders without admin state.
 
 ## Next Steps
 
 - [Package docs](docs/README.md)
 - [Overview](docs/overview.md)
+- [Troubleshooting](#troubleshooting)
 - [Screenshot contract](docs/screenshots.json)
 - [Marketplace assets](docs/assets/marketplace/)
 - [Capell content language plan](../../docs/CONTENT_LANGUAGE_PLAN.md)

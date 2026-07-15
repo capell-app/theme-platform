@@ -79,7 +79,10 @@ it('keeps the inherited layout-native hero readable on the dark Platform surface
     $css = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/css/theme-platform.css');
 
     expect($css)->toContain('.theme-hero h1')
-        ->and($css)->toContain('color: var(--theme-foreground, #f4f6ff);');
+        ->and($css)->toContain('color: var(--theme-foreground, #f4f6ff);')
+        ->and($css)->toContain('.capell-page-content')
+        ->and($css)->toContain('.capell-widget-hero h2')
+        ->and($css)->toContain('.capell-widget-hero > section > div');
 });
 
 it('keeps compact chrome touch-safe without clipping the footer reveal', function (): void {

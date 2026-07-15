@@ -108,7 +108,9 @@
     padding-block: clamp(5rem, 10vw, 9rem);
 }
 
-.dps-shell .capell-standard-page-content :is(h1, h2, h3, h4, h5, h6) {
+.capell-page-content > :is(h1, h2),
+.capell-page-content > div > :is(h1, h2),
+.capell-standard-page-content :is(h1, h2, h3, h4, h5, h6) {
     color: var(--theme-foreground, #f4f6ff);
 }
 
@@ -140,6 +142,26 @@
     display: inline-flex;
     min-block-size: 2.75rem;
     text-underline-offset: 0.25rem;
+}
+
+/* Foundation's shared hero widget uses light-canvas utility colours. Platform's
+   asset is scoped to this active theme, so restore the preset's dark surface
+   and foreground tokens at the integration seam. */
+.capell-widget-hero {
+    background: var(--theme-surface, #090a10);
+    color: var(--theme-foreground, #f4f6ff);
+}
+
+.capell-widget-hero h2 {
+    color: var(--theme-foreground, #f4f6ff);
+}
+
+.capell-widget-hero > section > div {
+    color: color-mix(
+        in srgb,
+        var(--theme-foreground, #f4f6ff) 70%,
+        transparent
+    );
 }
 
 .dps-shell h1,
