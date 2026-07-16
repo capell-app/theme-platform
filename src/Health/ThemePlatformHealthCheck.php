@@ -28,12 +28,10 @@ final class ThemePlatformHealthCheck implements ChecksExtensionHealth
         'resources/views/sections/newsletter.blade.php',
         'resources/views/sections/cta.blade.php',
         'resources/views/sections/footer.blade.php',
-        // Layout-native chrome and bespoke widget views (mirrors Liquid Glass's conversion).
+        // Layout-native chrome and the validated package widget dispatcher.
         'resources/views/header/index.blade.php',
         'resources/views/footer.blade.php',
-        'resources/views/widget/changelog-integrations.blade.php',
-        'resources/views/widget/workflow-rails.blade.php',
-        'resources/views/widget/security-proof.blade.php',
+        'resources/views/widget/section.blade.php',
     ];
 
     public static function compatibleCapellApiVersion(): string

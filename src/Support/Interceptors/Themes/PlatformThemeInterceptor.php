@@ -20,7 +20,7 @@ use Capell\Core\Models\Theme;
  *
  * `header_file` / `footer_file` are `x-capell::layout.index`'s own
  * documented per-theme chrome override seam (its `<x-dynamic-component>`
- * fallback) — see `PlatformThemeServiceProvider::registerLayoutAreas()`
+ * fallback) — see `PlatformThemeServiceProvider::boot()`
  * for why this is used instead of a Blade view-chain override of the
  * `capell::header.index` / `capell::footer.index` class-aliased components.
  */

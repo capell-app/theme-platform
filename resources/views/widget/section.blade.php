@@ -1,0 +1,23 @@
+@php
+    $section = is_object($widget) && method_exists($widget, 'getAttribute')
+        ? (array) $widget->getAttribute('meta')
+        : [];
+    $type = is_string($section['type'] ?? null) ? $section['type'] : '';
+    $allowedTypes = [
+        'hero',
+        'system-hero',
+        'changelog-integrations',
+        'workflow-rails',
+        'agents-automation',
+        'planning-roadmap',
+        'security-proof',
+        'proof',
+        'content-listing',
+        'newsletter',
+        'cta',
+    ];
+@endphp
+
+@if (in_array($type, $allowedTypes, true) && view()->exists('capell-theme-platform::sections.' . $type))
+    @include ('capell-theme-platform::sections.' . $type, ['section' => $section])
+@endif

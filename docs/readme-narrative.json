@@ -3,8 +3,7 @@
         "text": "Theme Platform adds product presentation for workflows, planning roadmaps, changelogs, and security proof. Product content stays in Capell and Layout Builder; the theme controls its public rendering.",
         "evidence": [
             "src/PlatformThemeServiceProvider.php",
-            "resources/views/widget/workflow-rails.blade.php",
-            "resources/views/widget/security-proof.blade.php",
+            "resources/views/widget/section.blade.php",
             "resources/views/sections/planning-roadmap.blade.php"
         ]
     },
@@ -28,8 +27,7 @@
         "teams": {
             "text": "Product teams can explain capabilities, plans, releases, and security in one consistent public presentation without duplicating source copy.",
             "evidence": [
-                "resources/views/widget/workflow-rails.blade.php",
-                "resources/views/widget/security-proof.blade.php",
+                "resources/views/widget/section.blade.php",
                 "resources/views/sections/planning-roadmap.blade.php",
                 "tests/Unit/PlatformDemoContentCopyPreservationTest.php"
             ]

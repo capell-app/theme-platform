@@ -19,8 +19,8 @@ it('defines the platform renderer contract', function (): void {
         ->and($definition->description)->toContain('Near-black surfaces')
         ->and($definition->tags)->toContain('Dark SaaS', 'Product System', 'Workflows', 'Automation', 'Security')
         ->and($definition->bestFit)->toContain('Product-led SaaS', 'Workflow platforms', 'Technical operations tools')
-        ->and($definition->includedSections)->toContain('workflow-rails', 'changelog-integrations', 'security-proof', 'newsletter')
-        ->and($definition->assets)->toBe(['css' => 'vendor/capell/themes/platform.css'])
+        ->and($definition->includedSections)->toContain('hero', 'workflow-rails', 'changelog-integrations', 'security-proof', 'newsletter', 'cta')
+        ->and($definition->assets)->toBe([])
         ->and($definition->presets)->toHaveCount(2)
         ->and($definition->presets[0]->key)->toBe('platform')
         ->and($definition->runtime->value)->toBe('blade')
@@ -73,6 +73,13 @@ it('registers Platform theme assets when the package is installed', function ():
         ->and($packageSources)->toContain('resources/views/**/*.blade.php');
 
     CapellCore::clearPackages();
+});
+
+it('keeps the health-check view inventory aligned with the shared widget dispatcher', function (): void {
+    $result = (new ThemePlatformHealthCheck)->requiredViewsCheck();
+
+    expect($result->passed)->toBeTrue()
+        ->and($result->message)->toBe('All required theme Blade views are present.');
 });
 
 it('keeps the inherited layout-native hero readable on the dark Platform surface', function (): void {

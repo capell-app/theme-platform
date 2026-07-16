@@ -14,7 +14,7 @@
 {{--
     Platform's own footer chrome, wired through `Theme::meta.footer_file`
     (see `layout/index.blade.php`'s `<x-dynamic-component>` fallback and
-    `PlatformThemeServiceProvider::registerLayoutAreas()`'s docblock) —
+    `PlatformThemeServiceProvider::boot()`) —
     mirrors `capell-theme-liquid-glass::footer` exactly.
 
     Renders the shared `footer` layout-builder area so any widgets an admin

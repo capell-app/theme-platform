@@ -4,32 +4,25 @@ declare(strict_types=1);
 
 namespace Capell\ThemePlatform\Enums;
 
-use Capell\ThemePlatform\PlatformThemeServiceProvider;
-
 /**
- * Platform's own bespoke layout-builder widget component keys.
+ * Platform-owned layout-builder widget component keys.
  *
- * These are registered against the shared, cross-package
- * `Capell\Core\Support\Renderables\RenderableRegistry` (type
- * `layout-widget`) by {@see PlatformThemeServiceProvider}, mirroring the
- * pattern `Capell\ThemeLiquidGlass\Enums\WidgetComponentEnum`
- * established for the reference layout-native theme conversion.
- *
- * These four are Platform's own bespoke, non-foundation sections
- * (changelog/integrations, workflow rails, security proof, newsletter) —
- * the theme's most distinctive product-UI shells. `navigation` / `footer`
- * are wired separately through `PlatformThemeInterceptor`'s `header_file` /
- * `footer_file` Theme defaults, not through this enum. `hero` /
- * `system-hero` / `agents-automation` / `planning-roadmap` / `proof` /
- * `content-listing` / `cta` are NOT given bespoke widget treatment in this
- * conversion — see
- * `PlatformThemeServiceProvider::registerLayoutAreas()`'s "NOTE on scope"
- * for why, mirroring Liquid Glass's own documented scope decision.
+ * Every buyer-visible main-content section has its own package key. The
+ * shared registry therefore never needs a theme-aware override and booting
+ * Platform cannot change another theme's rendering. Navigation and footer
+ * remain on the scoped Theme chrome interceptor rather than this enum.
  */
 enum WidgetComponentEnum: string
 {
+    case Hero = 'capell.widget.platform.hero';
+    case SystemHero = 'capell.widget.platform.system-hero';
     case ChangelogIntegrations = 'capell.widget.platform.changelog-integrations';
     case WorkflowRails = 'capell.widget.platform.workflow-rails';
+    case AgentsAutomation = 'capell.widget.platform.agents-automation';
+    case PlanningRoadmap = 'capell.widget.platform.planning-roadmap';
     case SecurityProof = 'capell.widget.platform.security-proof';
+    case Proof = 'capell.widget.platform.proof';
+    case ContentListing = 'capell.widget.platform.content-listing';
     case Newsletter = 'capell.widget.platform.newsletter';
+    case Cta = 'capell.widget.platform.cta';
 }

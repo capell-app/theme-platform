@@ -15,46 +15,16 @@ use Capell\ThemePlatform\PlatformThemeServiceProvider;
 /**
  * Complete, vertical-authentic demo content for the Platform theme.
  *
- * Platform is definition-only (see PlatformThemeServiceProvider): it
- * registers no ThemeRenderer or section renderers, so every surface renders
- * through the shared `x-capell::layout` + layout-builder container pipeline
- * instead of the legacy section-rendering pipeline. Each surface below seeds
- * a `containers` payload (a 'main' container carrying a `page-content`
- * widget plus one bespoke Platform widget instance per
- * `changelog-integrations` / `workflow-rails` / `security-proof` /
- * `newsletter` entry in that surface's {@see sectionCopy()}) plus the
- * matching `widgets` blueprint `ThemeDemoPageInstaller` dispatches through
- * `Capell\LayoutBuilder\Support\Creator\WidgetCreator` before writing the
- * containers onto the page's Layout. The page's own `content`/`title` is what
- * the page-content widget renders. Most copy is preserved from the previous
- * section renderer, while the commercial-readiness pass deliberately replaces
- * unverifiable customer, certification, and performance claims with evaluation
- * scenarios and evidence categories.
+ * Platform is definition-only: every surface renders through the shared
+ * `x-capell::layout` pipeline, while every buyer-visible section uses a new,
+ * package-owned `capell.widget.platform.*` key. This keeps Platform art
+ * direction complete without replacing any shared Foundation renderable.
  *
- * WIDGET WIRING SCOPE (mirrors Liquid Glass's task "C2"): {@see sectionCopy()}
- * recovers the real, previously-authored per-surface copy that the
- * section-builder→layout-builder conversion stopped rendering. Of the nine
- * section types that copy covers, four — `changelog-integrations`,
- * `workflow-rails`, `security-proof`, `newsletter` — are Platform's own
- * bespoke, signature sections (the theme's most distinctive product-UI
- * shells) and are wired below into real
- * `capell.widget.platform.{changelog-integrations,workflow-rails,security-proof,newsletter}`
- * widget instances (one per occurrence per surface, via
- * `WidgetCreator::bespokeContentWidget()`, since each surface's copy differs
- * and a single shared `Widget` row per type would have one surface clobber
- * another's copy — the same singleton constraint `page-content` has, worked
- * around here with per-surface keys instead). `navigation` / `footer` use
- * `PlatformThemeInterceptor`'s `header_file` / `footer_file` Theme defaults,
- * with this class supplying their portable link and label data through the
- * page Layout's header/footer container metadata. `hero`,
- * `system-hero`, `agents-automation`, `planning-roadmap`, `proof`,
- * `content-listing`, and `cta` are NOT wired to bespoke widgets in this
- * conversion — see
- * `PlatformThemeServiceProvider::registerLayoutAreas()`'s "NOTE on scope"
- * for why (no per-theme override seam exists yet for the shared foundation
- * widget views those sections would otherwise map to). Their copy remains
- * intentionally inert in {@see sectionCopy()} for the same reason and is
- * preserved here for whenever that follow-up design decision lands.
+ * The page's portable content follows the owned hero. All authored section
+ * copy is live. The contact surface uses a direct email action and the shared
+ * query-free newsletter integration instead of pretending the theme owns a
+ * request backend. Navigation and footer remain on the scoped Platform Theme
+ * chrome interceptor.
  */
 final class PlatformDemoContent implements ProvidesThemeDemoContent
 {
@@ -65,17 +35,23 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
     private const string SOLUTIONS_EMAIL = 'solutions@northwind-system.example';
 
     /**
-     * Bespoke Platform section types that {@see sectionCopy()} may
-     * contain and that this class turns into real, seeded
-     * `capell.widget.platform.*` widget instances (see class docblock).
+     * Platform section types that {@see sectionCopy()} may contain and that
+     * this class turns into real, surface-scoped widget instances.
      *
      * @var array<string, WidgetComponentEnum>
      */
-    private const array BESPOKE_SECTION_WIDGETS = [
+    private const array SECTION_WIDGETS = [
+        'hero' => WidgetComponentEnum::Hero,
+        'system-hero' => WidgetComponentEnum::SystemHero,
         'changelog-integrations' => WidgetComponentEnum::ChangelogIntegrations,
         'workflow-rails' => WidgetComponentEnum::WorkflowRails,
+        'agents-automation' => WidgetComponentEnum::AgentsAutomation,
+        'planning-roadmap' => WidgetComponentEnum::PlanningRoadmap,
         'security-proof' => WidgetComponentEnum::SecurityProof,
+        'proof' => WidgetComponentEnum::Proof,
+        'content-listing' => WidgetComponentEnum::ContentListing,
         'newsletter' => WidgetComponentEnum::Newsletter,
+        'cta' => WidgetComponentEnum::Cta,
     ];
 
     /**
@@ -97,19 +73,8 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
     }
 
     /**
-     * The real, previously-authored per-surface section copy that the
-     * section-builder→layout-builder conversion stopped rendering. Recovered
-     * here, keyed by `surface`, in the same order it used to appear in
-     * `render_data['sections']`. Buyer-facing claims may be revised when the
-     * demo cannot substantiate them.
-     *
-     * {@see bespokeSectionsForSurface()} reads this to seed real
-     * `capell.widget.platform.{changelog-integrations,workflow-rails,security-proof,newsletter}`
-     * widgets (see class docblock "WIDGET WIRING SCOPE"); the `hero`,
-     * `system-hero`, `agents-automation`, `planning-roadmap`, `proof`,
-     * `content-listing`, `newsletter`, and `cta` entries this method also
-     * returns are not consumed by anything yet, for the reason documented
-     * there.
+     * Buyer-visible per-surface section copy, in public reading order. Every
+     * returned type is persisted as a package-owned Layout Builder widget.
      *
      * @return list<array<string, mixed>>
      */
@@ -343,16 +308,8 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
     }
 
     /**
-     * The `empty` surface's real, previously-authored inline content-listing
-     * empty-state copy (distinct from the shared {@see contentListingSection()}
-     * builder used by other surfaces) that the section-builder→layout-builder
-     * conversion stopped rendering. Recovered here, verbatim.
-     *
-     * Still not consumed by anything: `content-listing` is one of the
-     * sections this conversion deliberately did not wire to a bespoke
-     * widget (see class docblock "WIDGET WIRING SCOPE"). Preserved here for
-     * whenever a per-theme override seam for `capell.widget.page.latest`
-     * exists.
+     * The empty surface's deliberately item-free listing state, distinct from
+     * the populated library builder used by the other surfaces.
      *
      * @return array<string, mixed>
      */
@@ -384,6 +341,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
                 'summary' => 'Northwind System is the dark operating surface where product teams run workflows, automation, roadmaps, and security proof from one place.',
                 'navigation' => $this->navigation(),
                 'footer' => $this->footer(),
+                'sections' => $this->sectionCopy('homepage'),
             ],
             type: PageTypeEnum::Home,
             layout: LayoutEnum::Home,
@@ -410,6 +368,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
                 'summary' => 'A scannable index of the workflows, automation runs, and integrations available across Northwind System.',
                 'navigation' => $this->navigation(),
                 'footer' => $this->footer(),
+                'sections' => $this->sectionCopy('directory'),
             ],
             layout: LayoutEnum::Results,
             containers: $this->containers('directory'),
@@ -435,6 +394,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
                 'summary' => 'An evaluation scenario for consolidating triage, planning, and release into a traceable workflow.',
                 'navigation' => $this->navigation(),
                 'footer' => $this->footer(),
+                'sections' => $this->sectionCopy('detail'),
             ],
             containers: $this->containers('detail'),
             widgets: $this->widgets('detail'),
@@ -459,6 +419,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
                 'summary' => 'Request a demo and a solutions engineer will walk your team through the system on your own workflows.',
                 'navigation' => $this->navigation(),
                 'footer' => $this->footer(),
+                'sections' => $this->sectionCopy('contact'),
             ],
             layout: LayoutEnum::System,
             containers: $this->containers('contact'),
@@ -484,6 +445,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
                 'summary' => 'No workflows match that filter yet — but the system can still point your team somewhere useful.',
                 'navigation' => $this->navigation(),
                 'footer' => $this->footer(),
+                'sections' => $this->sectionCopy('empty'),
             ],
             containers: $this->containers('empty'),
             widgets: $this->widgets('empty'),
@@ -505,6 +467,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
                 'summary' => 'That page has moved or never existed — here is the way back into the system.',
                 'navigation' => $this->navigation(),
                 'footer' => $this->footer(),
+                'sections' => $this->sectionCopy('not-found'),
             ],
             type: PageTypeEnum::NotFound,
             layout: LayoutEnum::System,
@@ -531,6 +494,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
                 'summary' => 'Ready to run your team on one system? Start a guided pilot on Northwind System.',
                 'navigation' => $this->navigation(),
                 'footer' => $this->footer(),
+                'sections' => $this->sectionCopy('cta'),
             ],
             containers: $this->containers('cta'),
             widgets: $this->widgets('cta'),
@@ -538,31 +502,27 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
     }
 
     /**
-     * The layout-builder container payload for a Platform demo surface: a
-     * header/footer metadata for the owned Platform chrome, plus a 'main'
-     * container carrying the shared `page-content` widget
-     * (so the seeded page's own title/content, kept per-surface above,
-     * renders through `x-capell::layout`) followed by one bespoke Night
-     * Shift widget instance per `changelog-integrations` / `workflow-rails`
-     * / `security-proof` / `newsletter` entry in this surface's
-     * {@see sectionCopy()}, in the same order that copy used to render in
-     * `render_data['sections']`. The main container carries `dps-shell` so
-     * inherited page content resolves the same dark token scope as the
-     * package-owned widgets that follow it.
-     *
      * @return array<string, array<string, mixed>>
      */
     private function containers(string $surface): array
     {
-        $widgets = [
-            ['widget_key' => 'page-content', 'occurrence' => 1],
-        ];
+        $widgets = [];
+        $pageContentInserted = false;
 
-        foreach ($this->bespokeSectionsForSurface($surface) as $bespokeSection) {
+        foreach ($this->sectionsForSurface($surface) as $section) {
             $widgets[] = [
-                'widget_key' => $bespokeSection['key'],
+                'widget_key' => $section['key'],
                 'occurrence' => 1,
             ];
+
+            if (($section['meta']['type'] ?? null) === 'hero') {
+                $widgets[] = $this->pageContentWidgetReference();
+                $pageContentInserted = true;
+            }
+        }
+
+        if (! $pageContentInserted) {
+            array_unshift($widgets, $this->pageContentWidgetReference());
         }
 
         return [
@@ -582,17 +542,6 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
     }
 
     /**
-     * Widget blueprints `ThemeDemoPageInstaller::createDefinitionWidgets()`
-     * dispatches through `WidgetCreator` before `containers()` above is
-     * written onto the page's Layout, so every referenced `widget_key`
-     * exists: the shared `page-content` widget, plus one
-     * `WidgetCreator::bespokeContentWidget()` call per bespoke Platform
-     * section this surface's {@see sectionCopy()} carries, each with its own
-     * surface-scoped `key` and real seeded copy as `meta` (so, e.g.,
-     * `homepage`'s `security-proof` widget and `contact`'s `security-proof`
-     * widget are distinct `Widget` rows with distinct copy, not one shared
-     * row that would have one surface's copy clobber another's).
-     *
      * @return list<array{method: string, args?: array<array-key, mixed>}>
      */
     private function widgets(string $surface): array
@@ -601,14 +550,14 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
             ['method' => 'pageContentWidget'],
         ];
 
-        foreach ($this->bespokeSectionsForSurface($surface) as $bespokeSection) {
+        foreach ($this->sectionsForSurface($surface) as $section) {
             $widgets[] = [
                 'method' => 'bespokeContentWidget',
                 'args' => [
-                    $bespokeSection['key'],
-                    $bespokeSection['name'],
-                    $bespokeSection['component'],
-                    $bespokeSection['meta'],
+                    $section['key'],
+                    $section['name'],
+                    $section['component'],
+                    $section['meta'],
                 ],
             ];
         }
@@ -617,42 +566,48 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
     }
 
     /**
-     * The ordered list of this surface's `changelog-integrations` /
-     * `workflow-rails` / `security-proof` / `newsletter` section-copy entries (see
-     * {@see BESPOKE_SECTION_WIDGETS}), each resolved to the widget key,
-     * display name, component, and meta {@see containers()} and
-     * {@see widgets()} need. Surface-scoped, 1-indexed-occurrence widget
-     * keys (e.g. `platform-security-proof-homepage-1`) keep each
-     * surface's copy on its own `Widget` row even though several surfaces
-     * reuse the same section type.
-     *
      * @return list<array{key: string, name: string, component: string, meta: array<string, mixed>}>
      */
-    private function bespokeSectionsForSurface(string $surface): array
+    private function sectionsForSurface(string $surface): array
     {
-        $bespokeSections = [];
+        $resolvedSections = [];
         $occurrenceByType = [];
 
         foreach ($this->sectionCopy($surface) as $section) {
             $type = $section['type'] ?? null;
 
-            if (! is_string($type) || ! array_key_exists($type, self::BESPOKE_SECTION_WIDGETS)) {
+            if (! is_string($type) || ! array_key_exists($type, self::SECTION_WIDGETS)) {
                 continue;
             }
 
             $occurrenceByType[$type] = ($occurrenceByType[$type] ?? 0) + 1;
             $occurrence = $occurrenceByType[$type];
-            $component = self::BESPOKE_SECTION_WIDGETS[$type];
+            $component = self::SECTION_WIDGETS[$type];
 
-            $bespokeSections[] = [
+            $resolvedSections[] = [
                 'key' => sprintf('platform-%s-%s-%d', $type, $surface, $occurrence),
-                'name' => sprintf('Platform %s (%s)', ucfirst($type), $surface),
+                'name' => sprintf('Platform %s (%s)', ucwords(str_replace('-', ' ', $type)), $surface),
                 'component' => $component->value,
                 'meta' => $section,
             ];
         }
 
-        return $bespokeSections;
+        return $resolvedSections;
+    }
+
+    /**
+     * Keep portable page copy immediately after the owned hero without
+     * repeating the page title as a second primary heading.
+     *
+     * @return array{widget_key: string, occurrence: int, meta: array{page_content: list<string>}}
+     */
+    private function pageContentWidgetReference(): array
+    {
+        return [
+            'widget_key' => 'page-content',
+            'occurrence' => 1,
+            'meta' => ['page_content' => ['content']],
+        ];
     }
 
     /**

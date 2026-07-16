@@ -23,7 +23,7 @@ use function Pest\Laravel\get;
 
 /*
 |--------------------------------------------------------------------------
-| Platform bespoke widgets, header/footer chrome seam
+| Platform-owned widgets, header/footer chrome seam
 |--------------------------------------------------------------------------
 |
 | Mirrors LiquidGlassBespokeWidgetsTest exactly. This file does NOT call
@@ -34,7 +34,7 @@ use function Pest\Laravel\get;
 |
 */
 
-function bootPlatformThemeForBespokeWidgetTests(): void
+function bootPlatformThemeForWidgetTests(): void
 {
     CapellCore::forcePackageInstalled(PlatformThemeServiceProvider::$packageName);
 
@@ -47,21 +47,8 @@ function bootPlatformThemeForBespokeWidgetTests(): void
     $provider->boot($registry);
 }
 
-/**
- * @param  list<array<string, mixed>>  $sections
- * @return array<string, mixed>
- */
-function nightShiftSectionOfType(array $sections, string $type): array
-{
-    $section = collect($sections)->firstWhere('type', $type);
-
-    throw_unless(is_array($section), RuntimeException::class, sprintf('Expected a [%s] section in the demo copy under test.', $type));
-
-    return $section;
-}
-
 it('sets header_file and footer_file defaults on a seeded Platform Theme via PlatformThemeInterceptor', function (): void {
-    bootPlatformThemeForBespokeWidgetTests();
+    bootPlatformThemeForWidgetTests();
 
     ThemeDemoPageInstaller::run(
         data: new ThemeDemoInstallData(
@@ -84,7 +71,7 @@ it('sets header_file and footer_file defaults on a seeded Platform Theme via Pla
 });
 
 it('renders real header and footer chrome on the seeded homepage through the header_file/footer_file seam', function (): void {
-    bootPlatformThemeForBespokeWidgetTests();
+    bootPlatformThemeForWidgetTests();
 
     ThemeDemoPageInstaller::run(
         data: new ThemeDemoInstallData(
@@ -122,6 +109,14 @@ it('renders real header and footer chrome on the seeded homepage through the hea
         ->toContain('<nav')
         ->toContain('<footer')
         ->toContain('id="main-content"')
+        ->toContain('id="hero"')
+        ->toContain('id="system-hero"')
+        ->toContain('id="agents-automation"')
+        ->toContain('id="planning-roadmap"')
+        ->toContain('id="changelog-integrations"')
+        ->toContain('id="security-proof"')
+        ->toContain('id="proof"')
+        ->toContain('id="cta"')
         ->toContain('Northwind System')
         ->toContain('href="/theme-platform"')
         ->toContain('Workflows')
@@ -132,82 +127,118 @@ it('renders real header and footer chrome on the seeded homepage through the hea
         ->not->toContain('capell-app/theme-platform')
         ->not->toContain('authoring');
 
+    expect(substr_count($html, '<h1'))->toBe(1);
+
     CapellCore::clearPackages();
     resolve(ThemeRegistry::class)->reset();
 });
 
-it('renders each bespoke widget view with real seeded copy and expected content fragments', function (): void {
-    bootPlatformThemeForBespokeWidgetTests();
+it('renders a complete contact journey with direct contact and query-free newsletter paths', function (): void {
+    bootPlatformThemeForWidgetTests();
+
+    ThemeDemoPageInstaller::run(
+        data: new ThemeDemoInstallData(
+            siteNames: ['Platform Contact Render Test'],
+            languageCodes: ['en'],
+            baseUrl: 'https://platform.contact-render-test.test',
+        ),
+        themeKey: PlatformThemeServiceProvider::THEME_KEY,
+        themeName: 'Platform',
+        contentProvider: new PlatformDemoContent,
+    );
+
+    $contact = Page::query()
+        ->where('meta->theme_demo->theme_key', PlatformThemeServiceProvider::THEME_KEY)
+        ->where('meta->theme_demo->surface', 'contact')
+        ->firstOrFail();
+
+    $contact->loadMissing(['pageUrl.siteDomain', 'translations']);
+    $pageUrl = $contact->pageUrl;
+
+    throw_unless($pageUrl instanceof PageUrl, RuntimeException::class, 'Expected the seeded contact page to have a PageUrl.');
+
+    $response = get($pageUrl->full_url);
+    $response->assertOk();
+
+    $html = $response->getContent();
+
+    expect($html)->toBeString();
+
+    $hasNewsletterForm = str_contains($html, 'data-newsletter-form');
+    $hasNewsletterFallback = str_contains($html, 'data-newsletter-unavailable');
+
+    expect($html)
+        ->toContain('id="hero"')
+        ->toContain('id="system-hero"')
+        ->toContain('id="security-proof"')
+        ->toContain('id="newsletter"')
+        ->toContain('href="mailto:solutions@northwind-system.example"')
+        ->not->toContain('capell-app/theme-platform')
+        ->not->toContain('authoring')
+        ->and($hasNewsletterForm || $hasNewsletterFallback)->toBeTrue()
+        ->and(substr_count($html, '<h1'))->toBe(1);
+
+    CapellCore::clearPackages();
+    resolve(ThemeRegistry::class)->reset();
+});
+
+it('renders every Platform-owned section through the shared package wrapper', function (): void {
+    bootPlatformThemeForWidgetTests();
 
     $demoContent = new PlatformDemoContent;
-    $homepageCopy = $demoContent->sectionCopy('homepage');
-    $contactCopy = $demoContent->sectionCopy('contact');
-    $changelogSection = nightShiftSectionOfType($homepageCopy, 'changelog-integrations');
-    $workflowRailsSection = nightShiftSectionOfType($homepageCopy, 'workflow-rails');
-    $securityProofSection = nightShiftSectionOfType($homepageCopy, 'security-proof');
-    $newsletterSection = nightShiftSectionOfType($contactCopy, 'newsletter');
+    $sectionsByType = collect(['homepage', 'directory', 'detail', 'contact', 'empty', 'not-found', 'cta'])
+        ->flatMap(static fn (string $surface): array => $demoContent->sectionCopy($surface))
+        ->keyBy('type');
+    $renderedByType = [];
 
-    $changelogWidget = resolve(WidgetCreator::class)->bespokeContentWidget(
-        key: 'platform-changelog-integrations-render-test-1',
-        name: 'Changelog render test',
-        component: WidgetComponentEnum::ChangelogIntegrations->value,
-        meta: $changelogSection,
-    );
-    $workflowRailsWidget = resolve(WidgetCreator::class)->bespokeContentWidget(
-        key: 'platform-workflow-rails-render-test-1',
-        name: 'Workflow rails render test',
-        component: WidgetComponentEnum::WorkflowRails->value,
-        meta: $workflowRailsSection,
-    );
-    $securityProofWidget = resolve(WidgetCreator::class)->bespokeContentWidget(
-        key: 'platform-security-proof-render-test-1',
-        name: 'Security proof render test',
-        component: WidgetComponentEnum::SecurityProof->value,
-        meta: $securityProofSection,
-    );
-    $newsletterWidget = resolve(WidgetCreator::class)->bespokeContentWidget(
-        key: 'platform-newsletter-render-test-1',
-        name: 'Newsletter render test',
-        component: WidgetComponentEnum::Newsletter->value,
-        meta: $newsletterSection,
-    );
+    foreach (WidgetComponentEnum::cases() as $component) {
+        $type = str_replace('capell.widget.platform.', '', $component->value);
+        $section = $sectionsByType->get($type);
 
-    $changelogHtml = view('capell-theme-platform::widget.changelog-integrations', ['widget' => $changelogWidget])->render();
-    $workflowRailsHtml = view('capell-theme-platform::widget.workflow-rails', ['widget' => $workflowRailsWidget])->render();
-    $securityProofHtml = view('capell-theme-platform::widget.security-proof', ['widget' => $securityProofWidget])->render();
-    $newsletterHtml = view('capell-theme-platform::widget.newsletter', ['widget' => $newsletterWidget])->render();
+        throw_unless(is_array($section), RuntimeException::class, sprintf('Expected a [%s] Platform section.', $type));
 
-    expect($changelogHtml)
+        $widget = resolve(WidgetCreator::class)->bespokeContentWidget(
+            key: sprintf('platform-%s-render-test-1', $type),
+            name: sprintf('Platform %s render test', $type),
+            component: $component->value,
+            meta: $section,
+        );
+        $html = view('capell-theme-platform::widget.section', ['widget' => $widget])->render();
+
+        expect($html)
+            ->not->toBe('')
+            ->not->toContain('capell-app/theme-platform')
+            ->not->toContain('authoring');
+
+        $renderedByType[$type] = $html;
+    }
+
+    expect($renderedByType)->toHaveCount(count(WidgetComponentEnum::cases()));
+
+    expect($renderedByType['changelog-integrations'])
         ->toContain('Changelog and integrations, always in sync')
-        ->toContain('Linked to your repos')
-        ->not->toContain('capell-app/theme-platform');
+        ->toContain('Linked to your repos');
 
-    expect($workflowRailsHtml)
-        ->toContain('Workflows that move work without the busywork')
-        ->toContain('Triage rail')
-        ->not->toContain('capell-app/theme-platform');
+    expect($renderedByType['workflow-rails'])->toContain('Triage rail');
 
-    expect($securityProofHtml)
-        ->toContain('Security review, organised for real decisions')
-        ->toContain('Identity review')
+    expect($renderedByType['security-proof'])
+        ->toContain('Identity and access')
         ->toContain('Configuration walkthrough')
         ->toContain('aria-label="Procurement evidence categories"')
         ->not->toContain('SOC 2 Type II')
-        ->not->toContain('99.95% uptime')
-        ->not->toContain('capell-app/theme-platform');
+        ->not->toContain('99.95% uptime');
 
-    expect($newsletterHtml)
+    expect($renderedByType['newsletter'])
         ->toContain('Prefer to just follow along?')
         ->toContain('data-newsletter-unavailable')
         ->not->toContain('<form')
-        ->toContain('type="email"')
-        ->not->toContain('capell-app/theme-platform');
+        ->toContain('type="email"');
 
     CapellCore::clearPackages();
 });
 
 it('creates distinctly-keyed security-proof widgets per surface so copy does not clobber across surfaces', function (): void {
-    bootPlatformThemeForBespokeWidgetTests();
+    bootPlatformThemeForWidgetTests();
 
     ThemeDemoPageInstaller::run(
         data: new ThemeDemoInstallData(
@@ -220,18 +251,8 @@ it('creates distinctly-keyed security-proof widgets per surface so copy does not
         contentProvider: new PlatformDemoContent,
     );
 
-    // `contact` (LayoutEnum::System) is used deliberately here rather than
-    // `cta` (LayoutEnum::Default): `ThemeDemoPageInstaller::installLayoutContainers()`
-    // resolves `Layout` rows by `layout_key`, which several demo surfaces
-    // deliberately share (mirroring LiquidGlassDemoContent's own layout
-    // assignments), and only ever writes `containers` once per shared
-    // `Layout` row unless `--force` is set — so a later surface sharing an
-    // already-seeded `LayoutEnum::Default` row (here, `detail`, which runs
-    // first among the default-layout surfaces) never gets its own
-    // bespoke widgets seeded. `contact` is the only `LayoutEnum::System`
-    // surface that both carries a bespoke `security-proof` section and runs
-    // before `not-found` (its only System-layout sibling, which carries no
-    // bespoke widgets), so it reliably gets its own widgets seeded.
+    // Page-specific demo layouts keep repeated section types isolated across
+    // surfaces even when their semantic LayoutEnum is the same.
     $homepageSecurityProof = Widget::query()->where('key', 'platform-security-proof-homepage-1')->firstOrFail();
     $contactSecurityProof = Widget::query()->where('key', 'platform-security-proof-contact-1')->firstOrFail();
     $contactNewsletter = Widget::query()->where('key', 'platform-newsletter-contact-1')->firstOrFail();
@@ -246,16 +267,15 @@ it('creates distinctly-keyed security-proof widgets per surface so copy does not
     resolve(ThemeRegistry::class)->reset();
 });
 
-it('throws a clear error naming the missing key when a widget references an unregistered bespoke component', function (): void {
-    bootPlatformThemeForBespokeWidgetTests();
+it('registers every owned component on one wrapper and names missing keys clearly', function (): void {
+    bootPlatformThemeForWidgetTests();
 
     $registry = resolve(RenderableRegistry::class);
 
-    expect($registry->get('layout-widget', WidgetComponentEnum::ChangelogIntegrations->value)->blade)
-        ->toBe('capell-theme-platform::widget.changelog-integrations');
-
-    expect($registry->get('layout-widget', WidgetComponentEnum::Newsletter->value)->blade)
-        ->toBe('capell-theme-platform::widget.newsletter');
+    foreach (WidgetComponentEnum::cases() as $component) {
+        expect($registry->get('layout-widget', $component->value)->blade)
+            ->toBe('capell-theme-platform::widget.section');
+    }
 
     expect(fn () => $registry->get('layout-widget', 'capell.widget.platform.does-not-exist'))
         ->toThrow(InvalidArgumentException::class, 'Renderable [capell.widget.platform.does-not-exist] of type [layout-widget] is not registered.');
@@ -264,7 +284,7 @@ it('throws a clear error naming the missing key when a widget references an unre
 });
 
 it('seeds real Layout containers and a page-content Widget through ThemeDemoPageInstaller', function (): void {
-    bootPlatformThemeForBespokeWidgetTests();
+    bootPlatformThemeForWidgetTests();
 
     ThemeDemoPageInstaller::run(
         data: new ThemeDemoInstallData(
@@ -290,10 +310,20 @@ it('seeds real Layout containers and a page-content Widget through ThemeDemoPage
         ->and(data_get($layout->containers, 'header.widgets'))->toBe([])
         ->and(data_get($layout->containers, 'main.meta.html_class'))->toBe('dps-shell')
         ->and(data_get($layout->containers, 'main.widgets'))->toBe([
-            ['widget_key' => 'page-content', 'occurrence' => 1],
+            ['widget_key' => 'platform-hero-homepage-1', 'occurrence' => 1],
+            [
+                'widget_key' => 'page-content',
+                'occurrence' => 1,
+                'meta' => ['page_content' => ['content']],
+            ],
+            ['widget_key' => 'platform-system-hero-homepage-1', 'occurrence' => 1],
             ['widget_key' => 'platform-workflow-rails-homepage-1', 'occurrence' => 1],
+            ['widget_key' => 'platform-agents-automation-homepage-1', 'occurrence' => 1],
+            ['widget_key' => 'platform-planning-roadmap-homepage-1', 'occurrence' => 1],
             ['widget_key' => 'platform-changelog-integrations-homepage-1', 'occurrence' => 1],
             ['widget_key' => 'platform-security-proof-homepage-1', 'occurrence' => 1],
+            ['widget_key' => 'platform-proof-homepage-1', 'occurrence' => 1],
+            ['widget_key' => 'platform-cta-homepage-1', 'occurrence' => 1],
         ])
         ->and(data_get($layout->containers, 'footer.meta.footer.columns'))->toHaveCount(3)
         ->and(data_get($layout->containers, 'footer.widgets'))->toBe([]);
@@ -329,23 +359,29 @@ it('seeds real Layout containers and a page-content Widget through ThemeDemoPage
     expect(data_get($contactLayout->containers, 'header.meta.navigation.ctaUrl'))->toBe('/theme-platform-contact')
         ->and(data_get($contactLayout->containers, 'main.meta.html_class'))->toBe('dps-shell')
         ->and(data_get($contactLayout->containers, 'main.widgets'))->toBe([
-            ['widget_key' => 'page-content', 'occurrence' => 1],
+            ['widget_key' => 'platform-hero-contact-1', 'occurrence' => 1],
+            [
+                'widget_key' => 'page-content',
+                'occurrence' => 1,
+                'meta' => ['page_content' => ['content']],
+            ],
+            ['widget_key' => 'platform-system-hero-contact-1', 'occurrence' => 1],
             ['widget_key' => 'platform-security-proof-contact-1', 'occurrence' => 1],
             ['widget_key' => 'platform-newsletter-contact-1', 'occurrence' => 1],
         ])
         ->and(data_get($contactLayout->containers, 'footer.meta.footer.columns'))->toHaveCount(3);
 
     $newsletterWidget = Widget::query()->where('key', 'platform-newsletter-contact-1')->firstOrFail();
-
     expect($newsletterWidget->component)->toBe('capell.widget.platform.newsletter')
-        ->and($newsletterWidget->meta['heading'] ?? null)->toBe('Prefer to just follow along?');
+        ->and($newsletterWidget->meta['heading'] ?? null)->toBe('Prefer to just follow along?')
+        ->and(data_get($contact->meta, 'theme_demo.render_data.sections'))->toBeNull();
 
     CapellCore::clearPackages();
     resolve(ThemeRegistry::class)->reset();
 });
 
 it('creates a bespoke content widget through WidgetCreator with caller-supplied key, component, and meta', function (): void {
-    bootPlatformThemeForBespokeWidgetTests();
+    bootPlatformThemeForWidgetTests();
 
     $widget = resolve(WidgetCreator::class)->bespokeContentWidget(
         key: 'platform-changelog-integrations-standalone-test-1',

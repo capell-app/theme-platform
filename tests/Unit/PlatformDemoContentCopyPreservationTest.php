@@ -261,7 +261,7 @@ it('keeps sectionCopy() ordering and types identical to the pre-conversion rende
     expect($content->sectionCopy('unknown-surface'))->toBe([]);
 });
 
-it('preserves the empty surface\'s real, previously-authored inline empty-state listing copy for later widget wiring', function (): void {
+it('preserves the empty surface\'s authored item-free listing state', function (): void {
     $content = new PlatformDemoContent;
 
     expect($content->emptyStateListingCopy())->toBe([

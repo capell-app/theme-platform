@@ -19,7 +19,7 @@
 {{--
     Platform's own header chrome, wired through `Theme::meta.header_file`
     (see `layout/index.blade.php`'s `<x-dynamic-component>` fallback and
-    `PlatformThemeServiceProvider::registerLayoutAreas()`'s docblock for
+    `PlatformThemeServiceProvider::boot()` for
     why this is the real extension point rather than a Blade view-chain
     override of `capell::header.index`, which is a class-aliased component
     and cannot be overridden by view path alone) — mirrors

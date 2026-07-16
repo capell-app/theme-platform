@@ -10,7 +10,7 @@ Theme Platform adds product presentation for workflows, planning roadmaps, chang
 
 Editors can compose product pages in Layout Builder, and visitors see a dark product interface with roadmap, workflow, and assurance sections.
 
-Evidence: [`src/PlatformThemeServiceProvider.php`](src/PlatformThemeServiceProvider.php), [`resources/views/widget/workflow-rails.blade.php`](resources/views/widget/workflow-rails.blade.php), [`resources/views/widget/security-proof.blade.php`](resources/views/widget/security-proof.blade.php), [`resources/views/sections/planning-roadmap.blade.php`](resources/views/sections/planning-roadmap.blade.php), [`capell.json`](capell.json), [`tests/Feature/PlatformBespokeWidgetsTest.php`](tests/Feature/PlatformBespokeWidgetsTest.php), [`tests/Unit/PublicOutputSafetyTest.php`](tests/Unit/PublicOutputSafetyTest.php).
+Evidence: [`src/PlatformThemeServiceProvider.php`](src/PlatformThemeServiceProvider.php), [`resources/views/widget/section.blade.php`](resources/views/widget/section.blade.php), [`resources/views/sections/planning-roadmap.blade.php`](resources/views/sections/planning-roadmap.blade.php), [`capell.json`](capell.json), [`tests/Feature/PlatformBespokeWidgetsTest.php`](tests/Feature/PlatformBespokeWidgetsTest.php), [`tests/Unit/PublicOutputSafetyTest.php`](tests/Unit/PublicOutputSafetyTest.php).
 
 Status details:
 
@@ -27,7 +27,7 @@ Status details:
 
 **For teams:** Product teams can explain capabilities, plans, releases, and security in one consistent public presentation without duplicating source copy.
 
-Evidence: [`src/PlatformThemeServiceProvider.php`](src/PlatformThemeServiceProvider.php), [`src/Enums/WidgetComponentEnum.php`](src/Enums/WidgetComponentEnum.php), [`tests/Unit/PlatformThemeDefinitionTest.php`](tests/Unit/PlatformThemeDefinitionTest.php), [`resources/views/widget/workflow-rails.blade.php`](resources/views/widget/workflow-rails.blade.php), [`resources/views/widget/security-proof.blade.php`](resources/views/widget/security-proof.blade.php), [`resources/views/sections/planning-roadmap.blade.php`](resources/views/sections/planning-roadmap.blade.php), [`tests/Unit/PlatformDemoContentCopyPreservationTest.php`](tests/Unit/PlatformDemoContentCopyPreservationTest.php).
+Evidence: [`src/PlatformThemeServiceProvider.php`](src/PlatformThemeServiceProvider.php), [`src/Enums/WidgetComponentEnum.php`](src/Enums/WidgetComponentEnum.php), [`tests/Unit/PlatformThemeDefinitionTest.php`](tests/Unit/PlatformThemeDefinitionTest.php), [`resources/views/widget/section.blade.php`](resources/views/widget/section.blade.php), [`resources/views/sections/planning-roadmap.blade.php`](resources/views/sections/planning-roadmap.blade.php), [`tests/Unit/PlatformDemoContentCopyPreservationTest.php`](tests/Unit/PlatformDemoContentCopyPreservationTest.php).
 
 ## Screens And Workflow
 
@@ -43,7 +43,7 @@ Desktop, tablet, and mobile variants remain defined in the screenshot contract; 
 - Platform Landing page (frontend, required).
 - Platform List page (frontend, required).
 - Platform Search results (frontend, required).
-- Platform Contact form (frontend, required).
+- Platform Demo enquiry (frontend, required).
 - Platform Page Not Found (frontend, optional).
 - Platform Call To Action (frontend, optional).
 
@@ -55,7 +55,7 @@ Desktop, tablet, and mobile variants remain defined in the screenshot contract; 
 - Console command classes: `DemoCommand`.
 - Manifest contributions: `admin-page: Capell\ThemePlatform\Manifest\ThemeManagementPageContribution`.
 - Health checks: `Capell\ThemePlatform\Health\ThemePlatformHealthCheck`.
-- Blade views: `packages/theme-platform/resources/views/footer.blade.php`, `packages/theme-platform/resources/views/header/index.blade.php`, `packages/theme-platform/resources/views/page.blade.php`, `packages/theme-platform/resources/views/sections/agents-automation.blade.php`, `packages/theme-platform/resources/views/sections/changelog-integrations.blade.php`, `packages/theme-platform/resources/views/sections/content-listing.blade.php`, `packages/theme-platform/resources/views/sections/cta.blade.php`, `packages/theme-platform/resources/views/sections/footer.blade.php`, `packages/theme-platform/resources/views/sections/hero.blade.php`, `packages/theme-platform/resources/views/sections/navigation.blade.php`, `packages/theme-platform/resources/views/sections/newsletter.blade.php`, `packages/theme-platform/resources/views/sections/planning-roadmap.blade.php`, `and 8 more`.
+- Blade views: `packages/theme-platform/resources/views/footer.blade.php`, `packages/theme-platform/resources/views/header/index.blade.php`, `packages/theme-platform/resources/views/page.blade.php`, `packages/theme-platform/resources/views/sections/agents-automation.blade.php`, `packages/theme-platform/resources/views/sections/changelog-integrations.blade.php`, `packages/theme-platform/resources/views/sections/content-listing.blade.php`, `packages/theme-platform/resources/views/sections/cta.blade.php`, `packages/theme-platform/resources/views/sections/footer.blade.php`, `packages/theme-platform/resources/views/sections/hero.blade.php`, `packages/theme-platform/resources/views/sections/navigation.blade.php`, `packages/theme-platform/resources/views/sections/newsletter.blade.php`, `packages/theme-platform/resources/views/sections/planning-roadmap.blade.php`, `and 5 more`.
 - Cache tags: `theme-platform`.
 
 ## Data Model
