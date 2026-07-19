@@ -10,6 +10,7 @@ use Capell\Core\Facades\CapellCore;
 use Capell\Core\Models\Theme;
 use Capell\Core\Support\Renderables\RenderableRegistry;
 use Capell\Core\ThemeStudio\Data\ThemeDefinitionData;
+use Capell\Core\ThemeStudio\Data\ThemeFrontendBuildAssetsData;
 use Capell\Core\ThemeStudio\Data\ThemePresetData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
@@ -25,6 +26,12 @@ final class PlatformThemeServiceProvider extends ServiceProvider
     use RegistersLayoutNativeThemeDefaults;
 
     public const string THEME_KEY = 'platform';
+
+    public const string CSS_SOURCE = 'resources/css/theme-platform.css';
+
+    public const string CSS_BUILD_INPUT = 'resources/css/capell/themes/platform.css';
+
+    public const string CSS_CONDITION = 'theme-css:platform';
 
     public static string $packageName = 'capell-app/theme-platform';
 
@@ -96,6 +103,11 @@ final class PlatformThemeServiceProvider extends ServiceProvider
             extends: 'default',
             frontend: [
                 'editor' => StandardThemeEditorSchema::definition(),
+                'assets' => new ThemeFrontendBuildAssetsData(
+                    cssSource: self::CSS_SOURCE,
+                    cssBuildInput: self::CSS_BUILD_INPUT,
+                    condition: self::CSS_CONDITION,
+                ),
             ],
         );
     }
@@ -116,8 +128,8 @@ final class PlatformThemeServiceProvider extends ServiceProvider
             translationsPath: __DIR__ . '/../resources/lang',
             viewNamespace: 'capell-theme-platform',
             viewsPath: __DIR__ . '/../resources/views',
-            cssSource: 'resources/css/theme-platform.css',
-            cssCondition: 'theme-css:platform',
+            cssSource: self::CSS_SOURCE,
+            cssCondition: self::CSS_CONDITION,
             definition: self::definition(),
             registerThemeRenderables: function (): void {
                 $this->registerThemeRenderables();

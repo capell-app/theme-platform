@@ -6,6 +6,7 @@ use Capell\Core\Enums\VendorAssetEnum;
 use Capell\Core\Facades\CapellCore;
 use Capell\Core\ThemeStudio\Assets\ThemeTokenRenderer;
 use Capell\Core\ThemeStudio\Data\BrandProfileData;
+use Capell\Core\ThemeStudio\Data\ThemeFrontendBuildAssetsData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\ThemePlatform\Health\ThemePlatformHealthCheck;
 use Capell\ThemePlatform\PlatformThemeServiceProvider;
@@ -21,6 +22,10 @@ it('defines the platform renderer contract', function (): void {
         ->and($definition->bestFit)->toContain('Product-led SaaS', 'Workflow platforms', 'Technical operations tools')
         ->and($definition->includedSections)->toContain('hero', 'workflow-rails', 'changelog-integrations', 'security-proof', 'newsletter', 'cta')
         ->and($definition->assets)->toBe([])
+        ->and($definition->frontendBuildAssets())->toBeInstanceOf(ThemeFrontendBuildAssetsData::class)
+        ->and($definition->frontendBuildAssets()?->cssSource)->toBe('resources/css/theme-platform.css')
+        ->and($definition->frontendBuildAssets()?->cssBuildInput)->toBe('resources/css/capell/themes/platform.css')
+        ->and($definition->frontendBuildAssets()?->condition)->toBe('theme-css:platform')
         ->and($definition->presets)->toHaveCount(2)
         ->and($definition->presets[0]->key)->toBe('platform')
         ->and($definition->runtime->value)->toBe('blade')
