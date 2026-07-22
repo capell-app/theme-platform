@@ -15,6 +15,7 @@ use Capell\Core\ThemeStudio\Data\ThemePresetData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
 use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
+use Capell\FoundationTheme\Support\Providers\RegistersOptionalThemeSectionAvailability;
 use Capell\ThemePlatform\Console\Commands\DemoCommand;
 use Capell\ThemePlatform\Enums\WidgetComponentEnum;
 use Capell\ThemePlatform\Support\Interceptors\Themes\PlatformThemeInterceptor;
@@ -24,6 +25,7 @@ use Override;
 final class PlatformThemeServiceProvider extends ServiceProvider
 {
     use RegistersLayoutNativeThemeDefaults;
+    use RegistersOptionalThemeSectionAvailability;
 
     public const string THEME_KEY = 'platform';
 
@@ -120,6 +122,11 @@ final class PlatformThemeServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([DemoCommand::class]);
         }
+
+        $this->registerOptionalThemeSectionAvailability(
+            viewName: 'capell-theme-platform::widget.section',
+            packageBySection: ['newsletter' => 'capell-app/newsletter'],
+        );
 
         $booted = $this->bootLayoutNativeThemeDefaults(
             registry: $registry,
