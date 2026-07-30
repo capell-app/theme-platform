@@ -19,5 +19,5 @@
 @endphp
 
 @if (($optionalSectionAvailable ?? true) && in_array($type, $allowedTypes, true) && view()->exists('capell-theme-platform::sections.' . $type))
-    @include ('capell-theme-platform::sections.' . $type, ['section' => $section])
+    @include('capell-theme-platform::sections.' . $type, ['section' => $section])
 @endif

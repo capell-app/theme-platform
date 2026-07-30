@@ -11,9 +11,7 @@
     class="dps-section"
 >
     <div class="dps-section-inner">
-        <p class="dps-eyebrow">
-            {{ __('capell-theme-platform::sections.proof.kicker') }}
-        </p>
+        <p class="dps-eyebrow">{{ __('capell-theme-platform::sections.proof.kicker') }}</p>
         @if (filled(data_get($section, 'heading')))
             <h2>{{ data_get($section, 'heading') }}</h2>
         @endif
@@ -31,9 +29,7 @@
                     <span class="dps-stat-value">
                         {{ data_get($item, 'value', data_get($item, 'title', '')) }}
                     </span>
-                    <p>
-                        {{ data_get($item, 'label', data_get($item, 'summary', '')) }}
-                    </p>
+                    <p>{{ data_get($item, 'label', data_get($item, 'summary', '')) }}</p>
                 </article>
             @endforeach
         </div>

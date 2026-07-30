@@ -11,9 +11,7 @@
     class="dps-section"
 >
     <div class="dps-section-inner">
-        <p class="dps-eyebrow">
-            {{ __('capell-theme-platform::sections.events.kicker') }}
-        </p>
+        <p class="dps-eyebrow">{{ __('capell-theme-platform::sections.events.kicker') }}</p>
         <h2>
             {{ data_get($section, 'heading', __('capell-theme-platform::sections.events.heading')) }}
         </h2>
@@ -32,11 +30,7 @@
                         {{ data_get($entry, 'meta', data_get($entry, 'category', '')) }}
                     </span>
                     <div
-                        style="
-                            display: flex;
-                            gap: 1rem;
-                            align-items: flex-start;
-                        "
+                        style="display: flex; gap: 1rem; align-items: flex-start"
                     >
                         @if (filled($entryImage))
                             <img
@@ -52,9 +46,7 @@
                             <h3>
                                 {{ data_get($entry, 'title', data_get($entry, 'name', '')) }}
                             </h3>
-                            <p>
-                                {{ data_get($entry, 'summary', data_get($entry, 'description', '')) }}
-                            </p>
+                            <p>{{ data_get($entry, 'summary', data_get($entry, 'description', '')) }}</p>
                         </div>
                     </div>
                 </article>

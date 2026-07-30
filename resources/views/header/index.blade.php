@@ -58,7 +58,7 @@
             />
         </div>
     @else
-        @include ('capell-theme-platform::sections.navigation', ['section' => $navigation, 'embedded' => true])
+        @include('capell-theme-platform::sections.navigation', ['section' => $navigation, 'embedded' => true])
     @endif
 </header>
 

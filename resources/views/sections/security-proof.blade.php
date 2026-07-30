@@ -21,9 +21,7 @@
     class="dps-section dps-section-field"
 >
     <div class="dps-section-inner">
-        <p class="dps-eyebrow">
-            {{ __('capell-theme-platform::sections.authors.kicker') }}
-        </p>
+        <p class="dps-eyebrow">{{ __('capell-theme-platform::sections.authors.kicker') }}</p>
         <h2>
             {{ data_get($section, 'heading', __('capell-theme-platform::sections.authors.heading')) }}
         </h2>

@@ -14,9 +14,7 @@
     <div class="dps-section-inner">
         <div class="dps-heading-row">
             <div>
-                <p class="dps-eyebrow">
-                    {{ __('capell-theme-platform::sections.topics.kicker') }}
-                </p>
+                <p class="dps-eyebrow">{{ __('capell-theme-platform::sections.topics.kicker') }}</p>
                 <h2>
                     {{ data_get($section, 'heading', __('capell-theme-platform::sections.topics.heading')) }}
                 </h2>

@@ -4,9 +4,7 @@
 >
     <div class="dps-section-inner dps-split">
         <div>
-            <p class="dps-eyebrow">
-                {{ __('capell-theme-platform::sections.newsletter.kicker') }}
-            </p>
+            <p class="dps-eyebrow">{{ __('capell-theme-platform::sections.newsletter.kicker') }}</p>
             <h2>
                 {{ data_get($section, 'heading', __('capell-theme-platform::sections.newsletter.heading')) }}
             </h2>
@@ -35,9 +33,7 @@
             >
                 {{ data_get($section, 'button', __('capell-theme-platform::sections.newsletter.button')) }}
             </button>
-            <p class="dps-form-note">
-                {{ __('capell-theme-platform::sections.newsletter.note') }}
-            </p>
+            <p class="dps-form-note">{{ __('capell-theme-platform::sections.newsletter.note') }}</p>
         </x-capell::newsletter-form>
     </div>
 </section>

@@ -7,9 +7,7 @@
     class="dps-section"
 >
     <div class="dps-section-inner">
-        <p class="dps-eyebrow">
-            {{ __('capell-theme-platform::sections.listing.kicker') }}
-        </p>
+        <p class="dps-eyebrow">{{ __('capell-theme-platform::sections.listing.kicker') }}</p>
         <h2>
             {{ data_get($section, 'heading', __('capell-theme-platform::sections.listing.heading')) }}
         </h2>
@@ -41,9 +39,7 @@
                         @endif
 
                         <div class="dps-listing-body">
-                            <p class="dps-meta">
-                                {{ data_get($item, 'category', data_get($item, 'meta', '')) }}
-                            </p>
+                            <p class="dps-meta">{{ data_get($item, 'category', data_get($item, 'meta', '')) }}</p>
                             <h3>
                                 @if (filled($itemUrl))
                                     <a
@@ -56,17 +52,13 @@
                                     {{ data_get($item, 'title', data_get($item, 'name', '')) }}
                                 @endif
                             </h3>
-                            <p>
-                                {{ data_get($item, 'summary', data_get($item, 'description', '')) }}
-                            </p>
+                            <p>{{ data_get($item, 'summary', data_get($item, 'description', '')) }}</p>
                         </div>
                     </article>
                 @endforeach
             </div>
         @else
-            <p class="dps-lede">
-                {{ __('capell-theme-platform::sections.listing.empty') }}
-            </p>
+            <p class="dps-lede">{{ __('capell-theme-platform::sections.listing.empty') }}</p>
         @endif
     </div>
 </section>

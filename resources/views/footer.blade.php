@@ -48,5 +48,5 @@
         </div>
     </footer>
 @else
-    @include ('capell-theme-platform::sections.footer', ['section' => $footer])
+    @include('capell-theme-platform::sections.footer', ['section' => $footer])
 @endif

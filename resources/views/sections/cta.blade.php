@@ -9,15 +9,11 @@
     class="dps-section dps-section-raised"
 >
     <div class="dps-section-inner">
-        <p class="dps-eyebrow">
-            {{ data_get($section, 'kicker', __('capell-theme-platform::sections.cta.kicker')) }}
-        </p>
+        <p class="dps-eyebrow">{{ data_get($section, 'kicker', __('capell-theme-platform::sections.cta.kicker')) }}</p>
         <h2>
             {{ data_get($section, 'heading', __('capell-theme-platform::sections.cta.heading')) }}
         </h2>
-        <p class="dps-lede">
-            {{ data_get($section, 'summary', __('capell-theme-platform::sections.cta.summary')) }}
-        </p>
+        <p class="dps-lede">{{ data_get($section, 'summary', __('capell-theme-platform::sections.cta.summary')) }}</p>
         <div class="dps-actions">
             @if ($actions->isNotEmpty())
                 @foreach ($actions as $action)

@@ -13,9 +13,7 @@
     class="dps-section"
 >
     <div class="dps-section-inner">
-        <p class="dps-eyebrow">
-            {{ __('capell-theme-platform::sections.stories.kicker') }}
-        </p>
+        <p class="dps-eyebrow">{{ __('capell-theme-platform::sections.stories.kicker') }}</p>
         <h2>{{ $heading }}</h2>
         <p class="dps-lede">{{ $summary }}</p>
 
@@ -34,9 +32,7 @@
                     <h3>
                         {{ data_get($item, 'title', data_get($item, 'name', '')) }}
                     </h3>
-                    <p>
-                        {{ data_get($item, 'summary', data_get($item, 'description', '')) }}
-                    </p>
+                    <p>{{ data_get($item, 'summary', data_get($item, 'description', '')) }}</p>
                     <p class="dps-meta">
                         {{ data_get($item, 'meta', data_get($item, 'category', __('capell-theme-platform::sections.stories.default_meta'))) }}
                     </p>
