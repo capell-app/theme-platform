@@ -39,13 +39,13 @@ Screenshot contract: `docs/screenshots.json`.
 
 Desktop, tablet, and mobile variants remain defined in the screenshot contract; this list groups them by workflow.
 
-- Platform Homepage (frontend, required).
-- Platform Landing page (frontend, required).
-- Platform List page (frontend, required).
-- Platform Search results (frontend, required).
-- Platform Demo enquiry (frontend, required).
-- Platform Page Not Found (frontend, optional).
-- Platform Call To Action (frontend, optional).
+- Platform Homepage (frontend, required evidence).
+- Platform Landing page (frontend, required evidence).
+- Platform List page (frontend, required evidence).
+- Platform Search results (frontend, required evidence).
+- Platform Demo enquiry (frontend, required evidence).
+- Platform Page Not Found (frontend, supplementary evidence).
+- Platform Call To Action (frontend, supplementary evidence).
 
 ## Technical Shape
 
@@ -93,7 +93,7 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 
 1. Install the package: `composer require capell-app/theme-platform`.
 2. No package-specific setup command or migrations are declared.
-3. Open the Platform Homepage and confirm the public output renders without admin state.
+3. Open `/theme-platform` and confirm the public output renders without admin state.
 
 ## Next Steps
 
