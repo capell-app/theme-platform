@@ -55,7 +55,7 @@ final class PlatformThemeServiceProvider extends ServiceProvider
                     description: 'Platform visual preset for near-black surfaces, refined grey borders, soft functional glows, detailed product UI shells, inboxes, issues, roadmaps, reviews, automation, activity, planning, changelog, integrations, customer proof, and security.',
                     previewImage: '/vendor/capell/themes/platform.png',
                     values: [
-                        'primaryColor' => '#8b9cff',
+                        'primaryColor' => '#6478ed',
                         'accentColor' => '#8b9cff',
                         'neutralColor' => '#c8cedf',
                         'surfaceColor' => '#090a10',
@@ -80,7 +80,7 @@ final class PlatformThemeServiceProvider extends ServiceProvider
                     description: 'Ember visual preset for warm charcoal surfaces, molten amber accents, and a denser, high-energy operations console for automation, incident response, and security workflows.',
                     previewImage: '/vendor/capell/themes/platform.png',
                     values: [
-                        'primaryColor' => '#ff9d5c',
+                        'primaryColor' => '#d96f3d',
                         'accentColor' => '#ff9d5c',
                         'neutralColor' => '#e9c9ae',
                         'surfaceColor' => '#0f0a07',

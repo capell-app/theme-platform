@@ -28,6 +28,8 @@ it('defines the platform renderer contract', function (): void {
         ->and($definition->frontendBuildAssets()?->condition)->toBe('theme-css:platform')
         ->and($definition->presets)->toHaveCount(2)
         ->and($definition->presets[0]->key)->toBe('platform')
+        ->and($definition->presets[0]->values['primaryColor'])->not->toBe($definition->presets[0]->values['accentColor'])
+        ->and($definition->presets[1]->values['primaryColor'])->not->toBe($definition->presets[1]->values['accentColor'])
         ->and($definition->runtime->value)->toBe('blade')
         ->and($definition->extends)->toBe('default')
         ->and(ThemePlatformHealthCheck::compatibleCapellApiVersion())->toBe('^1.0');
@@ -90,5 +92,8 @@ it('keeps the health-check view inventory aligned with the shared widget dispatc
 it('wires the shared mobile nav into the Platform shell', function (): void {
     $css = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/css/theme-platform.css');
 
-    expect($css)->toContain('.dps-shell .capell-mobile-nav');
+    expect($css)
+        ->toContain('.dps-shell .capell-mobile-nav')
+        ->toContain('.dark .dps-shell')
+        ->toContain('--dps-paper: #090a10;');
 });
