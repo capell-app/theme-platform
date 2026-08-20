@@ -64,7 +64,8 @@ it('sets header_file and footer_file defaults on a seeded Platform Theme via Pla
     $theme = Theme::query()->where('key', PlatformThemeServiceProvider::THEME_KEY)->firstOrFail();
 
     expect($theme->meta['header_file'] ?? null)->toBe('capell-theme-platform::header.index')
-        ->and($theme->meta['footer_file'] ?? null)->toBe('capell-theme-platform::footer');
+        ->and($theme->meta['footer_file'] ?? null)->toBe('capell-theme-platform::footer')
+        ->and($theme->meta['body_class'] ?? null)->toBe('dps-shell');
 
     CapellCore::clearPackages();
     resolve(ThemeRegistry::class)->reset();
@@ -153,6 +154,7 @@ it('renders a complete contact journey with direct contact and query-free newsle
         ->firstOrFail();
 
     $contact->loadMissing(['pageUrl.siteDomain', 'translations']);
+
     $pageUrl = $contact->pageUrl;
 
     throw_unless($pageUrl instanceof PageUrl, RuntimeException::class, 'Expected the seeded contact page to have a PageUrl.');
