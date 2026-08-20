@@ -67,6 +67,7 @@ final class PlatformThemeServiceProvider extends ServiceProvider
                         'cardStyle' => 'bordered',
                         'navigationStyle' => 'prominent',
                         'layoutPresentation' => 'editorial',
+                        'windowChrome' => 'titlebar',
                         'motionIntensity' => 'subtle',
                         'mediaTreatment' => 'illustrated',
                         'radius' => 'md',
@@ -92,6 +93,7 @@ final class PlatformThemeServiceProvider extends ServiceProvider
                         'cardStyle' => 'flat',
                         'navigationStyle' => 'prominent',
                         'layoutPresentation' => 'editorial',
+                        'windowChrome' => 'titlebar',
                         'motionIntensity' => 'energetic',
                         'mediaTreatment' => 'illustrated',
                         'radius' => 'sm',
@@ -104,7 +106,10 @@ final class PlatformThemeServiceProvider extends ServiceProvider
             runtime: FrontendRuntime::Blade,
             extends: 'default',
             frontend: [
-                'editor' => StandardThemeEditorSchema::definition(),
+                'editor' => StandardThemeEditorSchema::withExtraTokens(
+                    groups: ['identity' => ['windowChrome']],
+                    tokens: ['windowChrome' => ['options' => ['none', 'frame', 'titlebar']]],
+                ),
                 'assets' => new ThemeFrontendBuildAssetsData(
                     cssSource: self::CSS_SOURCE,
                     cssBuildInput: self::CSS_BUILD_INPUT,

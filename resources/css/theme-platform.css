@@ -1471,3 +1471,27 @@
         display: block;
     }
 }
+
+/* --theme-window-chrome (Theme Studio identity control, this theme only).
+   Platform's signature surface is the product window: a framed, title-barred
+   shell around every screenshot. Buyers running screenshot-light sites want
+   the frame gone; buyers demoing an app want the full title bar. Options are
+   none | frame | titlebar, and `titlebar` matches the unconditioned default
+   so an unset value renders exactly as before. */
+@container dps-tokens style(--theme-window-chrome: none) {
+    .dps-shell .dps-window {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+    }
+
+    .dps-shell .dps-window-chrome {
+        display: none;
+    }
+}
+
+@container dps-tokens style(--theme-window-chrome: frame) {
+    .dps-shell .dps-window-chrome {
+        display: none;
+    }
+}
