@@ -1,4 +1,6 @@
 @php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
     $heading = data_get($section, 'heading', data_get($section, 'title', __('capell-theme-platform::sections.hero.heading')));
     $summary = data_get($section, 'summary', data_get($section, 'description', __('capell-theme-platform::sections.hero.summary')));
     $actions = collect(data_get($section, 'actions', []))
@@ -21,7 +23,7 @@
     }
 
     $eyebrow = data_get($section, 'eyebrow', data_get($section, 'kicker', __('capell-theme-platform::sections.hero.kicker')));
-    $mediaUrl = data_get($section, 'mediaUrl', data_get($section, 'media_url'));
+    $mediaUrl = PublicUrlSanitizer::sanitize(data_get($section, 'mediaUrl', data_get($section, 'media_url')));
     $mediaAlt = data_get($section, 'mediaAlt', data_get($section, 'media_alt'));
 @endphp
 
@@ -36,9 +38,12 @@
             <p class="dps-lede">{{ $summary }}</p>
             <div class="dps-actions">
                 @foreach ($actions as $action)
+                    @php
+                        $actionUrl = PublicUrlSanitizer::sanitize(data_get($action, 'url', '/')) ?? '/';
+                    @endphp
                     <a
                         class="dps-button {{ data_get($action, 'style') === 'secondary' ? 'dps-button-secondary' : '' }}"
-                        href="{{ data_get($action, 'url', '/') }}"
+                        href="{{ $actionUrl }}"
                     >
                         {{ data_get($action, 'label') }}
                     </a>

@@ -1,4 +1,6 @@
 @php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
     $heading = data_get($section, 'heading', __('capell-theme-platform::sections.featured.heading'));
     $summary = data_get($section, 'summary', __('capell-theme-platform::sections.featured.summary'));
     $items = data_get($section, 'items', [
@@ -6,7 +8,7 @@
         ['title' => __('capell-theme-platform::sections.featured.design_title'), 'summary' => __('capell-theme-platform::sections.featured.design_summary')],
         ['title' => __('capell-theme-platform::sections.featured.advice_title'), 'summary' => __('capell-theme-platform::sections.featured.advice_summary')],
     ]);
-    $mediaUrl = data_get($section, 'image', data_get($section, 'imageUrl'));
+    $mediaUrl = PublicUrlSanitizer::sanitize(data_get($section, 'image', data_get($section, 'imageUrl')));
     $mediaAlt = data_get($section, 'imageAlt', $heading);
 @endphp
 

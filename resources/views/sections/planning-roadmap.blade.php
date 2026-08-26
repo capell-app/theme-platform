@@ -1,4 +1,6 @@
 @php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
     $heading = data_get($section, 'heading', __('capell-theme-platform::sections.updates.heading'));
     $summary = data_get($section, 'summary', __('capell-theme-platform::sections.updates.summary'));
     $lanes = data_get($section, 'items', [
@@ -7,7 +9,7 @@
         ['title' => __('capell-theme-platform::sections.updates.later_title'), 'summary' => __('capell-theme-platform::sections.updates.later_summary')],
     ]);
     $label = data_get($section, 'label', __('capell-theme-platform::sections.updates.button'));
-    $url = data_get($section, 'url', '/');
+    $url = PublicUrlSanitizer::sanitize(data_get($section, 'url', '/')) ?? '/';
 @endphp
 
 <section

@@ -1,4 +1,6 @@
 @php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
     $entries = data_get($section, 'items', data_get($section, 'stories', [
         ['title' => __('capell-theme-platform::sections.events.planning_title'), 'summary' => __('capell-theme-platform::sections.events.planning_summary'), 'meta' => __('capell-theme-platform::sections.events.planning_meta')],
         ['title' => __('capell-theme-platform::sections.events.workshop_title'), 'summary' => __('capell-theme-platform::sections.events.workshop_summary'), 'meta' => __('capell-theme-platform::sections.events.workshop_meta')],
@@ -22,7 +24,7 @@
         >
             @foreach ($entries as $entry)
                 @php
-                    $entryImage = data_get($entry, 'image', data_get($entry, 'imageUrl'));
+                    $entryImage = PublicUrlSanitizer::sanitize(data_get($entry, 'image', data_get($entry, 'imageUrl')));
                 @endphp
 
                 <article class="dps-changelog-row">

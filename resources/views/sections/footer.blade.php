@@ -1,4 +1,6 @@
 @php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
     $columns = data_get($section, 'items', data_get($section, 'columns', [
         ['title' => __('capell-theme-platform::sections.footer.shop'), 'links' => [__('capell-theme-platform::sections.footer.models'), __('capell-theme-platform::sections.footer.accessories'), __('capell-theme-platform::sections.footer.compare')]],
         ['title' => __('capell-theme-platform::sections.footer.service'), 'links' => [__('capell-theme-platform::sections.footer.support'), __('capell-theme-platform::sections.footer.trade_in'), __('capell-theme-platform::sections.footer.financing')]],
@@ -32,11 +34,14 @@
                     </h3>
                     <ul class="dps-footer-links">
                         @foreach (data_get($column, 'links', []) as $link)
+                            @php
+                                $footerLinkUrl = is_array($link)
+                                    ? PublicUrlSanitizer::sanitize(data_get($link, 'url', data_get($link, 'href')))
+                                    : null;
+                            @endphp
                             <li>
-                                @if (is_array($link) && filled(data_get($link, 'url', data_get($link, 'href'))))
-                                    <a
-                                        href="{{ data_get($link, 'url', data_get($link, 'href')) }}"
-                                    >
+                                @if (filled($footerLinkUrl))
+                                    <a href="{{ $footerLinkUrl }}">
                                         {{ data_get($link, 'label', data_get($link, 'title', '')) }}
                                     </a>
                                 @else
