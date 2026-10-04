@@ -10,8 +10,6 @@ Theme Platform adds product presentation for workflows, planning roadmaps, chang
 
 Editors can compose product pages in Layout Builder, and visitors see a dark product interface with roadmap, workflow, and assurance sections.
 
-Evidence: [`src/PlatformThemeServiceProvider.php`](src/PlatformThemeServiceProvider.php), [`resources/views/widget/section.blade.php`](resources/views/widget/section.blade.php), [`resources/views/sections/planning-roadmap.blade.php`](resources/views/sections/planning-roadmap.blade.php), [`capell.json`](capell.json), [`tests/Feature/PlatformBespokeWidgetsTest.php`](tests/Feature/PlatformBespokeWidgetsTest.php), [`tests/Unit/PublicOutputSafetyTest.php`](tests/Unit/PublicOutputSafetyTest.php).
-
 Status details:
 
 - Status: Available
@@ -26,8 +24,6 @@ Status details:
 **For developers:** The layout-native provider registers typed bespoke widget keys through the shared Layout Builder pipeline.
 
 **For teams:** Product teams can explain capabilities, plans, releases, and security in one consistent public presentation without duplicating source copy.
-
-Evidence: [`src/PlatformThemeServiceProvider.php`](src/PlatformThemeServiceProvider.php), [`src/Enums/WidgetComponentEnum.php`](src/Enums/WidgetComponentEnum.php), [`tests/Unit/PlatformThemeDefinitionTest.php`](tests/Unit/PlatformThemeDefinitionTest.php), [`resources/views/widget/section.blade.php`](resources/views/widget/section.blade.php), [`resources/views/sections/planning-roadmap.blade.php`](resources/views/sections/planning-roadmap.blade.php), [`tests/Unit/PlatformDemoContentCopyPreservationTest.php`](tests/Unit/PlatformDemoContentCopyPreservationTest.php).
 
 ## Screens And Workflow
 
@@ -146,6 +142,5 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 - [Capell documentation design system](../../docs/DESIGN_SYSTEM.md)
 - [Capell and package ERD notes](../../docs/erd/capell-and-package-erds.md)
 - Related packages: [Theme Foundation](../theme-foundation/README.md), [Layout Builder](../layout-builder/README.md), [Newsletter](../newsletter/README.md).
-- Focused tests: `vendor/bin/pest packages/theme-platform/tests --configuration=phpunit.xml`.
 
 <!-- prettier-ignore-end -->
