@@ -14,15 +14,15 @@ use Capell\Core\ThemeStudio\Data\ThemeFrontendBuildAssetsData;
 use Capell\Core\ThemeStudio\Data\ThemePresetData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
+use Capell\FoundationTheme\Support\Providers\AbstractThemeServiceProvider;
 use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
 use Capell\FoundationTheme\Support\Providers\RegistersOptionalThemeSectionAvailability;
-use Capell\ThemePlatform\Console\Commands\DemoCommand;
 use Capell\ThemePlatform\Enums\WidgetComponentEnum;
+use Capell\ThemePlatform\Providers\ConsoleServiceProvider;
 use Capell\ThemePlatform\Support\Interceptors\Themes\PlatformThemeInterceptor;
-use Illuminate\Support\ServiceProvider;
 use Override;
 
-final class PlatformThemeServiceProvider extends ServiceProvider
+final class PlatformThemeServiceProvider extends AbstractThemeServiceProvider
 {
     use RegistersLayoutNativeThemeDefaults;
     use RegistersOptionalThemeSectionAvailability;
@@ -47,7 +47,6 @@ final class PlatformThemeServiceProvider extends ServiceProvider
             previewImage: '/vendor/capell/themes/platform.webp',
             tags: ['Dark SaaS', 'Product System', 'Workflows', 'Automation', 'Security'],
             bestFit: ['Product-led SaaS', 'Workflow platforms', 'Technical operations tools', 'AI-assisted work products', 'Team planning systems'],
-            includedSections: ['navigation', 'hero', 'system-hero', 'workflow-rails', 'agents-automation', 'planning-roadmap', 'changelog-integrations', 'security-proof', 'proof', 'content-listing', 'newsletter', 'cta', 'footer'],
             presets: [
                 new ThemePresetData(
                     key: self::THEME_KEY,
@@ -102,9 +101,9 @@ final class PlatformThemeServiceProvider extends ServiceProvider
                     ],
                 ),
             ],
+            includedSections: ['navigation', 'hero', 'system-hero', 'workflow-rails', 'agents-automation', 'planning-roadmap', 'changelog-integrations', 'security-proof', 'proof', 'content-listing', 'newsletter', 'cta', 'footer'],
             assets: [],
             runtime: FrontendRuntime::Blade,
-            extends: 'default',
             frontend: [
                 'editor' => StandardThemeEditorSchema::withExtraTokens(
                     groups: ['identity' => ['windowChrome']],
@@ -116,18 +115,21 @@ final class PlatformThemeServiceProvider extends ServiceProvider
                     condition: self::CSS_CONDITION,
                 ),
             ],
+            extends: 'default',
         );
     }
 
     #[Override]
-    public function register(): void {}
-
-    public function boot(ThemeRegistry $registry): void
+    public function register(): void
     {
-        if ($this->app->runningInConsole()) {
-            $this->commands([DemoCommand::class]);
-        }
+        parent::register();
 
+        $this->app->register(ConsoleServiceProvider::class);
+    }
+
+    #[Override]
+    protected function bootTheme(ThemeRegistry $registry): void
+    {
         $this->registerOptionalThemeSectionAvailability(
             viewName: 'capell-theme-platform::widget.section',
             packageBySection: ['newsletter' => 'capell-app/newsletter'],
