@@ -194,7 +194,8 @@
             "waitFor": ".dps-shell",
             "colorSchemes": ["dark"],
             "viewport": "desktop",
-            "fullPage": true
+            "fullPage": true,
+            "expectedState": "empty"
         },
         {
             "id": "platform-empty-tablet",
@@ -214,7 +215,8 @@
             "waitFor": ".dps-shell",
             "colorSchemes": ["dark"],
             "viewport": "tablet",
-            "fullPage": true
+            "fullPage": true,
+            "expectedState": "empty"
         },
         {
             "id": "platform-empty-mobile",
@@ -234,7 +236,8 @@
             "waitFor": ".dps-shell",
             "colorSchemes": ["dark"],
             "viewport": "mobile",
-            "fullPage": true
+            "fullPage": true,
+            "expectedState": "empty"
         },
         {
             "id": "platform-contact",
@@ -310,7 +313,8 @@
             "waitFor": "body",
             "colorSchemes": ["dark"],
             "viewport": "desktop",
-            "fullPage": true
+            "fullPage": true,
+            "expectedState": "not-found"
         },
         {
             "id": "platform-not-found-tablet",
@@ -329,7 +333,8 @@
             "waitFor": "body",
             "colorSchemes": ["dark"],
             "viewport": "tablet",
-            "fullPage": true
+            "fullPage": true,
+            "expectedState": "not-found"
         },
         {
             "id": "platform-not-found-mobile",
@@ -348,7 +353,8 @@
             "waitFor": "body",
             "colorSchemes": ["dark"],
             "viewport": "mobile",
-            "fullPage": true
+            "fullPage": true,
+            "expectedState": "not-found"
         },
         {
             "id": "platform-cta",

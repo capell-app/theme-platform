@@ -36,6 +36,7 @@ use function Pest\Laravel\get;
 
 function bootPlatformThemeForWidgetTests(): void
 {
+    CapellCore::forcePackageInstalled('capell-app/theme-foundation');
     CapellCore::forcePackageInstalled(PlatformThemeServiceProvider::$packageName);
 
     View::addNamespace('capell-theme-platform', dirname(__DIR__, 2) . '/resources/views');

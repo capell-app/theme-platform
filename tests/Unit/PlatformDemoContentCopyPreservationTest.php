@@ -6,21 +6,8 @@ use Capell\FoundationTheme\Support\Demo\ThemeDemoPageDefinition;
 use Capell\ThemePlatform\Support\Demo\PlatformDemoContent;
 
 /**
- * Proves the section-builder→layout-builder conversion did not silently
- * lose or alter approved Platform demo copy. Unverifiable buyer claims
- * deliberately retired by the commercial-readiness pass are excluded.
- *
- * Mirrors LiquidGlassBespokeWidgetsTest's copy-preservation coverage.
- * Rather than re-typing the pre-conversion strings a second time (which
- * would only prove this test file agrees with itself), every literal
- * heading/summary/title string below was extracted directly from the
- * pre-conversion `PlatformDemoContent.php` blob at git revision
- * d82e48b10 (`packages/theme-platform/src/Support/Demo/PlatformDemoContent.php`,
- * the last commit before this conversion touched the file — verify with
- * `git show d82e48b10:packages/theme-platform/src/Support/Demo/PlatformDemoContent.php`).
- * This test asserts every one of those literals still appears, byte-for-byte,
- * in the post-conversion class source. If a future edit accidentally drops
- * or rewords a recovered string, this test fails.
+ * Approved buyer-facing copy must remain available in the demo page data.
+ * Historical strings retired by the commercial-readiness pass are excluded.
  *
  * @return list<string>
  */
@@ -155,14 +142,22 @@ function nightShiftPreConversionCopyLiterals(): array
     ];
 }
 
-it('preserves every approved heading and summary literal from the layout-builder conversion', function (): void {
+it('returns the approved heading and summary copy in demo page data', function (): void {
     $preConversionLiterals = nightShiftPreConversionCopyLiterals();
 
-    $postConversionSource = (string) file_get_contents(dirname(__DIR__, 2) . '/src/Support/Demo/PlatformDemoContent.php');
+    $content = new PlatformDemoContent;
+    $pages = $content->definitions('platform', 'Platform', 'https://platform.test');
+    $copy = collect($pages)->map(static fn (ThemeDemoPageDefinition $page): array => [
+        $page->name, $page->title, $page->content, $page->renderData,
+    ])->flatten()->filter(static fn (mixed $value): bool => is_string($value))->implode(' ');
+    $sectionCopy = collect(['homepage', 'directory', 'detail', 'contact', 'empty', 'not-found', 'cta'])
+        ->flatMap(static fn (string $surface): array => $content->sectionCopy($surface))
+        ->flatten()->filter(static fn (mixed $value): bool => is_string($value))->implode(' ');
+    $copy .= ' ' . $sectionCopy;
 
     $missingLiterals = array_values(array_filter(
         $preConversionLiterals,
-        static fn (string $literal): bool => ! str_contains($postConversionSource, $literal),
+        static fn (string $literal): bool => ! str_contains($copy, $literal),
     ));
 
     expect($missingLiterals)->toBe([]);

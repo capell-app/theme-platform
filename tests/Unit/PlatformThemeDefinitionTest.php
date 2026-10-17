@@ -8,6 +8,7 @@ use Capell\Core\ThemeStudio\Assets\ThemeTokenRenderer;
 use Capell\Core\ThemeStudio\Data\BrandProfileData;
 use Capell\Core\ThemeStudio\Data\ThemeFrontendBuildAssetsData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
+use Capell\Tests\Support\RenderedDocument;
 use Capell\ThemePlatform\Health\ThemePlatformHealthCheck;
 use Capell\ThemePlatform\PlatformThemeServiceProvider;
 
@@ -47,10 +48,12 @@ it('ships dark presets that pass the runtime token contrast gate', function (): 
 
 it('registers Platform as definition-only with no legacy renderer', function (): void {
     CapellCore::clearPackages();
+    CapellCore::forcePackageInstalled('capell-app/theme-foundation');
     CapellCore::forcePackageInstalled(PlatformThemeServiceProvider::$packageName);
 
-    $registry = new ThemeRegistry;
+    $registry = resolve(ThemeRegistry::class);
     $provider = new PlatformThemeServiceProvider(app());
+    $provider->register();
     $provider->boot($registry);
 
     expect($registry->has(PlatformThemeServiceProvider::THEME_KEY))->toBeTrue();
@@ -60,10 +63,12 @@ it('registers Platform as definition-only with no legacy renderer', function ():
 
 it('registers Platform theme assets when the package is installed', function (): void {
     CapellCore::clearPackages();
+    CapellCore::forcePackageInstalled('capell-app/theme-foundation');
     CapellCore::forcePackageInstalled(PlatformThemeServiceProvider::$packageName);
 
-    $registry = new ThemeRegistry;
-    $provider = new PlatformThemeServiceProvider($this->app);
+    $registry = resolve(ThemeRegistry::class);
+    $provider = new PlatformThemeServiceProvider(app());
+    $provider->register();
     $provider->boot($registry);
 
     $packageImports = CapellCore::getVendorAssetsForType(VendorAssetEnum::TailwindImport)
@@ -89,11 +94,19 @@ it('keeps the health-check view inventory aligned with the shared widget dispatc
         ->and($result->message)->toBe('All required theme Blade views are present.');
 });
 
-it('wires the shared mobile nav into the Platform shell', function (): void {
-    $css = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/css/theme-platform.css');
-
-    expect($css)
-        ->toContain('.dps-shell .capell-mobile-nav')
-        ->toContain('.dark .dps-shell')
-        ->toContain('--dps-paper: #090a10;');
+it('renders a closed mobile menu with complete links and a contact action', function (): void {
+    view()->addNamespace('capell-theme-platform', dirname(__DIR__, 2) . '/resources/views');
+    app('translator')->addNamespace('capell-theme-platform', dirname(__DIR__, 2) . '/resources/lang');
+    $document = new RenderedDocument(view('capell-theme-platform::sections.navigation', ['section' => [
+        'brand' => 'Platform',
+        'items' => [['label' => 'Workflows', 'url' => '/workflows'], ['label' => 'Security', 'url' => '/security']],
+        'ctaLabel' => 'Contact us', 'ctaUrl' => '/contact',
+    ]])->render());
+    $menu = $document->element('//details');
+    expect($menu->hasAttribute('open'))->toBeFalse()
+        ->and($document->element('//details/summary')->getAttribute('aria-controls'))
+        ->toBe($document->element('//details/nav[@id]')->getAttribute('id'))
+        ->and($document->elements('//details//a[@href="/workflows"][normalize-space(.)="Workflows"]'))->toHaveCount(1)
+        ->and($document->elements('//details//a[@href="/security"][normalize-space(.)="Security"]'))->toHaveCount(1)
+        ->and($document->elements('//details//a[@href="/contact"][normalize-space(.)="Contact us"]'))->toHaveCount(1);
 });
