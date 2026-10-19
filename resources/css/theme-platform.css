@@ -272,6 +272,7 @@
 }
 
 .dps-section-inner {
+    container: dps-layout / inline-size;
     margin-inline: auto;
     max-width: 78rem;
     padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 4vw, 3rem);
@@ -1180,10 +1181,14 @@
 
 /* --theme-layout-presentation: `editorial` breaks the grid into an
    asymmetric feature + rail split; `structured` falls back to the even
-   auto-fit track already defined on `.dps-grid`. */
-@container dps-tokens style(--theme-layout-presentation: editorial) {
-    .dps-grid-2 {
-        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+   auto-fit track already defined on `.dps-grid`. Keep the split behind the
+   section width so mobile and narrow Layout Builder columns retain readable
+   auto-fit cards. */
+@container dps-layout (min-width: 56rem) {
+    @container dps-tokens style(--theme-layout-presentation: editorial) {
+        .dps-grid-2 {
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        }
     }
 }
 
