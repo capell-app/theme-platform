@@ -8,7 +8,7 @@ Theme Platform is an **Available**, **No schema impact** Capell theme in the **C
 
 Theme Platform adds product presentation for workflows, planning roadmaps, changelogs, and security proof. Product content stays in Capell and Layout Builder; the theme controls its public rendering.
 
-Editors can compose product pages in Layout Builder, and visitors see a dark product interface with roadmap, workflow, and assurance sections.
+Use Preview Theme Platform on existing content before Apply Theme Platform, which changes the selected site's public design; reapply its previous theme to restore that selection. Shared Theme Studio settings saves can affect public pages. For fictional demo content, name a disposable target with --sites and review --url and --languages; unscoped setup refuses existing sites, scoped repeats preserve site configuration unless --force deliberately replaces its theme, enabled state, requested site translations and domains, while demo pages, widgets and demo layouts are rewritten on scoped repeats.
 
 Status details:
 
@@ -129,8 +129,14 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 ## Quick Start
 
 1. Install the package: `composer require capell-app/theme-platform`.
-2. See it working: run `php artisan capell:theme-platform-demo`.
-3. Open `/theme-platform` and confirm the public output renders without admin state.
+2. See it working on a disposable site: run `php artisan capell:theme-platform-demo --sites="Theme demo"`. Choose a new site name for your demo; keep customer sites for the Preview → Apply workflow above.
+3. Run `php artisan list` and verify the package command signatures are registered.
+
+## Upgrading
+
+No manual steps between minor versions.
+
+Read [CHANGELOG.md](CHANGELOG.md) before upgrading.
 
 ## Next Steps
 

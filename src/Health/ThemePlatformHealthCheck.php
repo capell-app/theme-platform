@@ -57,10 +57,11 @@ final class ThemePlatformHealthCheck implements ChecksExtensionHealth
         $registered = app()->bound(ThemeRegistry::class) && resolve(ThemeRegistry::class)->has(PlatformThemeServiceProvider::THEME_KEY);
 
         return new DoctorCheckResultData(
-            label: 'Theme Platform Studio definition',
+            label: 'Theme Platform: theme registered',
             passed: $registered,
             message: $registered ? 'The theme definition is registered and available for rendering.' : 'The theme definition is not registered.',
             remediation: $registered ? null : 'Ensure PlatformThemeServiceProvider boots and registers the theme with ThemeRegistry.',
+            id: 'legacy.theme.platform.studio.definition',
         );
     }
 
@@ -70,10 +71,11 @@ final class ThemePlatformHealthCheck implements ChecksExtensionHealth
         $missingViewFiles = $this->missingRequiredViewFiles($requiredViewFiles);
 
         return new DoctorCheckResultData(
-            label: 'Theme Platform Blade views',
+            label: 'Theme Platform: page templates available',
             passed: $missingViewFiles === [],
             message: $missingViewFiles === [] ? 'All required theme Blade views are present.' : 'Missing theme Blade views: ' . implode(', ', $missingViewFiles) . '.',
             remediation: $missingViewFiles === [] ? null : 'Restore the missing package Blade files before enabling the theme.',
+            id: 'legacy.theme.platform.blade.views',
         );
     }
 
@@ -83,10 +85,11 @@ final class ThemePlatformHealthCheck implements ChecksExtensionHealth
         $missingScreenshotFiles = $this->missingMarketplaceScreenshotFiles($screenshotPaths);
 
         return new DoctorCheckResultData(
-            label: 'Theme Platform marketplace screenshots',
+            label: 'Theme Platform: marketplace screenshots present',
             passed: $missingScreenshotFiles === [],
             message: $missingScreenshotFiles === [] ? 'Every marketplace screenshot path points at a committed package file.' : 'Missing marketplace screenshots: ' . implode(', ', $missingScreenshotFiles) . '.',
             remediation: $missingScreenshotFiles === [] ? null : 'Update capell.json to reference committed screenshots or add the missing media files.',
+            id: 'legacy.theme.platform.marketplace.screenshots',
         );
     }
 

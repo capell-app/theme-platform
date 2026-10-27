@@ -185,5 +185,6 @@ final class PlatformThemeServiceProvider extends AbstractThemeServiceProvider
     private function registerModelInterceptors(): void
     {
         CapellCore::registerModelInterceptor(Theme::class, interceptorClass: PlatformThemeInterceptor::class, key: self::THEME_KEY);
+        $this->registerThemeChrome(self::THEME_KEY, PlatformThemeInterceptor::HEADER, PlatformThemeInterceptor::FOOTER);
     }
 }

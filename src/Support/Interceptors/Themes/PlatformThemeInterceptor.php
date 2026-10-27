@@ -26,6 +26,10 @@ use Capell\Core\Models\Theme;
  */
 final class PlatformThemeInterceptor implements ThemeInterceptorInterface
 {
+    public const string HEADER = 'capell-theme-platform::header.index';
+
+    public const string FOOTER = 'capell-theme-platform::footer';
+
     public function beforeCreate(array $data): array
     {
         if (! isset($data['meta']) || ! is_array($data['meta'])) {
@@ -33,8 +37,8 @@ final class PlatformThemeInterceptor implements ThemeInterceptorInterface
         }
 
         $data['meta'] = array_merge([
-            'header_file' => 'capell-theme-platform::header.index',
-            'footer_file' => 'capell-theme-platform::footer',
+            'header_file' => self::HEADER,
+            'footer_file' => self::FOOTER,
             // `.dps-shell` must cover editor-created pages, not only the demo
             // containers that seed their own `html_class`; the body component's
             // `$theme->getMeta('body_class')` seam is the theme-owned scope.
