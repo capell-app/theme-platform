@@ -35,8 +35,8 @@
                         style="display: flex; gap: 1rem; align-items: flex-start"
                     >
                         @if (filled($entryImage))
-                            <img
-                                src="{{ $entryImage }}"
+                            <x-capell::image-source
+                                :image="$entryImage"
                                 alt="{{ data_get($entry, 'imageAlt', data_get($entry, 'title', '')) }}"
                                 loading="lazy"
                                 decoding="async"

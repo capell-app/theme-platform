@@ -2,102 +2,52 @@
 
 <!-- prettier-ignore-start -->
 
-## What This Plugin Adds
-
-Theme Platform is an **Available**, **No schema impact** Capell theme in the **Capell Themes** product group. It ships as `capell-app/theme-platform` and extends these surfaces: frontend.
+## What It Does
 
 Theme Platform adds product presentation for workflows, planning roadmaps, changelogs, and security proof. Product content stays in Capell and Layout Builder; the theme controls its public rendering.
 
+- **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/extensions/theme-platform).
+- **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/extensions/theme-platform).
+- **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.72`, `capell-app/theme-foundation ^1.0`, `capell-app/frontend ^1.0`, `capell-app/layout-builder ^1.0`.
+- **Install:** `composer require capell-app/theme-platform`.
+
 Use Preview Theme Platform on existing content before Apply Theme Platform, which changes the selected site's public design; reapply its previous theme to restore that selection. Shared Theme Studio settings saves can affect public pages. For fictional demo content, name a disposable target with --sites and review --url and --languages; unscoped setup refuses existing sites, scoped repeats preserve site configuration unless --force deliberately replaces its theme, enabled state, requested site translations and domains, while demo pages, widgets and demo layouts are rewritten on scoped repeats.
 
-Status details:
-
-- Status: Available
-- Tier: premium
-- Bundle: themes
-- Composer package: `capell-app/theme-platform`
-- Namespace: `Capell\ThemePlatform`
-- Theme key: `platform`
-
-## Why It Matters
+## Who It Is For
 
 **For developers:** The layout-native provider registers typed bespoke widget keys through the shared Layout Builder pipeline.
 
 **For teams:** Product teams can explain capabilities, plans, releases, and security in one consistent public presentation without duplicating source copy.
 
-## Screens And Workflow
+## Quick Start
 
-Screenshot contract: `docs/screenshots.json`.
+1. Install the package: `composer require capell-app/theme-platform`.
+2. See it working on a disposable site: run `php artisan capell:theme-platform-demo --sites="Theme demo"`. Choose a new site name for your demo; keep customer sites for the Preview → Apply workflow above.
+3. Run `php artisan list` and verify the package command signatures are registered.
+
+## Configure
+
+- **Commands:** `php artisan capell:theme-platform-demo`.
+
+## Limits And Pitfalls
+
+- Install the required Capell packages at the versions in `composer.json`: `capell-app/core ^1.0.72`, `capell-app/theme-foundation ^1.0`, `capell-app/frontend ^1.0`, `capell-app/layout-builder ^1.0`.
+- Keep public Blade and cached HTML free of authoring markers, model IDs, permissions, signed editor URLs, and lazy database queries.
+- Custom write integrations must preserve invalidation for `theme-platform` cache tags.
+
+## Screens And Workflow
 
 ![Platform Homepage](docs/screenshots/platform-homepage.webp)
 
 ![Platform Landing page](docs/screenshots/platform-landing.webp)
 
-Desktop, tablet, and mobile variants remain defined in the screenshot contract; this list groups them by workflow.
-
-- Platform Homepage (frontend, required evidence).
-- Platform Landing page (frontend, required evidence).
-- Platform List page (frontend, required evidence).
-- Platform Search results (frontend, required evidence).
-- Platform Demo enquiry (frontend, required evidence).
-- Platform Page Not Found (frontend, supplementary evidence).
-- Platform Call To Action (frontend, supplementary evidence).
-
-## Technical Shape
-
-### Service providers
-
-- `Capell\ThemePlatform\PlatformThemeServiceProvider`
-- `Capell\ThemePlatform\Providers\ConsoleServiceProvider`
-
-### Actions
-
-- `InstallPlatformThemeDemoAction`
-
-### Command signatures
-
-- `capell:theme-platform-demo`
-
-### Console command classes
-
-- `DemoCommand`
-
-### Manifest contributions
-
-- `admin-page: Capell\ThemePlatform\Manifest\ThemeManagementPageContribution`
-
-### Health checks
-
-- `Capell\ThemePlatform\Health\ThemePlatformHealthCheck`
-
-### Blade views
-
-- `packages/theme-platform/resources/views/footer.blade.php`
-- `packages/theme-platform/resources/views/header/index.blade.php`
-- `packages/theme-platform/resources/views/page.blade.php`
-- `packages/theme-platform/resources/views/sections/agents-automation.blade.php`
-- `packages/theme-platform/resources/views/sections/changelog-integrations.blade.php`
-- `packages/theme-platform/resources/views/sections/content-listing.blade.php`
-- `packages/theme-platform/resources/views/sections/cta.blade.php`
-- `packages/theme-platform/resources/views/sections/footer.blade.php`
-- `packages/theme-platform/resources/views/sections/hero.blade.php`
-- `packages/theme-platform/resources/views/sections/navigation.blade.php`
-- `packages/theme-platform/resources/views/sections/newsletter.blade.php`
-- `packages/theme-platform/resources/views/sections/planning-roadmap.blade.php`
-- `packages/theme-platform/resources/views/sections/proof.blade.php`
-- `packages/theme-platform/resources/views/sections/security-proof.blade.php`
-- `packages/theme-platform/resources/views/sections/system-hero.blade.php`
-- `packages/theme-platform/resources/views/sections/workflow-rails.blade.php`
-- `packages/theme-platform/resources/views/widget/section.blade.php`
-
-### Cache tags
-
-- `theme-platform`
-
-
-## Data Model
-
-This theme has no schema impact. It relies on core Capell site, page, locale, and theme records instead of declaring package-owned tables.
+- Platform Homepage (frontend).
+- Platform Landing page (frontend).
+- Platform List page (frontend).
+- Platform Search results (frontend).
+- Platform Demo enquiry (frontend).
+- Platform Page Not Found (frontend).
+- Platform Call To Action (frontend).
 
 ## Install Impact
 
@@ -113,24 +63,12 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 - Cache tags: `theme-platform`.
 - Commands: `capell:theme-platform-demo`.
 
-## Common Pitfalls
-
-- Keep required Capell packages on compatible v4 releases: `capell-app/core`, `capell-app/theme-foundation`, `capell-app/frontend`, `capell-app/layout-builder`.
-- Keep public Blade and cached HTML free of authoring markers, model IDs, permissions, signed editor URLs, and lazy database queries.
-- Custom write integrations must preserve invalidation for `theme-platform` cache tags.
-
 ## Troubleshooting
 
 | Symptom | Likely cause | Check | Fix |
 | --- | --- | --- | --- |
 | Package surface is missing after install | Provider or manifest is not loaded | Confirm `capell.json`, package `composer.json`, and provider registration | Reinstall the package, refresh Composer autoload, and clear host caches |
 | Public output leaks unexpected state | Render data, cache variation, or authoring boundary has regressed | Check public Blade, cache tags, and public-output safety tests | Move data loading out of Blade and rerun the package public-output tests |
-
-## Quick Start
-
-1. Install the package: `composer require capell-app/theme-platform`.
-2. See it working on a disposable site: run `php artisan capell:theme-platform-demo --sites="Theme demo"`. Choose a new site name for your demo; keep customer sites for the Preview → Apply workflow above.
-3. Run `php artisan list` and verify the package command signatures are registered.
 
 ## Upgrading
 
@@ -143,11 +81,11 @@ Read [CHANGELOG.md](CHANGELOG.md) before upgrading.
 - [Package docs](docs/README.md)
 - [Overview](docs/overview.md)
 - [Troubleshooting](#troubleshooting)
-- [Screenshot contract](docs/screenshots.json)
+- [Developer reference](docs/reference.md)
 - [Marketplace assets](docs/assets/marketplace/)
 - [Capell content language plan](../../docs/CONTENT_LANGUAGE_PLAN.md)
 - [Capell documentation design system](../../docs/DESIGN_SYSTEM.md)
 - [Capell and package ERD notes](../../docs/erd/capell-and-package-erds.md)
-- Related packages: [Theme Foundation](../theme-foundation/README.md), [Layout Builder](../layout-builder/README.md), [Newsletter](../newsletter/README.md).
+- Related packages: [Foundation Theme](../theme-foundation/README.md), [Layout Builder](../layout-builder/README.md), [Newsletter](../newsletter/README.md).
 
 <!-- prettier-ignore-end -->

@@ -133,6 +133,22 @@
     "marketplace": {
         "summary": "Near-black surfaces, refined borders, and product-UI shells for SaaS that works after dark.",
         "description": "Platform provides a distinct theme definition, demo command, marketplace metadata, and public-safe Blade views for product-led SaaS, workflow platforms, technical operations tools, AI-assisted work products, and security-conscious teams that need inboxes, issues, roadmaps, reviews, automation, activity, integrations, customer proof, and security modules.",
+        "problem": "Software teams find it difficult to show prospective customers how their product fits into daily work.",
+        "outcome": "A software site presents product workflows alongside customer and security information.",
+        "faq": [
+            {
+                "question": "What can Platform show prospective customers?",
+                "answer": "It presents product workflows alongside planning roadmaps, changelogs and security proof."
+            },
+            {
+                "question": "Can Platform be previewed before applying it?",
+                "answer": "Yes. Preview the theme on existing content before applying it to the selected site."
+            },
+            {
+                "question": "Will Platform let me restore the previous theme?",
+                "answer": "Reapply the site’s previous theme to restore its selection. Shared Theme Studio settings saves can affect public pages."
+            }
+        ],
         "screenshots": [
             {
                 "path": "docs/screenshots/platform-homepage.webp",

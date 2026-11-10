@@ -31,8 +31,8 @@
 
                     <article class="dps-card dps-listing-card">
                         @if (filled($itemImage))
-                            <img
-                                src="{{ $itemImage }}"
+                            <x-capell::image-source
+                                :image="$itemImage"
                                 alt="{{ $itemAlt }}"
                                 loading="lazy"
                                 decoding="async"

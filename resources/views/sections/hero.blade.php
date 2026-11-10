@@ -59,8 +59,8 @@
             </div>
 
             @if (filled($mediaUrl))
-                <img
-                    src="{{ $mediaUrl }}"
+                <x-capell::image-source
+                    :image="$mediaUrl"
                     alt="{{ $mediaAlt ?? $heading }}"
                     loading="eager"
                     fetchpriority="high"
