@@ -2,6 +2,12 @@
 
 <!-- prettier-ignore-start -->
 
+A software company that sells to teams gets a home page where a framed window with a title bar shows the product, beside a headline you write. The window holds a picture you add, or a small table of integrations with a status for each, typed in by you.
+
+Further blocks cover workflow steps, automation, a changelog and a security section. You write every heading and entry, including the label beside each changelog entry and the roadmap columns, such as Now, Next and Later. The small labels above most blocks, such as Security proof, are fixed wording. You place the blocks in Layout Builder, the page builder. A block left empty shows nothing. The exceptions are the latest content list, which says nothing has been published yet, and the newsletter block, which needs the Newsletter package and prints the label Product updates. Without footer blocks of your own, the footer shows only your site title.
+
+Platform, the default look, is dark, with near-white text and periwinkle blue accents on a blue-tinted black. Ember is dark too, in burnt orange and light orange on a brown-tinted black. Daylight is the light look, with ink text on a pale blue-white page.
+
 ## What this theme gives you
 
 A sleek, near-black look for software products and platforms. It gives your site a refined, product-led direction tuned for system and automation tools.
@@ -21,13 +27,14 @@ To recover the previous design, reopen the previous theme's management entry, se
 
 - System heroes, workflow rails, and planning roadmaps.
 - Changelog, integrations, and security-proof sections.
-- Product UI shells and activity timelines with portable demo content.
+- Product heroes, agent and automation cards, proof and calls to action, with portable demo content.
 
 ## Good to know
 
 - Built on **Foundation Theme** - install that first.
 - Private theme preview keeps the current site theme selected until you choose **Apply**.
 - Your text and images stay yours; the theme only changes the design.
+- Sections show only the content you add. A section placed without its items stays hidden from visitors, and a button without a link is left out.
 
 ## Try fictional demo content safely
 

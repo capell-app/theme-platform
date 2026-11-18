@@ -1,43 +1,44 @@
 @php
     use Capell\Core\Support\Security\PublicUrlSanitizer;
 
-    $actions = collect(data_get($section, 'actions', []))
-        ->filter(fn (mixed $action): bool => filled(data_get($action, 'label')))
+    // A button needs both a label and a safe URL; a call to action without
+    // the owner's heading renders nothing.
+    $heading = data_get($section, 'heading');
+    $actions = collect(data_get($section, 'actions', [
+        ['label' => data_get($section, 'label'), 'url' => data_get($section, 'url'), 'style' => 'primary'],
+    ]))
+        ->filter(static fn (mixed $action): bool => is_array($action) && filled(data_get($action, 'label')))
+        ->map(static fn (array $action): array => [
+            ...$action,
+            'url' => PublicUrlSanitizer::sanitize(data_get($action, 'url', data_get($action, 'href'))),
+        ])
+        ->filter(static fn (array $action): bool => $action['url'] !== null)
         ->values();
-    $sectionUrl = PublicUrlSanitizer::sanitize(data_get($section, 'url', '/')) ?? '/';
 @endphp
 
-<section
-    id="cta"
-    class="dps-section dps-section-raised"
->
-    <div class="dps-section-inner">
-        <p class="dps-eyebrow">{{ data_get($section, 'kicker', __('capell-theme-platform::sections.cta.kicker')) }}</p>
-        <h2>
-            {{ data_get($section, 'heading', __('capell-theme-platform::sections.cta.heading')) }}
-        </h2>
-        <p class="dps-lede">{{ data_get($section, 'summary', __('capell-theme-platform::sections.cta.summary')) }}</p>
-        <div class="dps-actions">
+@if (filled($heading))
+    <section
+        id="cta"
+        class="dps-section dps-section-raised"
+    >
+        <div class="dps-section-inner">
+            <p class="dps-eyebrow">{{ data_get($section, 'kicker', __('capell-theme-platform::sections.cta.kicker')) }}</p>
+            <h2>{{ $heading }}</h2>
+            @if (filled(data_get($section, 'summary')))
+                <p class="dps-lede">{{ data_get($section, 'summary') }}</p>
+            @endif
             @if ($actions->isNotEmpty())
-                @foreach ($actions as $action)
-                    @php
-                        $actionUrl = PublicUrlSanitizer::sanitize(data_get($action, 'url', '/')) ?? '/';
-                    @endphp
-                    <a
-                        class="dps-button {{ data_get($action, 'style') === 'secondary' ? 'dps-button-secondary' : '' }}"
-                        href="{{ $actionUrl }}"
-                    >
-                        {{ data_get($action, 'label') }}
-                    </a>
-                @endforeach
-            @else
-                <a
-                    class="dps-button"
-                    href="{{ $sectionUrl }}"
-                >
-                    {{ data_get($section, 'label', __('capell-theme-platform::sections.cta.button')) }}
-                </a>
+                <div class="dps-actions">
+                    @foreach ($actions as $action)
+                        <a
+                            class="dps-button {{ data_get($action, 'style') === 'secondary' ? 'dps-button-secondary' : '' }}"
+                            href="{{ $action['url'] }}"
+                        >
+                            {{ data_get($action, 'label') }}
+                        </a>
+                    @endforeach
+                </div>
             @endif
         </div>
-    </div>
-</section>
+    </section>
+@endif

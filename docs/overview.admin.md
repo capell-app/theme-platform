@@ -17,13 +17,14 @@ To recover the previous design, reopen the previous theme's management entry, se
 
 - System heroes, workflow rails, and planning roadmaps.
 - Changelog, integrations, and security-proof sections.
-- Product UI shells and activity timelines with portable demo content.
+- Product heroes, agent and automation cards, proof and calls to action, with portable demo content.
 
 ## Good to know
 
 - Built on **Foundation Theme** - install that first.
 - Private theme preview keeps the current site theme selected until you choose **Apply**.
 - Your text and images stay yours; the theme only changes the design.
+- Sections show only the content you add. A section placed without its items stays hidden from visitors, and a button without a link is left out.
 
 ## Try fictional demo content safely
 

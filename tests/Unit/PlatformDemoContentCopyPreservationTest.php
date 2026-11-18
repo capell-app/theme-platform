@@ -14,11 +14,11 @@ use Capell\ThemePlatform\Support\Demo\PlatformDemoContent;
 function nightShiftPreConversionCopyLiterals(): array
 {
     return [
-        'One dark surface for the whole product team',
+        'One surface for the whole product team',
         'Northwind System brings inboxes, issues, roadmaps, automation, integrations, and security into a single workspace teams operate in all day.',
-        'Northwind System is the dark operating surface where product teams run workflows, automation, roadmaps, and security proof from one place.',
-        'The dark operating surface your product team runs on',
-        'Triage the inbox, move issues, ship the roadmap, and let automation handle the rest. Northwind System keeps every workflow in one fast, near-black workspace built for focus.',
+        'Northwind System is the operating surface where product teams run workflows, automation, roadmaps, and security proof from one place.',
+        'The operating surface your product team runs on',
+        'Triage the inbox, move issues, ship the roadmap, and let automation handle the rest. Northwind System keeps every workflow in one fast workspace built for focus.',
         'A workspace built around how teams actually ship',
         'Three connected surfaces — work, planning, and automation — that keep engineers, PMs, and operators in the same context.',
         'Workflows that move work without the busywork',
@@ -91,7 +91,7 @@ function nightShiftPreConversionCopyLiterals(): array
         'A focused conversion page inviting teams to start a guided pilot on Northwind System.',
         'Ready to run your team on one system? Start a guided pilot on Northwind System.',
         'Run your whole team on one product system',
-        'Move triage, planning, automation, and release onto a single dark surface — and give security the evidence they need on day one.',
+        'Move triage, planning, automation, and release onto a single surface — and give security the evidence they need on day one.',
         'The evidence procurement asks to review',
         'Everything security and IT review before a rollout.',
         'Why teams move to Northwind System',
@@ -122,9 +122,9 @@ function nightShiftPreConversionCopyLiterals(): array
         'Later',
         'Custom security evidence packs and per-region data residency controls.',
         'Linked to your repos',
-        'Two-way sync with GitHub and GitLab keeps issues, branches, and PRs in step.',
+        'Two-way sync with your code host keeps issues, branches, and PRs in step.',
         'Wired into chat',
-        'Slack and Teams notifications fire from the same rules that move the work.',
+        'Chat notifications fire from the same rules that move the work.',
         'Auto-written changelog',
         'Every release ships with notes generated from the work that landed in it.',
         'Identity and access',
@@ -134,11 +134,11 @@ function nightShiftPreConversionCopyLiterals(): array
         'Data governance',
         'Review retention, subprocessors, regional handling, and deletion expectations before a pilot starts.',
         'Auto-route incoming issues',
-        'Sync issues with GitHub',
+        'Sync issues with your code host',
         'Security review playbook',
         'Trust',
         'Company',
-        'The dark operating surface for product teams. Workflows, automation, roadmaps, and security in one place.',
+        'The operating surface for product teams. Workflows, automation, roadmaps, and security in one place.',
     ];
 }
 

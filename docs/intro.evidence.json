@@ -1,0 +1,98 @@
+[
+    {
+        "claim": "A software company that sells to teams gets a home page where a framed window with a title bar shows the product, beside a headline you write.",
+        "evidence": [
+            "src/PlatformThemeServiceProvider.php",
+            "resources/views/sections/hero.blade.php",
+            "resources/css/theme-platform.css"
+        ]
+    },
+    {
+        "claim": "The window holds a picture you add, or a small table of integrations with a status for each, typed in by you.",
+        "evidence": [
+            "resources/views/sections/hero.blade.php",
+            "resources/lang/en/sections.php"
+        ]
+    },
+    {
+        "claim": "Further blocks cover workflow steps, automation, a changelog and a security section.",
+        "evidence": [
+            "src/PlatformThemeServiceProvider.php",
+            "resources/views/sections/workflow-rails.blade.php",
+            "resources/views/sections/agents-automation.blade.php",
+            "resources/views/sections/changelog-integrations.blade.php",
+            "resources/views/sections/security-proof.blade.php"
+        ]
+    },
+    {
+        "claim": "You write every heading and entry, including the label beside each changelog entry and the roadmap columns, such as Now, Next and Later.",
+        "evidence": [
+            "resources/views/sections/changelog-integrations.blade.php",
+            "resources/views/sections/planning-roadmap.blade.php",
+            "resources/views/sections/security-proof.blade.php"
+        ]
+    },
+    {
+        "claim": "You place the blocks in Layout Builder, the page builder.",
+        "evidence": [
+            "composer.json",
+            "capell.json",
+            "resources/views/widget/section.blade.php",
+            "src/Enums/WidgetComponentEnum.php"
+        ]
+    },
+    {
+        "claim": "A block left empty shows nothing.",
+        "evidence": [
+            "resources/views/sections/hero.blade.php",
+            "resources/views/sections/planning-roadmap.blade.php",
+            "resources/views/sections/changelog-integrations.blade.php",
+            "resources/views/sections/security-proof.blade.php",
+            "tests/Feature/UnfilledSectionsTest.php"
+        ]
+    },
+    {
+        "claim": "The exceptions are the latest content list, which says nothing has been published yet, and the newsletter block, which needs the Newsletter package and prints the label Product updates.",
+        "evidence": [
+            "resources/views/sections/content-listing.blade.php",
+            "resources/views/sections/newsletter.blade.php",
+            "resources/lang/en/sections.php",
+            "src/PlatformThemeServiceProvider.php",
+            "capell.json"
+        ]
+    },
+    {
+        "claim": "Without footer blocks of your own, the footer shows only your site title.",
+        "evidence": [
+            "resources/views/footer.blade.php",
+            "resources/views/sections/footer.blade.php",
+            "tests/Feature/UnfilledSectionsTest.php"
+        ]
+    },
+    {
+        "claim": "Platform, the default look, is dark, with near-white text and periwinkle blue accents on a blue-tinted black.",
+        "evidence": [
+            "src/PlatformThemeServiceProvider.php",
+            "resources/css/theme-platform.css"
+        ]
+    },
+    {
+        "claim": "Ember is dark too, in burnt orange and light orange on a brown-tinted black.",
+        "evidence": ["src/PlatformThemeServiceProvider.php"]
+    },
+    {
+        "claim": "Daylight is the light look, with ink text on a pale blue-white page.",
+        "evidence": [
+            "src/PlatformThemeServiceProvider.php",
+            "resources/css/theme-platform.css"
+        ]
+    },
+    {
+        "claim": "The small labels above most blocks, such as Security proof, are fixed wording.",
+        "evidence": [
+            "resources/lang/en/sections.php",
+            "resources/views/sections/security-proof.blade.php",
+            "resources/views/sections/workflow-rails.blade.php"
+        ]
+    }
+]

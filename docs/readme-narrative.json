@@ -1,21 +1,4 @@
 {
-    "whatThisPluginAdds": {
-        "text": "Theme Platform adds product presentation for workflows, planning roadmaps, changelogs, and security proof. Product content stays in Capell and Layout Builder; the theme controls its public rendering.",
-        "evidence": [
-            "src/PlatformThemeServiceProvider.php",
-            "resources/views/widget/section.blade.php",
-            "resources/views/sections/planning-roadmap.blade.php"
-        ]
-    },
-    "surfaceOutcome": {
-        "text": "Use Preview Theme Platform on existing content before Apply Theme Platform, which changes the selected site's public design; reapply its previous theme to restore that selection. Shared Theme Studio settings saves can affect public pages. For fictional demo content, name a disposable target with --sites and review --url and --languages; unscoped setup refuses existing sites, scoped repeats preserve site configuration unless --force deliberately replaces its theme, enabled state, requested site translations and domains, while demo pages, widgets and demo layouts are rewritten on scoped repeats.",
-        "evidence": [
-            "capell.json",
-            "tests/Feature/PlatformBespokeWidgetsTest.php",
-            "tests/Unit/PublicOutputSafetyTest.php",
-            "docs/overview.admin.md"
-        ]
-    },
     "whyItMatters": {
         "developers": {
             "text": "The layout-native provider registers typed bespoke widget keys through the shared Layout Builder pipeline.",
@@ -23,14 +6,6 @@
                 "src/PlatformThemeServiceProvider.php",
                 "src/Enums/WidgetComponentEnum.php",
                 "tests/Unit/PlatformThemeDefinitionTest.php"
-            ]
-        },
-        "teams": {
-            "text": "Product teams can explain capabilities, plans, releases, and security in one consistent public presentation without duplicating source copy.",
-            "evidence": [
-                "resources/views/widget/section.blade.php",
-                "resources/views/sections/planning-roadmap.blade.php",
-                "tests/Unit/PlatformDemoContentCopyPreservationTest.php"
             ]
         }
     }

@@ -6,10 +6,10 @@ Developer reference for `capell-app/theme-platform`. Start with the [README](../
 
 ## Package Details
 
-Theme Platform is an **Available**, **No schema impact** Capell theme in the **Capell Themes** product group. It ships as `capell-app/theme-platform` and extends these surfaces: frontend.
+Theme Platform is an **Available** Capell theme in the **Capell Themes** product group. It ships as `capell-app/theme-platform` and extends these surfaces: frontend.
 
 - Status: Available
-- Tier: premium
+- Tier: paid
 - Bundle: themes
 - Composer package: `capell-app/theme-platform`
 - Namespace: `Capell\ThemePlatform`
@@ -29,14 +29,17 @@ Theme Platform is an **Available**, **No schema impact** Capell theme in the **C
 ### Command signatures
 
 - `capell:theme-platform-demo`
+- `capell:theme-platform-screenshot-fixture`
 
 ### Console command classes
 
 - `DemoCommand`
+- `ScreenshotFixtureCommand`
 
 ### Manifest contributions
 
 - `admin-page: Capell\ThemePlatform\Manifest\ThemeManagementPageContribution`
+- `console-command: Capell\ThemePlatform\Manifest\ThemePlatformScreenshotFixtureCommandContribution`
 
 ### Health checks
 

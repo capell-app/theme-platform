@@ -1,0 +1,5 @@
+A software company that sells to teams gets a home page where a framed window with a title bar shows the product, beside a headline you write. The window holds a picture you add, or a small table of integrations with a status for each, typed in by you.
+
+Further blocks cover workflow steps, automation, a changelog and a security section. You write every heading and entry, including the label beside each changelog entry and the roadmap columns, such as Now, Next and Later. The small labels above most blocks, such as Security proof, are fixed wording. You place the blocks in Layout Builder, the page builder. A block left empty shows nothing. The exceptions are the latest content list, which says nothing has been published yet, and the newsletter block, which needs the Newsletter package and prints the label Product updates. Without footer blocks of your own, the footer shows only your site title.
+
+Platform, the default look, is dark, with near-white text and periwinkle blue accents on a blue-tinted black. Ember is dark too, in burnt orange and light orange on a brown-tinted black. Daylight is the light look, with ink text on a pale blue-white page.

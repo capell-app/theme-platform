@@ -87,14 +87,24 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
             'homepage' => [
                 $this->heroSection(
                     eyebrow: 'Product operating system',
-                    heading: 'The dark operating surface your product team runs on',
-                    summary: 'Triage the inbox, move issues, ship the roadmap, and let automation handle the rest. Northwind System keeps every workflow in one fast, near-black workspace built for focus.',
+                    heading: 'The operating surface your product team runs on',
+                    summary: 'Triage the inbox, move issues, ship the roadmap, and let automation handle the rest. Northwind System keeps every workflow in one fast workspace built for focus.',
                     media: $media,
                     mediaKey: 'hero',
                     mediaAlt: 'Northwind System workspace showing the inbox and triage view',
                     primaryUrl: '/theme-' . $themeKey . '-contact',
                     secondaryUrl: '#workflow-rails',
                     secondaryLabel: 'Explore workflows',
+                    fragment: [
+                        'title' => 'Integrations',
+                        'finding' => 'Tidewater Alerts loses access in 3 days and pauses 2 workflows.',
+                        'rows' => [
+                            ['name' => 'Halyard Billing', 'status' => 'Connected', 'detail' => 'Synced 2 minutes ago', 'tone' => 'ok'],
+                            ['name' => 'Quillfeather CRM', 'status' => 'Connected', 'detail' => 'Synced 9 minutes ago', 'tone' => 'ok'],
+                            ['name' => 'Tidewater Alerts', 'status' => 'Needs attention', 'detail' => 'Access token expires in 3 days', 'tone' => 'warn'],
+                            ['name' => 'Marlowe Data Export', 'status' => 'Paused', 'detail' => 'Waiting on Tidewater Alerts', 'tone' => 'error'],
+                        ],
+                    ],
                 ),
                 $this->systemHeroSection(
                     heading: 'A workspace built around how teams actually ship',
@@ -279,7 +289,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
                 $this->heroSection(
                     eyebrow: 'Get started',
                     heading: 'Run your whole team on one product system',
-                    summary: 'Move triage, planning, automation, and release onto a single dark surface — and give security the evidence they need on day one.',
+                    summary: 'Move triage, planning, automation, and release onto a single surface — and give security the evidence they need on day one.',
                     media: $media,
                     mediaKey: 'cta',
                     mediaAlt: 'Northwind System workspace ready to configure',
@@ -334,11 +344,11 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
             title: self::BRAND . ' — The operating surface for product teams',
             slug: 'theme-' . $themeKey,
             content: $this->prose(
-                'One dark surface for the whole product team',
+                'One surface for the whole product team',
                 'Northwind System brings inboxes, issues, roadmaps, automation, integrations, and security into a single workspace teams operate in all day.',
             ),
             renderData: [
-                'summary' => 'Northwind System is the dark operating surface where product teams run workflows, automation, roadmaps, and security proof from one place.',
+                'summary' => 'Northwind System is the operating surface where product teams run workflows, automation, roadmaps, and security proof from one place.',
                 'navigation' => $this->navigation(),
                 'footer' => $this->footer(),
                 'sections' => $this->sectionCopy('homepage'),
@@ -612,6 +622,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
 
     /**
      * @param  array<string, list<string>>  $media
+     * @param  array{title?: string, finding?: string, rows: list<array{name: string, status: string, detail: string, tone: string}>}|null  $fragment
      * @return array<string, mixed>
      */
     private function heroSection(
@@ -626,6 +637,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
         string $secondaryLabel = '',
         string $primaryLabel = 'Request a demo',
         bool $withMedia = true,
+        ?array $fragment = null,
     ): array {
         $actions = [
             ['label' => $primaryLabel, 'url' => $primaryUrl, 'style' => 'primary'],
@@ -642,6 +654,10 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
             'summary' => $summary,
             'actions' => $actions,
         ];
+
+        if ($fragment !== null) {
+            $section['fragment'] = $fragment;
+        }
 
         if ($withMedia) {
             $section['mediaUrl'] = $media[$mediaKey][0] ?? null;
@@ -736,8 +752,8 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
         $images = array_values(array_unique(array_merge($media['listing'], $media['proof'])));
 
         $entries = [
-            ['title' => 'Linked to your repos', 'summary' => 'Two-way sync with GitHub and GitLab keeps issues, branches, and PRs in step.', 'meta' => 'v4.8'],
-            ['title' => 'Wired into chat', 'summary' => 'Slack and Teams notifications fire from the same rules that move the work.', 'meta' => 'v4.7'],
+            ['title' => 'Linked to your repos', 'summary' => 'Two-way sync with your code host keeps issues, branches, and PRs in step.', 'meta' => 'v4.8'],
+            ['title' => 'Wired into chat', 'summary' => 'Chat notifications fire from the same rules that move the work.', 'meta' => 'v4.7'],
             ['title' => 'Auto-written changelog', 'summary' => 'Every release ships with notes generated from the work that landed in it.', 'meta' => 'v4.6'],
         ];
 
@@ -823,7 +839,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
 
         $entries = [
             ['title' => 'Auto-route incoming issues', 'category' => 'Automation', 'summary' => 'Score, label, and assign new issues the moment they land in the inbox.'],
-            ['title' => 'Sync issues with GitHub', 'category' => 'Integration', 'summary' => 'Keep branches, pull requests, and issues in step across both tools.'],
+            ['title' => 'Sync issues with your code host', 'category' => 'Integration', 'summary' => 'Keep branches, pull requests, and issues in step across both tools.'],
             ['title' => 'Security review playbook', 'category' => 'Security', 'summary' => 'A repeatable checklist that gathers the evidence procurement asks for.'],
         ];
 
@@ -841,6 +857,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
 
         return [
             'type' => 'content-listing',
+            'kicker' => 'Workflow library',
             'heading' => $heading,
             'summary' => $summary,
             'items' => $items,
@@ -938,9 +955,10 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
         return [
             'brand' => self::BRAND,
             'brandName' => self::BRAND,
-            'summary' => 'The dark operating surface for product teams. Workflows, automation, roadmaps, and security in one place.',
+            'summary' => 'The operating surface for product teams. Workflows, automation, roadmaps, and security in one place.',
             'items' => $columns,
             'columns' => $columns,
+            'note' => self::BRAND . '. The operating surface for product teams.',
         ];
     }
 

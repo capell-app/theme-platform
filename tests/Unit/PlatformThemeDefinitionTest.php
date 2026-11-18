@@ -27,7 +27,7 @@ it('defines the platform renderer contract', function (): void {
         ->and($definition->frontendBuildAssets()?->cssSource)->toBe('resources/css/theme-platform.css')
         ->and($definition->frontendBuildAssets()?->cssBuildInput)->toBe('resources/css/capell/themes/platform.css')
         ->and($definition->frontendBuildAssets()?->condition)->toBe('theme-css:platform')
-        ->and($definition->presets)->toHaveCount(2)
+        ->and($definition->presets)->toHaveCount(3)
         ->and($definition->presets[0]->key)->toBe('platform')
         ->and($definition->presets[0]->values['primaryColor'])->not->toBe($definition->presets[0]->values['accentColor'])
         ->and($definition->presets[1]->values['primaryColor'])->not->toBe($definition->presets[1]->values['accentColor'])
@@ -36,7 +36,7 @@ it('defines the platform renderer contract', function (): void {
         ->and(ThemePlatformHealthCheck::compatibleCapellApiVersion())->toBe('^1.0');
 });
 
-it('ships dark presets that pass the runtime token contrast gate', function (): void {
+it('ships presets that pass the runtime token contrast gate', function (): void {
     $renderer = new ThemeTokenRenderer;
 
     foreach (PlatformThemeServiceProvider::definition()->presets as $preset) {

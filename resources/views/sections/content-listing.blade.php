@@ -9,19 +9,18 @@
     class="dps-section"
 >
     <div class="dps-section-inner">
-        <p class="dps-eyebrow">{{ __('capell-theme-platform::sections.listing.kicker') }}</p>
-        <h2>
-            {{ data_get($section, 'heading', __('capell-theme-platform::sections.listing.heading')) }}
-        </h2>
+        @if (filled(data_get($section, 'kicker')))
+            <p class="dps-eyebrow">{{ data_get($section, 'kicker') }}</p>
+        @endif
+        @if (filled(data_get($section, 'heading')))
+            <h2>{{ data_get($section, 'heading') }}</h2>
+        @endif
         @if (filled(data_get($section, 'summary')))
             <p class="dps-lede">{{ data_get($section, 'summary') }}</p>
         @endif
 
         @if (is_iterable($items) && collect($items)->isNotEmpty())
-            <div
-                class="dps-grid dps-grid-2"
-                style="margin-top: clamp(2rem, 4vw, 3rem)"
-            >
+            <div class="dps-grid dps-grid-2 dps-section-body">
                 @foreach ($items as $item)
                     @php
                         $itemUrl = PublicUrlSanitizer::sanitize(data_get($item, 'url', data_get($item, 'href')));

@@ -6,7 +6,7 @@
     "kind": "theme",
     "capellApiVersion": "^1.0",
     "version": "1.0.0",
-    "description": "Near-black surfaces, refined borders, and product-UI shells for SaaS that works after dark. Roadmaps, changelogs, and security proof, all glowing quietly. Renders through the shared layout-builder container pipeline.",
+    "description": "Theme for software product sites, with a framed product window and blocks for workflow steps, a changelog, security and a roadmap.",
     "product": {
         "group": "Capell Themes",
         "tier": "premium",
@@ -40,6 +40,18 @@
                 "themeKey": "platform"
             },
             "labelKey": "capell-marketplace::marketplace.theme_extension.management_entry_label"
+        },
+        {
+            "type": "console-command",
+            "class": "Capell\\ThemePlatform\\Manifest\\ThemePlatformScreenshotFixtureCommandContribution",
+            "commands": [
+                "capell:theme-platform-demo",
+                "capell:theme-platform-screenshot-fixture"
+            ],
+            "commandClasses": [
+                "Capell\\ThemePlatform\\Console\\Commands\\DemoCommand",
+                "Capell\\ThemePlatform\\Console\\Commands\\ScreenshotFixtureCommand"
+            ]
         }
     ],
     "database": {
@@ -52,11 +64,12 @@
         "setup": null,
         "demo": "capell:theme-platform-demo",
         "demoParams": ["url", "languages", "sites"],
-        "doctor": null
+        "doctor": null,
+        "screenshotFixture": "capell:theme-platform-screenshot-fixture"
     },
     "settings": [],
     "permissions": [],
-    "capabilities": ["theme-platform", "theme-platform-frontend"],
+    "capabilities": ["frontend-surface", "frontend-assets"],
     "security": {
         "riskTier": "low",
         "publicSurface": {
@@ -131,48 +144,116 @@
         "privateDocsRequested": true
     },
     "marketplace": {
-        "summary": "Near-black surfaces, refined borders, and product-UI shells for SaaS that works after dark.",
-        "description": "Platform provides a distinct theme definition, demo command, marketplace metadata, and public-safe Blade views for product-led SaaS, workflow platforms, technical operations tools, AI-assisted work products, and security-conscious teams that need inboxes, issues, roadmaps, reviews, automation, activity, integrations, customer proof, and security modules.",
-        "problem": "Software teams find it difficult to show prospective customers how their product fits into daily work.",
-        "outcome": "A software site presents product workflows alongside customer and security information.",
+        "summary": "Three looks for a software company's home page, two dark and one light called Daylight, each with the product in a framed window.",
+        "description": "Software companies selling to teams get a home page with a framed product window, plus blocks for workflow steps, automation, a changelog, security and a roadmap. The looks are Platform in periwinkle blue and Ember in burnt orange, both dark, and Daylight, which is light with ink text on a pale blue-white page. Blocks are placed in Layout Builder, and the newsletter block needs the Newsletter package.",
+        "problem": "Our product site looks like a brochure and I want it to feel like the software our customers use all day.",
+        "outcome": "Your home page shows the product in a framed window, with the roadmap and changelog you write underneath.",
         "faq": [
             {
-                "question": "What can Platform show prospective customers?",
-                "answer": "It presents product workflows alongside planning roadmaps, changelogs and security proof."
+                "question": "Does the theme write the changelog and roadmap entries?",
+                "answer": "No. You type every heading and entry yourself, including the label beside each changelog entry and the roadmap columns such as Now, Next and Later. Nothing fills them in from your product."
             },
             {
-                "question": "Can Platform be previewed before applying it?",
-                "answer": "Yes. Preview the theme on existing content before applying it to the selected site."
+                "question": "What goes in the framed window on the home page?",
+                "answer": "A picture you add, or a small table of integrations with a status for each that you type in. The window is a frame for your content and does not show a live view of your product."
             },
             {
-                "question": "Will Platform let me restore the previous theme?",
-                "answer": "Reapply the site’s previous theme to restore its selection. Shared Theme Studio settings saves can affect public pages."
+                "question": "Is there a light version?",
+                "answer": "Yes. Daylight is the light look, with dark text on a pale blue-white page. Platform, the default, and Ember are both dark."
+            },
+            {
+                "question": "Does the newsletter block work on its own?",
+                "answer": "No. It needs the Newsletter package, and it prints the label Product updates."
             }
         ],
         "screenshots": [
             {
                 "path": "docs/screenshots/platform-homepage.webp",
-                "alt": "Platform homepage preview",
-                "caption": "Platform Homepage"
+                "alt": "A dark product home page with a framed window beside a headline, workflow steps, automation cards, a roadmap and security",
+                "caption": "The whole product story on one dark page, from the headline to a demo request."
             },
             {
                 "path": "docs/screenshots/platform-landing.webp",
-                "alt": "Platform landing page preview",
-                "caption": "Platform Landing page"
+                "alt": "A dark page about following one release workflow, with a framed photo, three numbered cards, automation cards and a roadmap",
+                "caption": "A guided scenario that walks through the same blocks with release wording."
             },
             {
                 "path": "docs/screenshots/platform-listing.webp",
-                "alt": "Platform list page preview",
-                "caption": "Platform List page"
+                "alt": "A dark workflow library page with a framed laptop photo, four numbered rows and a grid of four cards, one reading Welcome",
+                "caption": "Visitors browse featured workflows and the cards that follow."
             },
             {
                 "path": "docs/screenshots/platform-search.webp",
-                "alt": "Platform search results preview",
-                "caption": "Platform Search results"
+                "alt": "A dark page headed No workflows match that filter with an empty framed window, four numbered workflow rows and a demo button",
+                "caption": "What visitors see when a filter finds nothing, with popular workflows to start from."
             }
         ],
         "categories": ["frontend", "themes"]
     },
     "extends": "default",
-    "themeKey": "platform"
+    "themeKey": "platform",
+    "contributionTraceability": {
+        "contributions": [
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.platform.agents-automation",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.platform.changelog-integrations",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.platform.content-listing",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.platform.cta",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.platform.hero",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.platform.newsletter",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.platform.planning-roadmap",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.platform.proof",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.platform.security-proof",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.platform.system-hero",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.platform.workflow-rails",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "model",
+                "key": "model-interceptor:Capell\\Core\\Models\\Theme:Capell\\ThemePlatform\\Support\\Interceptors\\Themes\\PlatformThemeInterceptor:platform",
+                "providerBucket": "runtime"
+            }
+        ]
+    }
 }

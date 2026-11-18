@@ -1,0 +1,227 @@
+<?php
+
+declare(strict_types=1);
+
+use Capell\Tests\Support\UnfilledThemeSections;
+use Dom\HTMLDocument;
+use Illuminate\Support\Facades\View;
+
+/*
+ * A section an owner places but does not fill must not publish invented
+ * product claims, integrations, versions or links into the demo pages.
+ * Content sections render nothing until they carry the owner's own content;
+ * chrome sections render only the parts the owner supplied.
+ */
+beforeEach(function (): void {
+    View::addNamespace('capell-theme-platform', dirname(__DIR__, 2) . '/resources/views');
+});
+
+/**
+ * @param  array<string, mixed>  $section
+ */
+function platformSectionHtml(string $view, array $section): string
+{
+    /** @var view-string $viewName */
+    $viewName = sprintf('capell-theme-platform::sections.%s', $view);
+
+    return view($viewName, ['section' => $section])->render();
+}
+
+it('renders nothing for a content section placed without content', function (string $view): void {
+    expect(trim(platformSectionHtml($view, [])))->toBe('');
+})->with([
+    'hero',
+    'system-hero',
+    'workflow-rails',
+    'agents-automation',
+    'planning-roadmap',
+    'changelog-integrations',
+    'security-proof',
+    'proof',
+    'cta',
+]);
+
+it('renders hero buttons only for actions with a safe URL', function (): void {
+    $html = platformSectionHtml('hero', [
+        'heading' => 'Owner headline',
+        'actions' => [
+            ['label' => 'Has a link', 'url' => '/start'],
+            ['label' => 'No link'],
+            ['label' => 'Unsafe link', 'url' => 'javascript:alert(1)'],
+        ],
+    ]);
+
+    $document = HTMLDocument::createFromString($html, LIBXML_NOERROR);
+    $buttons = $document->querySelectorAll('.dps-actions a');
+
+    expect($buttons)->toHaveCount(1)
+        ->and($buttons->item(0)?->getAttribute('href'))->toBe('/start');
+});
+
+it('keeps flat primary and secondary hero actions, but only with a URL', function (): void {
+    $document = HTMLDocument::createFromString(platformSectionHtml('hero', [
+        'heading' => 'Owner headline',
+        'primary_label' => 'Start',
+        'primary_url' => '/start',
+        'secondary_label' => 'No link',
+    ]), LIBXML_NOERROR);
+    $buttons = $document->querySelectorAll('.dps-actions a');
+
+    expect($buttons)->toHaveCount(1)
+        ->and($buttons->item(0)?->getAttribute('href'))->toBe('/start');
+});
+
+it('omits the hero kicker, summary, actions and window caption the owner did not supply', function (): void {
+    $document = HTMLDocument::createFromString(platformSectionHtml('hero', ['heading' => 'Owner headline']), LIBXML_NOERROR);
+
+    expect($document->querySelector('h1')?->textContent)->toBe('Owner headline')
+        ->and($document->querySelector('.dps-eyebrow'))->toBeNull()
+        ->and($document->querySelector('.dps-lede'))->toBeNull()
+        ->and($document->querySelector('.dps-actions'))->toBeNull()
+        ->and($document->querySelector('.dps-window-caption'))->toBeNull();
+});
+
+it('renders the hero as an interface fragment with its finding and a fixed set of status tones', function (): void {
+    $document = HTMLDocument::createFromString(platformSectionHtml('hero', [
+        'heading' => 'Owner headline',
+        'mediaUrl' => '/storage/hero.jpg',
+        'fragment' => [
+            'title' => 'Integrations',
+            'finding' => 'One integration needs attention.',
+            'rows' => [
+                ['name' => 'Halyard Billing', 'status' => 'Connected', 'detail' => 'Synced', 'tone' => 'ok'],
+                ['name' => 'Tidewater Alerts', 'status' => 'Needs attention', 'detail' => 'Expires soon', 'tone' => 'warn'],
+                ['name' => 'Marlowe Export', 'status' => 'Paused', 'detail' => 'Waiting', 'tone' => 'not-a-tone"><script>'],
+                ['name' => '', 'status' => 'Nameless row is dropped'],
+            ],
+        ],
+    ]), LIBXML_NOERROR);
+
+    expect($document->querySelector('.dps-fragment-finding')?->textContent)->toContain('One integration needs attention.')
+        ->and($document->querySelectorAll('.dps-fragment-table tbody tr'))->toHaveCount(3)
+        ->and($document->querySelector('.dps-fragment-status--warn'))->not->toBeNull()
+        ->and($document->querySelectorAll('.dps-fragment-status--ok'))->toHaveCount(2)
+        ->and($document->querySelector('.dps-fragment-table script'))->toBeNull()
+        ->and($document->querySelector('.dps-window-media'))->toBeNull()
+        ->and($document->querySelector('.dps-fragment-table caption, .dps-fragment-table thead th[scope=col]'))->not->toBeNull();
+});
+
+it('falls back to the supplied image when the hero has no fragment rows', function (): void {
+    $document = HTMLDocument::createFromString(platformSectionHtml('hero', [
+        'heading' => 'Owner headline',
+        'mediaUrl' => '/storage/hero.jpg',
+        'fragment' => ['finding' => 'Orphan finding', 'rows' => []],
+    ]), LIBXML_NOERROR);
+
+    expect($document->querySelector('.dps-fragment'))->toBeNull()
+        ->and($document->querySelector('.dps-window-media'))->not->toBeNull();
+});
+
+it('keeps a roadmap and cta without a safe URL from rendering dead buttons', function (string $view, array $section): void {
+    $document = HTMLDocument::createFromString(platformSectionHtml($view, $section), LIBXML_NOERROR);
+
+    expect($document->querySelector('h2'))->not->toBeNull()
+        ->and($document->querySelectorAll('a'))->toHaveCount(0);
+})->with([
+    'roadmap' => ['planning-roadmap', ['heading' => 'Owner roadmap', 'items' => [['title' => 'Now', 'summary' => 'Owner lane']]]],
+    'cta' => ['cta', ['heading' => 'Owner call to action', 'label' => 'Talk to us']],
+]);
+
+it('prints no invented automation notes on owner items', function (): void {
+    $document = HTMLDocument::createFromString(platformSectionHtml('agents-automation', [
+        'heading' => 'Owner automation',
+        'items' => [['title' => 'Owner agent', 'summary' => 'Owner summary']],
+    ]), LIBXML_NOERROR);
+
+    expect($document->querySelectorAll('.dps-card .dps-meta'))->toHaveCount(0);
+});
+
+it('prints no invented review badges on owner security items', function (): void {
+    $document = HTMLDocument::createFromString(platformSectionHtml('security-proof', [
+        'heading' => 'Owner security',
+        'items' => [['title' => 'Owner control', 'summary' => 'Owner summary']],
+    ]), LIBXML_NOERROR);
+
+    expect($document->querySelector('.dps-badge-row'))->toBeNull()
+        ->and($document->querySelectorAll('.dps-card'))->toHaveCount(1);
+});
+
+it('renders navigation without invented links, brand or demo-page targets', function (): void {
+    $html = platformSectionHtml('navigation', []);
+    $document = HTMLDocument::createFromString($html, LIBXML_NOERROR);
+
+    expect($document->querySelectorAll('.dps-navbar-links a'))->toHaveCount(0)
+        ->and($document->querySelector('.dps-navbar-wordmark'))->toBeNull()
+        ->and($document->querySelectorAll('.dps-navbar-actions a'))->toHaveCount(0)
+        ->and($html)->not->toContain('/theme-platform');
+});
+
+it('links the navigation brand to the site root unless the owner sets a home URL', function (): void {
+    $document = HTMLDocument::createFromString(platformSectionHtml('navigation', ['brand' => 'Owner brand', 'ctaLabel' => 'Start']), LIBXML_NOERROR);
+
+    expect($document->querySelector('.dps-navbar-brand')?->getAttribute('href'))->toBe('/')
+        ->and($document->querySelector('.dps-navbar-wordmark')?->textContent)->toContain('Owner brand')
+        ->and($document->querySelectorAll('.dps-navbar-actions a'))->toHaveCount(0);
+});
+
+it('renders footer chrome without invented columns or a base note', function (): void {
+    $document = HTMLDocument::createFromString(platformSectionHtml('footer', ['brand' => 'Owner brand']), LIBXML_NOERROR);
+
+    expect($document->querySelectorAll('.dps-footer-grid section'))->toHaveCount(0)
+        ->and($document->querySelector('.dps-footer-base'))->toBeNull()
+        ->and($document->querySelector('.dps-footer-wordmark')?->textContent)->toContain('Owner brand');
+});
+
+it('renders no footer at all when the owner supplies no brand, columns or note', function (): void {
+    expect(trim(platformSectionHtml('footer', [])))->toBe('');
+});
+
+it('renders no navigation at all when the owner supplies no brand, links or actions', function (): void {
+    expect(trim(platformSectionHtml('navigation', [])))->toBe('');
+});
+
+it('renders the listing kicker only when the owner supplies one', function (): void {
+    $empty = HTMLDocument::createFromString(platformSectionHtml('content-listing', []), LIBXML_NOERROR);
+    $kicked = HTMLDocument::createFromString(platformSectionHtml('content-listing', ['kicker' => 'Owner kicker']), LIBXML_NOERROR);
+
+    expect($empty->querySelector('.dps-eyebrow'))->toBeNull()
+        ->and($kicked->querySelector('.dps-eyebrow')?->textContent)->toContain('Owner kicker');
+});
+
+it('renders no empty navigation list when the owner adds no links', function (): void {
+    $document = HTMLDocument::createFromString(platformSectionHtml('navigation', ['brand' => 'Owner brand']), LIBXML_NOERROR);
+
+    expect($document->querySelector('.dps-navbar-links'))->toBeNull();
+});
+
+it('renders a content listing heading only when the owner supplies one', function (): void {
+    $empty = HTMLDocument::createFromString(platformSectionHtml('content-listing', []), LIBXML_NOERROR);
+    $headed = HTMLDocument::createFromString(platformSectionHtml('content-listing', ['heading' => 'Owner listing']), LIBXML_NOERROR);
+
+    expect($empty->querySelector('h2'))->toBeNull()
+        ->and($headed->querySelector('h2')?->textContent)->toContain('Owner listing');
+});
+
+it('renders the footer base note the owner supplies', function (): void {
+    $document = HTMLDocument::createFromString(platformSectionHtml('footer', ['note' => 'Owner note']), LIBXML_NOERROR);
+
+    expect($document->querySelector('.dps-footer-base')?->textContent)->toContain('Owner note');
+});
+
+it('renders the newsletter form without an invented summary or sending promise', function (): void {
+    $document = HTMLDocument::createFromString(platformSectionHtml('newsletter', []), LIBXML_NOERROR);
+
+    expect($document->querySelector('input[type="email"]'))->not->toBeNull()
+        ->and($document->querySelector('.dps-lede'))->toBeNull()
+        ->and($document->querySelector('.dps-form-note'))->toBeNull();
+});
+
+$unfilled = UnfilledThemeSections::for(dirname(__DIR__, 2));
+
+it('publishes nothing for a content section placed without content', function (string $view) use ($unfilled): void {
+    expect($unfilled->published($view))->toBe(['text' => '', 'links' => [], 'media' => 0, 'controls' => 0]);
+})->with($unfilled->contentViews());
+
+it('publishes no placeholder or demo-page link, and no functional-section link or media, when unfilled', function (string $view) use ($unfilled): void {
+    expect($unfilled->violations($view))->toBe([]);
+})->with($unfilled->views());

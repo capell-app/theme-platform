@@ -34,8 +34,16 @@
     --dps-panel: color-mix(in srgb, var(--dps-paper) 82%, #ffffff 6%);
     --dps-panel-raised: color-mix(in srgb, var(--dps-paper) 70%, #ffffff 10%);
     --dps-field: color-mix(in srgb, var(--dps-accent) 4%, var(--dps-paper));
-    --dps-positive: oklch(79.68% 0.1636 159.69);
-    --dps-warning: oklch(82.64% 0.1481 73.8);
+    --dps-positive: color-mix(
+        in oklch,
+        oklch(79.68% 0.1636 159.69) 58%,
+        var(--dps-ink)
+    );
+    --dps-warning: color-mix(
+        in oklch,
+        oklch(82.64% 0.1481 73.8) 58%,
+        var(--dps-ink)
+    );
     --dps-heading-scale: 1;
     --dps-overlay-opacity: 0.32;
     --dps-ease: cubic-bezier(0.2, 0.9, 0.25, 1);
@@ -91,7 +99,7 @@
     );
 }
 
-.theme-hero h1 {
+.theme-hero :is(h1, h2) {
     color: var(--theme-foreground, #f4f6ff);
 }
 
@@ -149,8 +157,7 @@
 
 .dps-shell .capell-standard-page-content > h2 {
     color: var(--dps-accent);
-    font-family:
-        var(--theme-body-font, 'JetBrains Mono'), ui-monospace, monospace;
+    font-family: var(--theme-heading-font, 'Sora'), system-ui, sans-serif;
     font-size: clamp(0.88rem, 1.5vw, 1.05rem);
     letter-spacing: 0.02em;
     margin-top: 2rem;
@@ -687,7 +694,7 @@
 @media (min-width: 960px) {
     .dps-hero-grid {
         align-items: center;
-        grid-template-columns: minmax(0, 1.05fr) minmax(20rem, 0.95fr);
+        grid-template-columns: minmax(0, 0.85fr) minmax(24rem, 1.15fr);
     }
 }
 
@@ -746,6 +753,111 @@
     content: '';
     height: 2.6rem;
     width: 2.6rem;
+}
+
+.dps-fragment {
+    background: var(--dps-field);
+    display: grid;
+    gap: 0.9rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.dps-fragment-title {
+    color: var(--dps-faint);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.dps-fragment-finding {
+    background: var(--dps-accent-soft);
+    border: 1px solid var(--dps-accent-line);
+    border-radius: 0.6rem;
+    color: var(--dps-ink);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+}
+
+.dps-fragment-table {
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    inline-size: 100%;
+}
+
+.dps-fragment-table :is(th, td) {
+    border-block-end: 1px solid var(--dps-line);
+    padding: 0.65rem 0.5rem;
+    text-align: start;
+    vertical-align: middle;
+}
+
+.dps-fragment-table thead th {
+    color: var(--dps-faint);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.dps-fragment-table tbody th {
+    color: var(--dps-ink);
+    font-weight: 600;
+}
+
+.dps-fragment-table td:last-child {
+    color: var(--dps-muted);
+}
+
+.dps-fragment-status {
+    align-items: center;
+    border: 1px solid var(--dps-line);
+    border-radius: 999px;
+    color: var(--dps-ink);
+    display: inline-flex;
+    font-size: 0.76rem;
+    font-weight: 600;
+    gap: 0.4rem;
+    padding: 0.15rem 0.6rem;
+    white-space: nowrap;
+}
+
+.dps-fragment-status::before {
+    background: var(--dps-accent);
+    block-size: 0.5rem;
+    border-radius: 50%;
+    content: '';
+    inline-size: 0.5rem;
+}
+
+.dps-fragment-status--warn::before {
+    background: #d9902f;
+}
+
+.dps-fragment-status--error::before {
+    background: #d4493f;
+}
+
+@media (max-width: 40rem) {
+    .dps-fragment-table thead {
+        display: none;
+    }
+
+    .dps-fragment-table :is(tbody, tr, th, td) {
+        display: block;
+    }
+
+    .dps-fragment-table tr {
+        border-block-end: 1px solid var(--dps-line);
+        padding-block: 0.5rem;
+    }
+
+    .dps-fragment-table :is(th, td) {
+        border: 0;
+        padding: 0.15rem 0;
+    }
 }
 
 .dps-window-caption {
@@ -1499,4 +1611,24 @@
     .dps-shell .dps-window-chrome {
         display: none;
     }
+}
+
+/* Layout helpers that replace inline style attributes in Platform sections. */
+.dps-section-body {
+    margin-block-start: clamp(2rem, 4vw, 3rem);
+}
+
+.dps-hero-body {
+    margin-block-start: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.dps-stack {
+    display: grid;
+    gap: 1rem;
+}
+
+.dps-row {
+    align-items: flex-start;
+    display: flex;
+    gap: 1rem;
 }

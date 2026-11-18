@@ -25,6 +25,37 @@
             "fullPage": true
         },
         {
+            "id": "platform-homepage-daylight",
+            "title": "Platform Homepage in the Daylight preset",
+            "surface": "frontend",
+            "targetType": "frontend-url",
+            "target": "/theme-platform",
+            "url": "/theme-platform",
+            "screenshotPath": "packages/theme-platform/docs/screenshots/platform-homepage-daylight.webp",
+            "required": true,
+            "user": false,
+            "notes": "Homepage rendered with the light Daylight preset active, captured in both colour schemes. The entry setup command activates the preset through Theme Studio settings and the restore command puts the earlier selection back.",
+            "useCase": "Platform preview in the Daylight preset",
+            "package": "theme-platform",
+            "scenario": "frontend-page",
+            "waitFor": ".dps-shell",
+            "colorSchemes": ["light", "dark"],
+            "viewport": "desktop",
+            "fullPage": true,
+            "entryState": {
+                "state": "daylight-preset",
+                "tokenPlaceholder": "{attempt-token}",
+                "setup": {
+                    "command": "capell:theme-platform-screenshot-fixture",
+                    "args": ["--force", "--preset=daylight"]
+                },
+                "restore": {
+                    "command": "capell:theme-platform-screenshot-fixture",
+                    "args": ["--force", "--restore"]
+                }
+            }
+        },
+        {
             "id": "platform-homepage-tablet",
             "title": "Platform Homepage — Tablet",
             "surface": "frontend",

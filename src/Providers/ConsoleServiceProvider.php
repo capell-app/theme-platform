@@ -6,6 +6,7 @@ namespace Capell\ThemePlatform\Providers;
 
 use Capell\Core\Actions\Install\RegisterCommandsInCurrentProcessAction;
 use Capell\ThemePlatform\Console\Commands\DemoCommand;
+use Capell\ThemePlatform\Console\Commands\ScreenshotFixtureCommand;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use Override;
@@ -19,11 +20,11 @@ final class ConsoleServiceProvider extends ServiceProvider
             return;
         }
 
-        $this->commands([DemoCommand::class]);
+        $this->commands([DemoCommand::class, ScreenshotFixtureCommand::class]);
 
         // Composer can add this provider to an already running installer.
         if ($this->app instanceof Application && $this->app->isBooted()) {
-            RegisterCommandsInCurrentProcessAction::run([DemoCommand::class]);
+            RegisterCommandsInCurrentProcessAction::run([DemoCommand::class, ScreenshotFixtureCommand::class]);
         }
     }
 }

@@ -2,22 +2,16 @@
 
 <!-- prettier-ignore-start -->
 
-## What It Does
+A software company that sells to teams gets a home page where a framed window with a title bar shows the product, beside a headline you write. The window holds a picture you add, or a small table of integrations with a status for each, typed in by you.
 
-Theme Platform adds product presentation for workflows, planning roadmaps, changelogs, and security proof. Product content stays in Capell and Layout Builder; the theme controls its public rendering.
+Further blocks cover workflow steps, automation, a changelog and a security section. You write every heading and entry, including the label beside each changelog entry and the roadmap columns, such as Now, Next and Later. The small labels above most blocks, such as Security proof, are fixed wording. You place the blocks in Layout Builder, the page builder. A block left empty shows nothing. The exceptions are the latest content list, which says nothing has been published yet, and the newsletter block, which needs the Newsletter package and prints the label Product updates. Without footer blocks of your own, the footer shows only your site title.
+
+Platform, the default look, is dark, with near-white text and periwinkle blue accents on a blue-tinted black. Ember is dark too, in burnt orange and light orange on a brown-tinted black. Daylight is the light look, with ink text on a pale blue-white page.
 
 - **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/extensions/theme-platform).
 - **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/extensions/theme-platform).
 - **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.72`, `capell-app/theme-foundation ^1.0`, `capell-app/frontend ^1.0`, `capell-app/layout-builder ^1.0`.
 - **Install:** `composer require capell-app/theme-platform`.
-
-Use Preview Theme Platform on existing content before Apply Theme Platform, which changes the selected site's public design; reapply its previous theme to restore that selection. Shared Theme Studio settings saves can affect public pages. For fictional demo content, name a disposable target with --sites and review --url and --languages; unscoped setup refuses existing sites, scoped repeats preserve site configuration unless --force deliberately replaces its theme, enabled state, requested site translations and domains, while demo pages, widgets and demo layouts are rewritten on scoped repeats.
-
-## Who It Is For
-
-**For developers:** The layout-native provider registers typed bespoke widget keys through the shared Layout Builder pipeline.
-
-**For teams:** Product teams can explain capabilities, plans, releases, and security in one consistent public presentation without duplicating source copy.
 
 ## Quick Start
 
@@ -25,9 +19,13 @@ Use Preview Theme Platform on existing content before Apply Theme Platform, whic
 2. See it working on a disposable site: run `php artisan capell:theme-platform-demo --sites="Theme demo"`. Choose a new site name for your demo; keep customer sites for the Preview → Apply workflow above.
 3. Run `php artisan list` and verify the package command signatures are registered.
 
+## For Developers
+
+The layout-native provider registers typed bespoke widget keys through the shared Layout Builder pipeline.
+
 ## Configure
 
-- **Commands:** `php artisan capell:theme-platform-demo`.
+- **Commands:** `php artisan capell:theme-platform-demo`, `php artisan capell:theme-platform-screenshot-fixture`.
 
 ## Limits And Pitfalls
 
@@ -39,9 +37,10 @@ Use Preview Theme Platform on existing content before Apply Theme Platform, whic
 
 ![Platform Homepage](docs/screenshots/platform-homepage.webp)
 
-![Platform Landing page](docs/screenshots/platform-landing.webp)
+![Platform Homepage in the Daylight preset](docs/screenshots/platform-homepage-daylight.webp)
 
 - Platform Homepage (frontend).
+- Platform Homepage in the Daylight preset (frontend).
 - Platform Landing page (frontend).
 - Platform List page (frontend).
 - Platform Search results (frontend).
@@ -61,7 +60,7 @@ Use Preview Theme Platform on existing content before Apply Theme Platform, whic
 - Settings: no package settings declared.
 - Queues or schedules: none declared.
 - Cache tags: `theme-platform`.
-- Commands: `capell:theme-platform-demo`.
+- Commands: `capell:theme-platform-demo`, `capell:theme-platform-screenshot-fixture`.
 
 ## Troubleshooting
 

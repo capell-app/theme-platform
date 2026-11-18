@@ -4,18 +4,19 @@
     "scenarios": {
         "default": {
             "source": {
-                "ref": "HEAD",
-                "commit": "adac26b4ce1e9e1de545f68a1ff272ff73111696",
+                "ref": "188ddbc3ed",
+                "commit": "188ddbc3edf60e5a1317133f35685de011441819",
                 "providers": {
-                    "PlatformThemeServiceProvider.php": "87c948caffaaecaaf06d212590249e79094fb2e5d8cf3ac937a04cecdc9e9d94",
-                    "Providers/ConsoleServiceProvider.php": "0353eb9645452439be9d85e711337152ebac8132bed5060bcd70e498ce4082e9"
+                    "PlatformThemeServiceProvider.php": "e25e7d6ca2eaa66008a71758ce882e2fb51921a11bb682e371523f1217b3fcad",
+                    "Providers/ConsoleServiceProvider.php": "42d07416a2ea31ac34d21d5358fd9de0e0e59b2fd03e965365cb0493774c58f9"
                 },
                 "configure": null
             },
             "disabledContributions": [],
             "surfaces": {
                 "commands": {
-                    "capell:theme-platform-demo": "Capell\\ThemePlatform\\Console\\Commands\\DemoCommand"
+                    "capell:theme-platform-demo": "Capell\\ThemePlatform\\Console\\Commands\\DemoCommand",
+                    "capell:theme-platform-screenshot-fixture": "Capell\\ThemePlatform\\Console\\Commands\\ScreenshotFixtureCommand"
                 },
                 "config-values": {
                     "app.providers": [
@@ -526,10 +527,13 @@
                                         [
                                             "Capell\\Core\\ThemeStudio\\Data\\ThemePresetData",
                                             {
-                                                "description": "Platform visual preset for near-black surfaces, refined grey borders, soft functional glows, detailed product UI shells, inboxes, issues, roadmaps, reviews, automation, activity, planning, changelog, integrations, customer proof, and security.",
+                                                "description": "Platform visual preset for near-black surfaces, refined grey borders, soft functional glows, detailed product UI shells, workflow rails, automation, planning roadmaps, changelog, integrations, customer proof, and security.",
                                                 "key": "platform",
+                                                "layout": null,
                                                 "name": "Platform",
                                                 "previewImage": "/vendor/capell/themes/platform.webp",
+                                                "sectionVariants": [],
+                                                "typePairing": null,
                                                 "values": {
                                                     "accentColor": "#8b9cff",
                                                     "alignment": "left",
@@ -549,7 +553,8 @@
                                                     "spacing": "balanced",
                                                     "surfaceColor": "#090a10",
                                                     "windowChrome": "titlebar"
-                                                }
+                                                },
+                                                "version": 1
                                             }
                                         ],
                                         [
@@ -557,16 +562,17 @@
                                             {
                                                 "description": "Ember visual preset for warm charcoal surfaces, molten amber accents, and a denser, high-energy operations console for automation, incident response, and security workflows.",
                                                 "key": "ember",
+                                                "layout": null,
                                                 "name": "Ember",
                                                 "previewImage": "/vendor/capell/themes/platform.webp",
+                                                "sectionVariants": [],
+                                                "typePairing": "archivo+inter",
                                                 "values": {
                                                     "accentColor": "#ff9d5c",
                                                     "alignment": "left",
-                                                    "bodyFont": "inter",
                                                     "cardDensity": "compact",
                                                     "cardStyle": "flat",
                                                     "foregroundColor": "#fdf1e6",
-                                                    "headingFont": "sora",
                                                     "headingScale": "expressive",
                                                     "layoutPresentation": "editorial",
                                                     "mediaTreatment": "illustrated",
@@ -578,7 +584,41 @@
                                                     "spacing": "compact",
                                                     "surfaceColor": "#0f0a07",
                                                     "windowChrome": "titlebar"
-                                                }
+                                                },
+                                                "version": 1
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\Core\\ThemeStudio\\Data\\ThemePresetData",
+                                            {
+                                                "description": "Daylight visual preset for pale surfaces, ink text and the same product windows, workflow rails and roadmaps as Platform, for teams that present on light screens.",
+                                                "key": "daylight",
+                                                "layout": null,
+                                                "name": "Daylight",
+                                                "previewImage": "/vendor/capell/themes/platform.webp",
+                                                "sectionVariants": [],
+                                                "typePairing": null,
+                                                "values": {
+                                                    "accentColor": "#4252d6",
+                                                    "alignment": "left",
+                                                    "bodyFont": "inter",
+                                                    "cardDensity": "spacious",
+                                                    "cardStyle": "bordered",
+                                                    "foregroundColor": "#14161f",
+                                                    "headingFont": "sora",
+                                                    "headingScale": "balanced",
+                                                    "layoutPresentation": "editorial",
+                                                    "mediaTreatment": "illustrated",
+                                                    "motionIntensity": "subtle",
+                                                    "navigationStyle": "prominent",
+                                                    "neutralColor": "#4b5266",
+                                                    "primaryColor": "#3a4bc4",
+                                                    "radius": "md",
+                                                    "spacing": "balanced",
+                                                    "surfaceColor": "#f7f8fc",
+                                                    "windowChrome": "titlebar"
+                                                },
+                                                "version": 1
                                             }
                                         ]
                                     ],
@@ -764,14 +804,13 @@
                     ]
                 ],
                 "views": {
-                    "capell-theme-platform": [
-                        "<package>/src/../resources/views"
-                    ]
+                    "capell-theme-platform": ["<package>/resources/views"]
                 }
             },
             "uninstalledSurfaces": {
                 "commands": {
-                    "capell:theme-platform-demo": "Capell\\ThemePlatform\\Console\\Commands\\DemoCommand"
+                    "capell:theme-platform-demo": "Capell\\ThemePlatform\\Console\\Commands\\DemoCommand",
+                    "capell:theme-platform-screenshot-fixture": "Capell\\ThemePlatform\\Console\\Commands\\ScreenshotFixtureCommand"
                 },
                 "config-values": {
                     "app.providers": [

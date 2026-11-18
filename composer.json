@@ -1,6 +1,6 @@
 {
     "name": "capell-app/theme-platform",
-    "description": "Platform is a first-party Capell theme for product-led SaaS teams, workflow platforms, technical operations tools, and AI-assisted work products that need inboxes, issues, roadmaps, reviews, automation, and security proof.",
+    "description": "Theme for software product sites with a framed product window, roadmap and changelog blocks, and dark blue, dark orange and light looks.",
     "type": "library",
     "license": "proprietary",
     "require": {

@@ -8,12 +8,12 @@
             <h2>
                 {{ data_get($section, 'heading', __('capell-theme-platform::sections.newsletter.heading')) }}
             </h2>
-            <p class="dps-lede">
-                {{ data_get($section, 'summary', __('capell-theme-platform::sections.newsletter.summary')) }}
-            </p>
+            @if (filled(data_get($section, 'summary')))
+                <p class="dps-lede">{{ data_get($section, 'summary') }}</p>
+            @endif
         </div>
         <x-capell::newsletter-form
-            :fallback-action="(string) data_get($section, 'action', '#newsletter')"
+            :fallback-action="(string) data_get($section, 'action', '')"
             class="dps-form"
         >
             <label for="dps-newsletter-email">
@@ -33,7 +33,9 @@
             >
                 {{ data_get($section, 'button', __('capell-theme-platform::sections.newsletter.button')) }}
             </button>
-            <p class="dps-form-note">{{ __('capell-theme-platform::sections.newsletter.note') }}</p>
+            @if (filled(data_get($section, 'note')))
+                <p class="dps-form-note">{{ data_get($section, 'note') }}</p>
+            @endif
         </x-capell::newsletter-form>
     </div>
 </section>
