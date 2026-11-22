@@ -1,7 +1,8 @@
 {
     "package": "theme-platform",
     "composerName": "capell-app/theme-platform",
-    "generatedFor": "deployment-screenshot-runner",
+    "generatedFor": "shared-capell-screenshot-runner",
+    "provenancePolicy": "runner-only-v1",
     "requiresInstalledPackage": true,
     "outputDirectory": "packages/theme-platform/docs/screenshots",
     "entries": [

@@ -4,10 +4,10 @@
     "scenarios": {
         "default": {
             "source": {
-                "ref": "188ddbc3ed",
-                "commit": "188ddbc3edf60e5a1317133f35685de011441819",
+                "ref": "HEAD",
+                "commit": "9a7dde8425ee4d871f14b212e72e4bee9213897a",
                 "providers": {
-                    "PlatformThemeServiceProvider.php": "e25e7d6ca2eaa66008a71758ce882e2fb51921a11bb682e371523f1217b3fcad",
+                    "PlatformThemeServiceProvider.php": "d9c7304b01be15a9d8ec51b01766dac604a185c431cb2d807c907596c2c2dcc0",
                     "Providers/ConsoleServiceProvider.php": "42d07416a2ea31ac34d21d5358fd9de0e0e59b2fd03e965365cb0493774c58f9"
                 },
                 "configure": null
@@ -414,7 +414,7 @@
                                         "AI-assisted work products",
                                         "Team planning systems"
                                     ],
-                                    "description": "Near-black surfaces, refined borders, and product-UI shells for SaaS that works after dark. Roadmaps, changelogs, and security proof \u2014 all glowing quietly.",
+                                    "description": "Dark product-UI shells with refined borders for SaaS, in the default Platform look, an Ember variant and a light Daylight variant. Roadmaps, changelogs and security proof sit in the same product windows.",
                                     "extends": "default",
                                     "frontend": {
                                         "assets": [

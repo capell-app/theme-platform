@@ -18,7 +18,7 @@ it('defines the platform renderer contract', function (): void {
     expect($definition->package)->toBe('capell-app/theme-platform')
         ->and($definition->key)->toBe(PlatformThemeServiceProvider::THEME_KEY)
         ->and($definition->name)->toBe('Platform')
-        ->and($definition->description)->toContain('Near-black surfaces')
+        ->and(collect($definition->presets)->every(fn ($preset): bool => str_contains($definition->description, $preset->name)))->toBeTrue()
         ->and($definition->tags)->toContain('Dark SaaS', 'Product System', 'Workflows', 'Automation', 'Security')
         ->and($definition->bestFit)->toContain('Product-led SaaS', 'Workflow platforms', 'Technical operations tools')
         ->and($definition->includedSections)->toContain('hero', 'workflow-rails', 'changelog-integrations', 'security-proof', 'newsletter', 'cta')

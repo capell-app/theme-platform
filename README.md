@@ -8,15 +8,15 @@ Further blocks cover workflow steps, automation, a changelog and a security sect
 
 Platform, the default look, is dark, with near-white text and periwinkle blue accents on a blue-tinted black. Ember is dark too, in burnt orange and light orange on a brown-tinted black. Daylight is the light look, with ink text on a pale blue-white page.
 
-- **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/extensions/theme-platform).
-- **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/extensions/theme-platform).
+- **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/theme-platform).
+- **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/theme-platform).
 - **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.72`, `capell-app/theme-foundation ^1.0`, `capell-app/frontend ^1.0`, `capell-app/layout-builder ^1.0`.
 - **Install:** `composer require capell-app/theme-platform`.
 
 ## Quick Start
 
 1. Install the package: `composer require capell-app/theme-platform`.
-2. See it working on a disposable site: run `php artisan capell:theme-platform-demo --sites="Theme demo"`. Choose a new site name for your demo; keep customer sites for the Preview → Apply workflow above.
+2. See it working on a disposable site: run `php artisan capell:theme-platform-demo --sites="Theme demo"`. Choose a new site name so the demo never touches a customer site.
 3. Run `php artisan list` and verify the package command signatures are registered.
 
 ## For Developers

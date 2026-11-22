@@ -27,20 +27,6 @@ function platformSectionHtml(string $view, array $section): string
     return view($viewName, ['section' => $section])->render();
 }
 
-it('renders nothing for a content section placed without content', function (string $view): void {
-    expect(trim(platformSectionHtml($view, [])))->toBe('');
-})->with([
-    'hero',
-    'system-hero',
-    'workflow-rails',
-    'agents-automation',
-    'planning-roadmap',
-    'changelog-integrations',
-    'security-proof',
-    'proof',
-    'cta',
-]);
-
 it('renders hero buttons only for actions with a safe URL', function (): void {
     $html = platformSectionHtml('hero', [
         'heading' => 'Owner headline',
@@ -172,14 +158,6 @@ it('renders footer chrome without invented columns or a base note', function ():
         ->and($document->querySelector('.dps-footer-wordmark')?->textContent)->toContain('Owner brand');
 });
 
-it('renders no footer at all when the owner supplies no brand, columns or note', function (): void {
-    expect(trim(platformSectionHtml('footer', [])))->toBe('');
-});
-
-it('renders no navigation at all when the owner supplies no brand, links or actions', function (): void {
-    expect(trim(platformSectionHtml('navigation', [])))->toBe('');
-});
-
 it('renders the listing kicker only when the owner supplies one', function (): void {
     $empty = HTMLDocument::createFromString(platformSectionHtml('content-listing', []), LIBXML_NOERROR);
     $kicked = HTMLDocument::createFromString(platformSectionHtml('content-listing', ['kicker' => 'Owner kicker']), LIBXML_NOERROR);
@@ -217,11 +195,20 @@ it('renders the newsletter form without an invented summary or sending promise',
 });
 
 $unfilled = UnfilledThemeSections::for(dirname(__DIR__, 2));
+$sectionsWithoutMarkup = [
+    'agents-automation',
+    'changelog-integrations',
+    'cta',
+    'footer',
+    'hero',
+    'navigation',
+    'planning-roadmap',
+    'proof',
+    'security-proof',
+    'system-hero',
+    'workflow-rails',
+];
 
-it('publishes nothing for a content section placed without content', function (string $view) use ($unfilled): void {
-    expect($unfilled->published($view))->toBe(['text' => '', 'links' => [], 'media' => 0, 'controls' => 0]);
-})->with($unfilled->contentViews());
-
-it('publishes no placeholder or demo-page link, and no functional-section link or media, when unfilled', function (string $view) use ($unfilled): void {
-    expect($unfilled->violations($view))->toBe([]);
+it('publishes only allowed output when the section is unfilled', function (string $view) use ($unfilled, $sectionsWithoutMarkup): void {
+    $unfilled->assertUnfilledOutput($view, $sectionsWithoutMarkup);
 })->with($unfilled->views());

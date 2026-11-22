@@ -42,7 +42,7 @@ final class PlatformThemeServiceProvider extends AbstractThemeServiceProvider
         return new ThemeDefinitionData(
             key: self::THEME_KEY,
             name: 'Platform',
-            description: 'Near-black surfaces, refined borders, and product-UI shells for SaaS that works after dark. Roadmaps, changelogs, and security proof — all glowing quietly.',
+            description: 'Dark product-UI shells with refined borders for SaaS, in the default Platform look, an Ember variant and a light Daylight variant. Roadmaps, changelogs and security proof sit in the same product windows.',
             package: self::$packageName,
             previewImage: '/vendor/capell/themes/platform.webp',
             tags: ['Dark SaaS', 'Product System', 'Workflows', 'Automation', 'Security'],
