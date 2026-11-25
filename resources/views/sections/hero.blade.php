@@ -16,7 +16,7 @@
         ])
         ->filter(static fn (array $action): bool => $action['url'] !== null)
         ->values();
-    $eyebrow = data_get($section, 'eyebrow', data_get($section, 'kicker'));
+    $kicker = data_get($section, 'kicker');
     $mediaUrl = PublicUrlSanitizer::sanitize(data_get($section, 'mediaUrl', data_get($section, 'media_url')));
     $mediaAlt = data_get($section, 'mediaAlt', data_get($section, 'media_alt'));
     // An interface fragment is the owner's own table of rows. A row needs a
@@ -41,8 +41,8 @@
     >
         <div class="dps-section-inner dps-hero-grid">
             <div>
-                @if (filled($eyebrow))
-                    <p class="dps-eyebrow">{{ $eyebrow }}</p>
+                @if (filled($kicker))
+                    <p class="dps-kicker">{{ $kicker }}</p>
                 @endif
                 <{{ $headingLevel ?? 'h1' }}
                     >{{ $heading }}</{{ $headingLevel ?? 'h1' }}

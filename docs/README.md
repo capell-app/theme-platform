@@ -6,6 +6,8 @@ Start at the [package README](../README.md) when deciding whether to install thi
 
 ## Guides
 
+- [Explain a software product with Platform](guide.md)
+
 | Doc                             | Use it for                                                                         |
 | ------------------------------- | ---------------------------------------------------------------------------------- |
 | [Overview](overview.md)         | Package boundary, runtime surfaces, install notes, and first troubleshooting path. |

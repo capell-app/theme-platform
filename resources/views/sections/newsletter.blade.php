@@ -4,7 +4,7 @@
 >
     <div class="dps-section-inner dps-split">
         <div>
-            <p class="dps-eyebrow">{{ __('capell-theme-platform::sections.newsletter.kicker') }}</p>
+            <p class="dps-kicker">{{ __('capell-theme-platform::sections.newsletter.kicker') }}</p>
             <h2>
                 {{ data_get($section, 'heading', __('capell-theme-platform::sections.newsletter.heading')) }}
             </h2>

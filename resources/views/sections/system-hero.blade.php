@@ -14,7 +14,7 @@
         class="dps-section"
     >
         <div class="dps-section-inner">
-            <p class="dps-eyebrow">{{ __('capell-theme-platform::sections.featured.kicker') }}</p>
+            <p class="dps-kicker">{{ __('capell-theme-platform::sections.featured.kicker') }}</p>
             @if (filled($heading))
                 <{{ $headingLevel ?? 'h2' }}
                     >{{ $heading }}</{{ $headingLevel ?? 'h2' }}

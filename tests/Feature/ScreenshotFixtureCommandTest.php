@@ -10,6 +10,7 @@ use Capell\FoundationTheme\Support\Themes\ThemeStudioActiveTheme;
 use Capell\ThemePlatform\Console\Commands\ScreenshotFixtureCommand;
 use Capell\ThemePlatform\PlatformThemeServiceProvider;
 use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Support\Facades\Cache;
 
 beforeEach(function (): void {
     CapellCore::clearPackages();
@@ -40,6 +41,10 @@ it('makes the Daylight preset the active Platform preset and then restores the e
     $this->artisan('capell:theme-platform-screenshot-fixture', ['--force' => true, '--preset' => 'daylight'])->assertSuccessful();
 
     expect(resolve(ThemeStudioActiveTheme::class)->current())->toBe(['theme' => 'platform', 'preset' => 'daylight']);
+
+    // The screenshot runner calls setup and restore as separate processes on a
+    // workbench whose cache store is the per-process array driver.
+    Cache::flush();
 
     $this->artisan('capell:theme-platform-screenshot-fixture', ['--force' => true, '--restore' => true])->assertSuccessful();
 

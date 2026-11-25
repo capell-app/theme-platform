@@ -22,7 +22,7 @@
         class="dps-section dps-section-raised"
     >
         <div class="dps-section-inner">
-            <p class="dps-eyebrow">{{ data_get($section, 'kicker', __('capell-theme-platform::sections.cta.kicker')) }}</p>
+            <p class="dps-kicker">{{ data_get($section, 'kicker', __('capell-theme-platform::sections.cta.kicker')) }}</p>
             <h2>{{ $heading }}</h2>
             @if (filled(data_get($section, 'summary')))
                 <p class="dps-lede">{{ data_get($section, 'summary') }}</p>

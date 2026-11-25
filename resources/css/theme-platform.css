@@ -1,3 +1,5 @@
+@import '../../../theme-foundation/resources/css/theme/error-recovery.css';
+
 /* Platform — Linear/Vercel/Raycast register: near-black surfaces,
    monospace system labels, soft accent glows, crisp bordered product windows. */
 
@@ -23,8 +25,8 @@
 
 .dps-shell {
     --dps-ink: var(--theme-foreground, oklch(97.42% 0.0122 276.1));
-    --dps-muted: color-mix(in srgb, var(--dps-ink) 64%, transparent);
-    --dps-faint: color-mix(in srgb, var(--dps-ink) 48%, transparent);
+    --dps-muted: color-mix(in srgb, var(--dps-ink) 72%, transparent);
+    --dps-faint: color-mix(in srgb, var(--dps-ink) 62%, transparent);
     --dps-line: color-mix(in srgb, var(--dps-ink) 12%, transparent);
     --dps-line-soft: color-mix(in srgb, var(--dps-ink) 7%, transparent);
     --dps-accent: var(--theme-accent, oklch(72.17% 0.1449 274.81));
@@ -36,12 +38,12 @@
     --dps-field: color-mix(in srgb, var(--dps-accent) 4%, var(--dps-paper));
     --dps-positive: color-mix(
         in oklch,
-        oklch(79.68% 0.1636 159.69) 58%,
+        oklch(79.68% 0.1636 159.69) 52%,
         var(--dps-ink)
     );
     --dps-warning: color-mix(
         in oklch,
-        oklch(82.64% 0.1481 73.8) 58%,
+        oklch(82.64% 0.1481 73.8) 52%,
         var(--dps-ink)
     );
     --dps-heading-scale: 1;
@@ -74,8 +76,8 @@
     --dps-line-soft: color-mix(in srgb, var(--dps-ink) 10%, transparent);
     --dps-accent: color-mix(
         in srgb,
-        var(--theme-accent, #8b9cff) 86%,
-        white 14%
+        var(--theme-accent, #8b9cff) 78%,
+        white 22%
     );
     --dps-accent-soft: color-mix(in srgb, var(--dps-accent) 20%, transparent);
     --dps-accent-line: color-mix(in srgb, var(--dps-accent) 58%, transparent);
@@ -285,27 +287,13 @@
     padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 4vw, 3rem);
 }
 
-.dps-eyebrow {
-    align-items: center;
+.dps-kicker {
     color: var(--dps-accent);
-    display: inline-flex;
     font-family:
         var(--theme-body-font, 'JetBrains Mono'), ui-monospace, monospace;
-    font-size: 0.78rem;
+    font-size: 1rem;
     font-weight: 600;
-    gap: 0.55rem;
-    letter-spacing: 0.02em;
     margin: 0 0 1.1rem;
-}
-
-.dps-eyebrow::before {
-    background: var(--dps-accent);
-    border-radius: 999px;
-    box-shadow: 0 0 0 4px var(--dps-accent-soft);
-    content: '';
-    display: inline-block;
-    height: 0.4rem;
-    width: 0.4rem;
 }
 
 .dps-lede {
@@ -1426,7 +1414,7 @@
     .dps-lede,
     .dps-card p,
     .dps-meta,
-    .dps-eyebrow {
+    .dps-kicker {
         color: #333844;
     }
 
@@ -1631,4 +1619,13 @@
     align-items: flex-start;
     display: flex;
     gap: 1rem;
+}
+
+/* Error-page recovery suggestions, in this theme's tokens. */
+.dps-shell .capell-error-recovery {
+    --capell-recovery-fg: var(--dps-muted);
+    --capell-recovery-heading: var(--dps-ink);
+    --capell-recovery-link: var(--dps-accent);
+    --capell-recovery-heading-font:
+        var(--theme-heading-font, 'Sora'), system-ui, sans-serif;
 }

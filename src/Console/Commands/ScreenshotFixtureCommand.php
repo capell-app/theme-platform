@@ -10,11 +10,16 @@ use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\ThemePlatform\PlatformThemeServiceProvider;
 use Illuminate\Console\Command;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\File;
 
 final class ScreenshotFixtureCommand extends Command
 {
-    private const string PREVIOUS_STATE_KEY = 'capell.theme-platform.screenshot-fixture.previous';
+    /**
+     * Setup and restore run as separate processes on a workbench whose cache
+     * store lives for one process only, so the earlier selection is kept in a
+     * file rather than the cache.
+     */
+    private const string PREVIOUS_STATE_FILE = 'framework/capell-theme-platform-screenshot-fixture.json';
 
     protected $signature = 'capell:theme-platform-screenshot-fixture
         {--force : Confirm an intentional disposable screenshot run}
@@ -43,8 +48,9 @@ final class ScreenshotFixtureCommand extends Command
             return self::FAILURE;
         }
 
-        if (! Cache::has(self::PREVIOUS_STATE_KEY)) {
-            Cache::forever(self::PREVIOUS_STATE_KEY, [
+        if (! File::exists($this->previousStatePath())) {
+            File::ensureDirectoryExists(dirname($this->previousStatePath()));
+            File::put($this->previousStatePath(), (string) json_encode([
                 'theme' => $settings->activeTheme,
                 'preset' => $settings->activePreset,
                 'rows' => Theme::query()
@@ -52,7 +58,7 @@ final class ScreenshotFixtureCommand extends Command
                     ->get()
                     ->mapWithKeys(static fn (Theme $theme): array => [(int) $theme->id => data_get($theme->meta, 'editor.preset.active')])
                     ->all(),
-            ]);
+            ], JSON_THROW_ON_ERROR));
         }
 
         $settings->activeTheme = PlatformThemeServiceProvider::THEME_KEY;
@@ -72,7 +78,10 @@ final class ScreenshotFixtureCommand extends Command
 
     private function restore(ThemeStudioSettings $settings): int
     {
-        $previous = Cache::pull(self::PREVIOUS_STATE_KEY);
+        $previous = File::exists($this->previousStatePath())
+            ? json_decode(File::get($this->previousStatePath()), true)
+            : null;
+        File::delete($this->previousStatePath());
 
         if (! is_array($previous) || ! is_string($previous['theme'] ?? null) || ! is_string($previous['preset'] ?? null)) {
             $this->info('No earlier Theme Studio selection was recorded, so nothing was restored.');
@@ -93,6 +102,11 @@ final class ScreenshotFixtureCommand extends Command
         $this->info('Restored the earlier Theme Studio selection.');
 
         return self::SUCCESS;
+    }
+
+    private function previousStatePath(): string
+    {
+        return storage_path(self::PREVIOUS_STATE_FILE);
     }
 
     private function setRowPreset(Theme $theme, ?string $preset): void

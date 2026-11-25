@@ -81,7 +81,6 @@ function nightShiftPreConversionCopyLiterals(): array
         'Need a workflow that is not here?',
         'Describe how your team works and we will build the workflow into your trial.',
         'Page not found',
-        'A not-found page that routes visitors back into the workflows and demo paths.',
         'That page has moved or never existed — here is the way back into the system.',
         'This route is not in the system',
         'The link is broken or the page has moved. Head back to the homepage, or talk to us about a demo.',

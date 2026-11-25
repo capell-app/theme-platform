@@ -86,7 +86,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
         return match ($surface) {
             'homepage' => [
                 $this->heroSection(
-                    eyebrow: 'Product operating system',
+                    kicker: 'Product operating system',
                     heading: 'The operating surface your product team runs on',
                     summary: 'Triage the inbox, move issues, ship the roadmap, and let automation handle the rest. Northwind System keeps every workflow in one fast workspace built for focus.',
                     media: $media,
@@ -148,7 +148,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
             ],
             'directory' => [
                 $this->heroSection(
-                    eyebrow: 'Workflow library',
+                    kicker: 'Workflow library',
                     heading: 'Every workflow in the system, ready to run',
                     summary: 'Filter by surface — inbox, issues, roadmap, automation, or security — and drop a workflow into your workspace in a click.',
                     media: $media,
@@ -175,7 +175,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
             ],
             'detail' => [
                 $this->heroSection(
-                    eyebrow: 'Evaluation scenario',
+                    kicker: 'Evaluation scenario',
                     heading: 'Follow a representative release workflow from intake to shipped notes',
                     summary: 'This guided scenario shows how a hardware and software team can replace fragmented handoffs with one traceable operating flow.',
                     media: $media,
@@ -210,7 +210,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
             ],
             'contact' => [
                 $this->heroSection(
-                    eyebrow: 'Talk to us',
+                    kicker: 'Talk to us',
                     heading: 'Request a demo of the product system',
                     summary: 'No slide deck. A solutions engineer maps your inbox, issues, and roadmap onto Northwind System and answers the security questions up front. We reply within one working day.',
                     media: $media,
@@ -238,7 +238,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
             ],
             'empty' => [
                 $this->heroSection(
-                    eyebrow: 'Workflow library',
+                    kicker: 'Workflow library',
                     heading: 'No workflows match that filter — yet',
                     summary: 'Nothing is wired to this surface in your workspace. Clear the filter to see everything, or ask us to build the workflow you need.',
                     media: [],
@@ -265,7 +265,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
             ],
             'not-found' => [
                 $this->heroSection(
-                    eyebrow: '404',
+                    kicker: '404',
                     heading: 'This route is not in the system',
                     summary: 'The link is broken or the page has moved. Head back to the homepage, or talk to us about a demo.',
                     media: [],
@@ -287,7 +287,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
             ],
             'cta' => [
                 $this->heroSection(
-                    eyebrow: 'Get started',
+                    kicker: 'Get started',
                     heading: 'Run your whole team on one product system',
                     summary: 'Move triage, planning, automation, and release onto a single surface — and give security the evidence they need on day one.',
                     media: $media,
@@ -626,7 +626,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
      * @return array<string, mixed>
      */
     private function heroSection(
-        string $eyebrow,
+        string $kicker,
         string $heading,
         string $summary,
         array $media,
@@ -649,7 +649,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
 
         $section = [
             'type' => 'hero',
-            'eyebrow' => $eyebrow,
+            'kicker' => $kicker,
             'heading' => $heading,
             'summary' => $summary,
             'actions' => $actions,
@@ -969,8 +969,7 @@ final class PlatformDemoContent implements ProvidesThemeDemoContent
 
     private function recoveryProse(): string
     {
-        return '<h2>Page not found</h2>'
-            . '<p>A not-found page that routes visitors back into the workflows and demo paths.</p>'
+        return '<p>Pick a route back into the system:</p>'
             . '<ul>'
             . '<li><a href="/theme-platform">Back to Northwind System</a></li>'
             . '<li><a href="/theme-platform-directory">Browse the workflow library</a></li>'

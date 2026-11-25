@@ -1,0 +1,82 @@
+{
+    "shell": "dps-shell",
+    "presets": {
+        "platform": {
+            "primary": "#6478ed",
+            "accent": "#8b9cff",
+            "neutral": "#c8cedf",
+            "surface": "#090a10",
+            "foreground": "#f4f6ff"
+        },
+        "ember": {
+            "primary": "#d96f3d",
+            "accent": "#ff9d5c",
+            "neutral": "#e9c9ae",
+            "surface": "#0f0a07",
+            "foreground": "#fdf1e6"
+        },
+        "daylight": {
+            "primary": "#3a4bc4",
+            "accent": "#4252d6",
+            "neutral": "#4b5266",
+            "surface": "#f7f8fc",
+            "foreground": "#14161f"
+        }
+    },
+    "pairs": [
+        {
+            "use": "Headings and body copy",
+            "text": "--dps-ink",
+            "surface": "--dps-paper",
+            "minimum": 4.5
+        },
+        {
+            "use": "Supporting copy",
+            "text": "--dps-muted",
+            "surface": "--dps-paper",
+            "minimum": 4.5
+        },
+        {
+            "use": "Supporting copy on a panel",
+            "text": "--dps-muted",
+            "surface": "--dps-panel",
+            "minimum": 4.5
+        },
+        {
+            "use": "Captions and metadata",
+            "text": "--dps-faint",
+            "surface": "--dps-paper",
+            "minimum": 4.5
+        },
+        {
+            "use": "Section labels and links",
+            "text": "--dps-accent",
+            "surface": "--dps-paper",
+            "minimum": 4.5
+        },
+        {
+            "use": "Positive status",
+            "text": "--dps-positive",
+            "surface": "--dps-paper",
+            "minimum": 4.5
+        },
+        {
+            "use": "Warning status",
+            "text": "--dps-warning",
+            "surface": "--dps-paper",
+            "minimum": 4.5
+        },
+        {
+            "use": "Primary button label",
+            "text": "--dps-paper",
+            "surface": "--dps-ink",
+            "minimum": 4.5
+        }
+    ],
+    "notText": {
+        "--theme-foreground": "Same value as the ink token",
+        "--dps-accent-line": "Decorative rule",
+        "--dps-field": "Field background",
+        "--dps-line": "Hairline rule"
+    }
+}

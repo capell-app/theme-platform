@@ -10,7 +10,7 @@
         <div class="dps-section-inner">
             <div class="dps-heading-row">
                 <div>
-                    <p class="dps-eyebrow">{{ __('capell-theme-platform::sections.topics.kicker') }}</p>
+                    <p class="dps-kicker">{{ __('capell-theme-platform::sections.topics.kicker') }}</p>
                     @if (filled(data_get($section, 'heading')))
                         <h2>{{ data_get($section, 'heading') }}</h2>
                     @endif

@@ -16,7 +16,7 @@
         <div class="dps-section-inner">
             <div class="dps-heading-row">
                 <div>
-                    <p class="dps-eyebrow">{{ __('capell-theme-platform::sections.updates.kicker') }}</p>
+                    <p class="dps-kicker">{{ __('capell-theme-platform::sections.updates.kicker') }}</p>
                     @if (filled($heading))
                         <h2>{{ $heading }}</h2>
                     @endif

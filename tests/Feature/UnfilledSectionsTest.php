@@ -61,7 +61,7 @@ it('omits the hero kicker, summary, actions and window caption the owner did not
     $document = HTMLDocument::createFromString(platformSectionHtml('hero', ['heading' => 'Owner headline']), LIBXML_NOERROR);
 
     expect($document->querySelector('h1')?->textContent)->toBe('Owner headline')
-        ->and($document->querySelector('.dps-eyebrow'))->toBeNull()
+        ->and($document->querySelector('.dps-kicker'))->toBeNull()
         ->and($document->querySelector('.dps-lede'))->toBeNull()
         ->and($document->querySelector('.dps-actions'))->toBeNull()
         ->and($document->querySelector('.dps-window-caption'))->toBeNull();
@@ -162,8 +162,8 @@ it('renders the listing kicker only when the owner supplies one', function (): v
     $empty = HTMLDocument::createFromString(platformSectionHtml('content-listing', []), LIBXML_NOERROR);
     $kicked = HTMLDocument::createFromString(platformSectionHtml('content-listing', ['kicker' => 'Owner kicker']), LIBXML_NOERROR);
 
-    expect($empty->querySelector('.dps-eyebrow'))->toBeNull()
-        ->and($kicked->querySelector('.dps-eyebrow')?->textContent)->toContain('Owner kicker');
+    expect($empty->querySelector('.dps-kicker'))->toBeNull()
+        ->and($kicked->querySelector('.dps-kicker')?->textContent)->toContain('Owner kicker');
 });
 
 it('renders no empty navigation list when the owner adds no links', function (): void {
@@ -208,6 +208,16 @@ $sectionsWithoutMarkup = [
     'system-hero',
     'workflow-rails',
 ];
+
+it('labels the hero from the kicker field only, never the theme name the demo installer stores', function (string $view): void {
+    // Bug caught: the installer stores the theme's own name under `eyebrow`, and the hero printed it above the headline.
+    $stored = HTMLDocument::createFromString(platformSectionHtml($view, ['heading' => 'Owner headline', 'eyebrow' => 'Theme name']), LIBXML_NOERROR);
+    $labelled = HTMLDocument::createFromString(platformSectionHtml($view, ['heading' => 'Owner headline', 'kicker' => 'Owner label']), LIBXML_NOERROR);
+
+    expect($stored->querySelector('.dps-kicker'))->toBeNull()
+        ->and($stored->body?->textContent)->not->toContain('Theme name')
+        ->and($labelled->querySelector('.dps-kicker')?->textContent)->toContain('Owner label');
+})->with(['hero']);
 
 it('publishes only allowed output when the section is unfilled', function (string $view) use ($unfilled, $sectionsWithoutMarkup): void {
     $unfilled->assertUnfilledOutput($view, $sectionsWithoutMarkup);
