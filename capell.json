@@ -35,6 +35,7 @@
     "contributes": [
         {
             "type": "admin-page",
+            "label": "Manage theme sites",
             "class": "Capell\\ThemePlatform\\Manifest\\ThemeManagementPageContribution",
             "pageClass": "Capell\\Marketplace\\Filament\\Pages\\ThemeExtensionPage",
             "pageParameters": {
@@ -55,6 +56,9 @@
             ]
         }
     ],
+    "uninstall": {
+        "dataBehaviour": "keeps"
+    },
     "database": {
         "migrations": false,
         "settings": false,
