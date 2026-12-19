@@ -4,7 +4,7 @@
    monospace system labels, soft accent glows, crisp bordered product windows. */
 
 /*
- * Layout-native conversion note (mirrors Liquid Glass's task C2): Night
+ * Layout-native conversion note: Night
  * Shift no longer ships a `ThemeRenderer`/`page.blade.php` page shell (see
  * `PlatformThemeServiceProvider`). The demo's real main Layout container,
  * owned header/footer chrome, and standalone bespoke widgets therefore each

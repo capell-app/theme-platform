@@ -1,13 +1,16 @@
 @php
     use Capell\Frontend\Facades\Frontend;
+    use Capell\LayoutBuilder\Support\LayoutContainerVisibility;
 
     $site = Frontend::site();
     $layout = Frontend::layout();
+    // A container the editor hid renders nothing, its navigation or footer data included.
+    $containers = LayoutContainerVisibility::visible($layout?->containers);
     $siteTitle = $site?->translation?->title ?? $site?->name;
     $homeUrl = $site?->siteDomain?->url ?? '/';
-    $headerWidgets = data_get($layout?->containers, 'header.widgets', []);
+    $headerWidgets = data_get($containers, 'header.widgets', []);
     $hasHeaderWidgets = is_array($headerWidgets) && $headerWidgets !== [];
-    $navigation = data_get($layout?->containers, 'header.meta.navigation', []);
+    $navigation = data_get($containers, 'header.meta.navigation', []);
     $navigation = is_array($navigation) ? $navigation : [];
     $navigation = array_replace([
         'brand' => $siteTitle,
@@ -22,8 +25,7 @@
     `PlatformThemeServiceProvider::boot()` for
     why this is the real extension point rather than a Blade view-chain
     override of `capell::header.index`, which is a class-aliased component
-    and cannot be overridden by view path alone) — mirrors
-    `capell-theme-liquid-glass::header.index` exactly.
+    and cannot be overridden by view path alone).
 
     Renders the shared `header` layout-builder area so any widgets an admin
     places there (e.g. a navigation widget) appear here, plus the theme's own

@@ -1,12 +1,18 @@
 @php
     use Capell\Frontend\Facades\Frontend;
+    use Capell\LayoutBuilder\Support\LayoutContainerVisibility;
 
     $site = Frontend::site();
     $layout = Frontend::layout();
+    // A container the editor hid renders nothing, its navigation or footer data included.
+    $containers = LayoutContainerVisibility::visible($layout?->containers);
     $siteTitle = $site?->translation?->title ?? $site?->name;
-    $footerWidgets = data_get($layout?->containers, 'footer.widgets', []);
-    $hasFooterWidgets = is_array($footerWidgets) && $footerWidgets !== [];
-    $footer = data_get($layout?->containers, 'footer.meta.footer', []);
+    // Any visible container placed in the footer area counts, not only the one keyed `footer`.
+    $hasFooterWidgets = collect(is_array($containers) ? $containers : [])
+        ->contains(static fn (mixed $container, int|string $key): bool => is_array($container)
+            && ($key === 'footer' || data_get($container, 'meta.area') === 'footer')
+            && (array_key_exists('widgets', $container) ? filled($container['widgets']) : ($container !== [] && array_is_list($container))));
+    $footer = data_get($containers, 'footer.meta.footer', []);
     $footer = is_array($footer) ? $footer : [];
     $footer = array_replace(['brand' => $siteTitle], $footer);
 @endphp
@@ -14,8 +20,7 @@
 {{--
     Platform's own footer chrome, wired through `Theme::meta.footer_file`
     (see `layout/index.blade.php`'s `<x-dynamic-component>` fallback and
-    `PlatformThemeServiceProvider::boot()`) —
-    mirrors `capell-theme-liquid-glass::footer` exactly.
+    `PlatformThemeServiceProvider::boot()`).
 
     Renders the shared `footer` layout-builder area so any widgets an admin
     places there appear here, in the same near-black product-UI idiom as the

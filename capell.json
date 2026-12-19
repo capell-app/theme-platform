@@ -10,7 +10,7 @@
     "description": "Theme for software product sites, with a framed product window and blocks for workflow steps, a changelog, security and a roadmap.",
     "product": {
         "group": "Capell Themes",
-        "tier": "premium",
+        "tier": "free",
         "bundle": "themes"
     },
     "namespace": "Capell\\ThemePlatform",
@@ -143,10 +143,10 @@
         }
     ],
     "commercial": {
-        "proposedLicense": "paid",
+        "proposedLicense": "free",
         "requestedCertification": "first-party",
-        "supportPolicy": "priority",
-        "privateDocsRequested": true
+        "supportPolicy": "capell-first-party",
+        "privateDocsRequested": false
     },
     "marketplace": {
         "summary": "Three looks for a software company's home page, two dark and one light called Daylight, each with the product in a framed window.",

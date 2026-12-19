@@ -5,7 +5,7 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "9a7dde8425ee4d871f14b212e72e4bee9213897a",
+                "commit": "f4496ed834caaa730118316f193a9933be650f64",
                 "providers": {
                     "PlatformThemeServiceProvider.php": "d9c7304b01be15a9d8ec51b01766dac604a185c431cb2d807c907596c2c2dcc0",
                     "Providers/ConsoleServiceProvider.php": "42d07416a2ea31ac34d21d5358fd9de0e0e59b2fd03e965365cb0493774c58f9"
@@ -448,15 +448,8 @@
                                                 "cardStyle": {
                                                     "options": [
                                                         "flat",
-                                                        "outlined",
-                                                        "raised",
                                                         "bordered",
-                                                        "elevated",
-                                                        "hairline",
-                                                        "raw",
-                                                        "scoreboard",
-                                                        "sharp",
-                                                        "understated"
+                                                        "hairline"
                                                     ]
                                                 },
                                                 "headingScale": {
@@ -470,7 +463,6 @@
                                                     "options": [
                                                         "structured",
                                                         "editorial",
-                                                        "grid",
                                                         "full-bleed"
                                                     ]
                                                 },
@@ -478,21 +470,14 @@
                                                     "options": [
                                                         "none",
                                                         "subtle",
-                                                        "strong",
-                                                        "scrim",
-                                                        "gradient"
+                                                        "strong"
                                                     ]
                                                 },
                                                 "spacing": {
                                                     "options": [
                                                         "compact",
-                                                        "snug",
-                                                        "tight",
                                                         "balanced",
-                                                        "relaxed",
-                                                        "generous",
-                                                        "airy",
-                                                        "spacious"
+                                                        "airy"
                                                     ]
                                                 },
                                                 "windowChrome": {
@@ -785,21 +770,21 @@
                     [
                         "Capell\\Core\\Data\\VendorAssetData",
                         {
-                            "condition": null,
-                            "packageName": "capell-app/theme-platform",
-                            "secondaryValue": null,
-                            "type": "tailwind_source",
-                            "value": "resources/views/**/*.blade.php"
-                        }
-                    ],
-                    [
-                        "Capell\\Core\\Data\\VendorAssetData",
-                        {
                             "condition": "theme-css:platform",
                             "packageName": "capell-app/theme-platform",
                             "secondaryValue": null,
                             "type": "tailwind_import",
                             "value": "resources/css/theme-platform.css"
+                        }
+                    ],
+                    [
+                        "Capell\\Core\\Data\\VendorAssetData",
+                        {
+                            "condition": null,
+                            "packageName": "capell-app/theme-platform",
+                            "secondaryValue": null,
+                            "type": "tailwind_source",
+                            "value": "resources/views/**/*.blade.php"
                         }
                     ]
                 ],

@@ -9,7 +9,7 @@ Developer reference for `capell-app/theme-platform`. Start with the [README](../
 Theme Platform is an **Available** Capell theme in the **Capell Themes** product group. It ships as `capell-app/theme-platform` and extends these surfaces: frontend.
 
 - Status: Available
-- Tier: paid
+- Tier: free
 - Bundle: themes
 - Composer package: `capell-app/theme-platform`
 - Namespace: `Capell\ThemePlatform`
