@@ -17,6 +17,7 @@ use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
 use Capell\FoundationTheme\Support\Providers\AbstractThemeServiceProvider;
 use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
 use Capell\FoundationTheme\Support\Providers\RegistersOptionalThemeSectionAvailability;
+use Capell\FoundationTheme\Support\Providers\RegistersWidgetPickerCopy;
 use Capell\ThemePlatform\Enums\WidgetComponentEnum;
 use Capell\ThemePlatform\Providers\ConsoleServiceProvider;
 use Capell\ThemePlatform\Support\Interceptors\Themes\PlatformThemeInterceptor;
@@ -26,6 +27,7 @@ final class PlatformThemeServiceProvider extends AbstractThemeServiceProvider
 {
     use RegistersLayoutNativeThemeDefaults;
     use RegistersOptionalThemeSectionAvailability;
+    use RegistersWidgetPickerCopy;
 
     public const string THEME_KEY = 'platform';
 
@@ -76,7 +78,6 @@ final class PlatformThemeServiceProvider extends AbstractThemeServiceProvider
                 ),
                 new ThemePresetData(
                     key: 'ember',
-                    typePairing: 'archivo+inter',
                     name: 'Ember',
                     description: 'Ember visual preset for warm charcoal surfaces, molten amber accents, and a denser, high-energy operations console for automation, incident response, and security workflows.',
                     previewImage: '/vendor/capell/themes/platform.webp',
@@ -98,6 +99,7 @@ final class PlatformThemeServiceProvider extends AbstractThemeServiceProvider
                         'headingScale' => 'expressive',
                         'cardDensity' => 'compact',
                     ],
+                    typePairing: 'archivo+inter',
                 ),
                 new ThemePresetData(
                     key: 'daylight',
@@ -178,6 +180,9 @@ final class PlatformThemeServiceProvider extends AbstractThemeServiceProvider
         if (! $booted) {
             return;
         }
+
+        // After the theme's translations are loaded, so the registry reads them even when it was resolved first.
+        $this->registerWidgetPickerCopy('capell-theme-platform', 'Platform', array_column(WidgetComponentEnum::cases(), 'value', 'name'), static fn (string $key, string $field): mixed => trans('capell-theme-platform::widget_picker.' . $key . '.' . $field));
 
         $this->registerModelInterceptors();
     }

@@ -5,9 +5,9 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "f4496ed834caaa730118316f193a9933be650f64",
+                "commit": "d779a5d222fb34cbaed8ccb7133e0c8a9f6e1d5d",
                 "providers": {
-                    "PlatformThemeServiceProvider.php": "d9c7304b01be15a9d8ec51b01766dac604a185c431cb2d807c907596c2c2dcc0",
+                    "PlatformThemeServiceProvider.php": "ddd8a39dca51da964fc5beff2d6c7a2b2ef502bbf8b6ce9ed5605614fc0ee965",
                     "Providers/ConsoleServiceProvider.php": "42d07416a2ea31ac34d21d5358fd9de0e0e59b2fd03e965365cb0493774c58f9"
                 },
                 "configure": null
@@ -618,6 +618,329 @@
                                     ]
                                 }
                             ]
+                        }
+                    },
+                    "Capell\\LayoutBuilder\\Support\\Widgets\\WidgetPickerCopyRegistry": {
+                        "copy": {
+                            "capell.widget.platform.agents-automation": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "AgentsAutomation",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "AgentsAutomation",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.platform.changelog-integrations": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "ChangelogIntegrations",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "ChangelogIntegrations",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.platform.content-listing": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "ContentListing",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "ContentListing",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.platform.cta": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "Cta",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "Cta",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.platform.hero": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "Hero",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "Hero",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.platform.newsletter": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "Newsletter",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "Newsletter",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.platform.planning-roadmap": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "PlanningRoadmap",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "PlanningRoadmap",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.platform.proof": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "Proof",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "Proof",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.platform.security-proof": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "SecurityProof",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "SecurityProof",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.platform.system-hero": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "SystemHero",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "SystemHero",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.platform.workflow-rails": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "WorkflowRails",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "WorkflowRails",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            }
                         }
                     }
                 },
