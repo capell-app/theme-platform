@@ -1,0 +1,2373 @@
+/* Recovery suggestions on error pages. Themes map these properties to their
+   own tokens on their shell. Unlayered, so the rules win over list resets that
+   recovery hooks ship in their own stylesheets. */
+.capell-error-recovery {
+    padding-block-end: 3rem;
+    color: var(--capell-recovery-fg, var(--foundation-body-fg));
+}
+
+/* Without a suggestion there is no box, so no empty stripe stands above the footer. */
+.capell-error-recovery:not(:has(*)) {
+    display: none;
+}
+
+.layout-container > .capell-error-recovery {
+    width: min(88%, 56rem);
+    margin-inline: auto;
+}
+
+.capell-error-recovery h2 {
+    font-family: var(--capell-recovery-heading-font, var(--theme-heading-font));
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--capell-recovery-heading, var(--foundation-heading-fg));
+    text-wrap: balance;
+}
+
+.capell-error-recovery ul {
+    display: grid;
+    gap: 0.75rem;
+    margin-block-start: 1rem;
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+}
+
+.capell-error-recovery a {
+    color: var(--capell-recovery-link, var(--theme-primary));
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+:where(.dark) .capell-error-recovery a {
+    color: var(--capell-recovery-link, var(--foundation-body-fg));
+}
+/*
+ * A plate behind the site's logo, for a background the logo was not drawn for.
+ * SiteLogos (PHP) decides which logo a page shows in light and in dark mode, and
+ * adds these names when the site has no version for that background.
+ */
+html:not(.dark) .site-logo--light-mode-on-white,
+.dark .site-logo--dark-mode-on-white {
+    --site-logo-plate: #ffffff;
+    color: #1c1917;
+}
+
+html:not(.dark) .site-logo--light-mode-on-black,
+.dark .site-logo--dark-mode-on-black {
+    --site-logo-plate: #1c1917;
+    color: #ffffff;
+}
+
+/* The shadow is the plate's edge, so the logo keeps its size and place. */
+.header-logo,
+.footer-logo {
+    border-radius: 0.125rem;
+    background-color: var(--site-logo-plate, transparent);
+    box-shadow: 0 0 0 0.375rem var(--site-logo-plate, transparent);
+}
+
+/*
+ * The site's own header and footer inside a child theme.
+ *
+ * Foundation draws them (logo, menus, contact details, copyright) with its own
+ * colour names. A child theme only says which paper, ink and accent it uses, as
+ * --site-chrome-*, and this file carries those to every part: the drop-downs,
+ * the mobile menu panel and the footer's lower bar.
+ */
+.theme-site-chrome {
+    --site-chrome-panel: color-mix(
+        in srgb,
+        var(--site-chrome-ink) 7%,
+        var(--site-chrome-paper)
+    );
+    --site-chrome-line: color-mix(
+        in srgb,
+        var(--site-chrome-ink) 16%,
+        var(--site-chrome-paper)
+    );
+    --site-chrome-muted: color-mix(
+        in srgb,
+        var(--site-chrome-ink) 76%,
+        var(--site-chrome-paper)
+    );
+
+    --foundation-header-bg: var(--site-chrome-paper);
+    --foundation-border: var(--site-chrome-line);
+
+    --color-header: var(--site-chrome-ink);
+    --bg-color-header: var(--site-chrome-paper);
+    --border-header: var(--site-chrome-line);
+
+    --color-footer: var(--site-chrome-ink);
+    --color-footer-heading: var(--site-chrome-ink);
+    --color-footer-link: var(--site-chrome-ink);
+    --color-footer-muted: var(--site-chrome-muted);
+    --bg-color-footer: var(--site-chrome-paper);
+    --bg-color-footer-panel: var(--site-chrome-panel);
+    --bg-color-footer-muted: var(--site-chrome-panel);
+    --border-color-footer: var(--site-chrome-line);
+}
+
+/* A theme may take its paper and ink from these same names, so they change one
+   level down: on the element itself the two would refer to each other. */
+.theme-site-chrome > * {
+    --foundation-page-bg: var(--site-chrome-paper);
+    --foundation-surface-bg: var(--site-chrome-paper);
+    --foundation-muted-bg: var(--site-chrome-panel);
+    --foundation-body-fg: var(--site-chrome-ink);
+    --foundation-heading-fg: var(--site-chrome-ink);
+    --foundation-muted-fg: var(--site-chrome-muted);
+    --foundation-focus-ring: var(--site-chrome-accent);
+    --foundation-primary-action: var(--site-chrome-ink);
+    --foundation-primary-action-fg: var(--site-chrome-paper);
+}
+
+.capell-product-footer.theme-site-chrome {
+    border-top: 1px solid var(--site-chrome-line);
+}
+
+.theme-site-chrome #menu [class*='border-'] {
+    border-color: var(--site-chrome-line);
+}
+
+/* The menu panel is a white or near-black sheet over the page up to the width
+   its breakpoint class names, and part of the header above that. */
+@media (max-width: 1023px) {
+    .theme-site-chrome #main-menu {
+        background: var(--site-chrome-paper);
+    }
+}
+
+@media (max-width: 1279px) {
+    .theme-site-chrome #main-menu.max-xl\:fixed {
+        background: var(--site-chrome-paper);
+    }
+}
+
+/*
+ * Platform: one working day. A page opens at night, and each section stands on
+ * the background its owner chose for it, from night through sunrise to daylight.
+ *
+ * There is no page wrapper in a layout-native theme. The header and the footer
+ * carry `.dps-shell`, so the page's own colours hang on `body:has(.dps-shell)`.
+ * The page between them takes the daylight colours: see "the page".
+ */
+
+/* ----------------------------------------------------------------- colours */
+
+.dps-shell:not(.capell-layout-main *),
+body:has(.dps-shell) {
+    /* Night: exactly the surface and text the owner chose. */
+    --dps-night: var(--theme-surface, #1c1a38);
+    --dps-on-night: var(--theme-foreground, #fffaf2);
+    --dps-night-mark: var(--theme-accent, #ffb54a);
+
+    /* The dark hours. These stay dark whatever the owner chose, so that light
+       text can be read on them and over a photograph. */
+    --dps-deep: #1c1a38;
+    /* Mixed so far that light text can be read whatever the owner chose; a browser that can hold the lightness does so below. */
+    --dps-rose: color-mix(in srgb, var(--theme-primary, #e58aa0) 26%, #2a1030);
+    --dps-plum: color-mix(in srgb, var(--dps-deep), var(--dps-rose) 45%);
+    --dps-on-deep: #fffaf2;
+    --dps-deep-mark: #ffd08a;
+
+    /* The light hours. */
+    --dps-dawn: #ffc9a3;
+    --dps-warm: #fff1dc;
+    --dps-noon: color-mix(in srgb, var(--theme-neutral, #d6ecfa) 20%, #ffffff);
+    --dps-lamp: #ffb54a;
+    --dps-ink: #221d3a;
+    --dps-ink-mark: #84304f;
+    --dps-ink-soft: color-mix(in srgb, var(--dps-ink) 86%, transparent);
+
+    /* The main button on dark, and on light. */
+    --dps-amber: #ffb54a;
+    --dps-on-amber: #221d3a;
+    --dps-solid: var(--dps-ink);
+    --dps-on-solid: var(--dps-warm);
+
+    /* A screen of the product. */
+    --dps-sheet: #fffaf2;
+    --dps-sheet-good: #2f7a4d;
+    --dps-sheet-fair: #8a5a00;
+    --dps-sheet-poor: #a92b1a;
+    --dps-bezel: #0f0e1f;
+
+    --dps-rose-card: color-mix(in srgb, var(--dps-on-deep) 8%, var(--dps-rose));
+
+    --dps-chart-first: #2c5d8f;
+    --dps-chart-second: #c4452f;
+    /* A bar on a dark background, up to a card on rose. */
+    --dps-chart-light: var(--dps-amber);
+
+    --dps-heading-scale: 1;
+    --dps-space: 1;
+    --dps-scrim: 1;
+    --dps-width: 82.5rem;
+    --dps-gutter: clamp(1.25rem, 4.5vw, 3.75rem);
+    --dps-radius: var(--theme-radius-value, 0.5rem);
+    --dps-heading-font:
+        var(--theme-heading-font, 'Source Serif 4'), Georgia, serif;
+}
+
+/* The same colours, taken from the ones the owner chose: the lightness is held
+   where the text on it stays readable, and the hue is theirs. */
+@supports (color: oklch(from red l c h)) {
+    .dps-shell:not(.capell-layout-main *),
+    body:has(.dps-shell) {
+        --dps-deep: oklch(
+            from var(--theme-surface, #1c1a38) min(l, 0.235) min(c, 0.07) h
+        );
+        --dps-rose: oklch(
+            from var(--theme-primary, #e58aa0) min(l, 0.48) min(c, 0.12) h
+        );
+        --dps-plum: color-mix(in oklch, var(--dps-deep), var(--dps-rose) 45%);
+        --dps-deep-mark: oklch(
+            from var(--theme-accent, #ffb54a) max(l, 0.89) min(c, 0.1) h
+        );
+        --dps-dawn: oklch(
+            from var(--theme-accent, #ffb54a) 0.875 min(c, 0.08) calc(h - 15)
+        );
+        --dps-warm: oklch(
+            from var(--theme-accent, #ffb54a) 0.965 min(c, 0.03) h
+        );
+        --dps-noon: oklch(
+            from var(--theme-neutral, #d6ecfa) max(l, 0.925) min(c, 0.04) h
+        );
+        --dps-lamp: oklch(from var(--theme-accent, #ffb54a) max(l, 0.81) c h);
+        --dps-ink: oklch(
+            from var(--theme-surface, #1c1a38) min(l, 0.255) min(c, 0.06) h
+        );
+        --dps-ink-mark: oklch(
+            from var(--theme-primary, #e58aa0) min(l, 0.42) min(c, 0.14) h
+        );
+        --dps-amber: var(--dps-lamp);
+        --dps-chart-light: oklch(
+            from var(--theme-accent, #ffb54a) max(l, 0.85) c h
+        );
+        --dps-on-amber: var(--dps-ink);
+        --dps-sheet: oklch(
+            from var(--theme-accent, #ffb54a) 0.985 min(c, 0.012) h
+        );
+    }
+}
+
+/* Dark mode: every hour gets its own dark counterpart, and light text. */
+.dark .dps-shell:not(.capell-layout-main *),
+.dark body:has(.dps-shell) {
+    color-scheme: dark;
+
+    --dps-night: #121026;
+    --dps-on-night: #f6f1ea;
+    --dps-night-mark: #ffc670;
+    --dps-deep: #121026;
+    --dps-plum: #2f2545;
+    --dps-rose: #5b2b3e;
+    --dps-dawn: #55303a;
+    --dps-warm: #2b2440;
+    --dps-noon: #1b2c40;
+    --dps-lamp: #4a3517;
+    --dps-ink: #f6f1ea;
+    --dps-ink-mark: #ffc670;
+    --dps-solid: var(--dps-amber);
+    --dps-on-solid: var(--dps-on-amber);
+    --dps-on-amber: #221d3a;
+    --dps-sheet: #272140;
+    --dps-sheet-good: #86dba9;
+    --dps-sheet-fair: #ffce7a;
+    --dps-sheet-poor: #ffab9c;
+    --dps-bezel: #06050f;
+    --dps-chart-first: #8fc0ee;
+    --dps-chart-second: #ff9a83;
+}
+
+@supports (color: oklch(from red l c h)) {
+    .dark .dps-shell:not(.capell-layout-main *),
+    .dark body:has(.dps-shell) {
+        --dps-night: oklch(
+            from var(--theme-surface, #1c1a38) 0.19 min(c, 0.045) h
+        );
+        --dps-deep: var(--dps-night);
+        --dps-rose: oklch(
+            from var(--theme-primary, #e58aa0) 0.35 min(c, 0.075) h
+        );
+        --dps-plum: color-mix(in oklch, var(--dps-deep), var(--dps-rose) 45%);
+        --dps-night-mark: oklch(
+            from var(--theme-accent, #ffb54a) max(l, 0.84) min(c, 0.12) h
+        );
+        --dps-ink-mark: var(--dps-night-mark);
+        --dps-dawn: oklch(
+            from var(--theme-primary, #e58aa0) 0.35 min(c, 0.06) h
+        );
+        --dps-warm: oklch(
+            from var(--theme-surface, #1c1a38) 0.27 min(c, 0.05) h
+        );
+        --dps-noon: oklch(
+            from var(--theme-neutral, #d6ecfa) 0.28 min(c, 0.045) h
+        );
+        --dps-lamp: oklch(
+            from var(--theme-accent, #ffb54a) 0.35 min(c, 0.06) h
+        );
+        --dps-amber: oklch(from var(--theme-accent, #ffb54a) max(l, 0.81) c h);
+        --dps-on-amber: oklch(
+            from var(--theme-surface, #1c1a38) min(l, 0.255) min(c, 0.06) h
+        );
+        --dps-sheet: oklch(
+            from var(--theme-surface, #1c1a38) 0.27 min(c, 0.05) h
+        );
+    }
+}
+
+/* What a part of the page is painted with. Each tone below fills these in. */
+.dps-shell:not(.capell-layout-main *),
+body:has(.dps-shell),
+.dps-tone-night {
+    --dps-paper: var(--dps-night);
+    --dps-text: var(--dps-on-night);
+    --dps-soft: color-mix(in srgb, var(--dps-text) 84%, transparent);
+    --dps-mark: var(--dps-night-mark);
+    --dps-line: color-mix(in srgb, var(--dps-text) 24%, transparent);
+    --dps-card: color-mix(in srgb, var(--dps-text) 7%, var(--dps-paper));
+    --dps-action: var(--dps-amber);
+    --dps-on-action: var(--dps-on-amber);
+}
+
+.dps-tone-dusk,
+.dps-tone-rose,
+.dps-tone-photograph,
+.dps-navbar,
+.dps-footer {
+    --dps-paper: var(--dps-deep);
+    --dps-text: var(--dps-on-deep);
+    --dps-soft: color-mix(in srgb, var(--dps-text) 88%, transparent);
+    --dps-mark: var(--dps-deep-mark);
+    --dps-line: color-mix(in srgb, var(--dps-text) 24%, transparent);
+    --dps-card: color-mix(in srgb, var(--dps-text) 8%, transparent);
+    --dps-action: var(--dps-amber);
+    --dps-on-action: var(--dps-on-amber);
+}
+
+.dps-tone-sunrise,
+.dps-tone-morning,
+.dps-tone-day,
+.dps-tone-lamp {
+    --dps-paper: var(--dps-warm);
+    --dps-text: var(--dps-ink);
+    --dps-soft: color-mix(in srgb, var(--dps-text) 88%, transparent);
+    --dps-mark: var(--dps-ink-mark);
+    --dps-line: color-mix(in srgb, var(--dps-text) 22%, transparent);
+    --dps-card: color-mix(in srgb, var(--dps-sheet) 72%, transparent);
+    --dps-action: var(--dps-solid);
+    --dps-on-action: var(--dps-on-solid);
+}
+
+/* The lightest that a card gets on a dark tone. */
+.dps-tone-rose {
+    --dps-card: var(--dps-rose-card);
+    --dps-paper: var(--dps-rose);
+}
+
+.dps-tone-day {
+    --dps-paper: var(--dps-noon);
+}
+
+.dps-tone-lamp {
+    --dps-mark: var(--dps-ink);
+    --dps-paper: var(--dps-lamp);
+}
+
+/* The bars of a chart take the colours of the words where the usual two cannot be told from the background. */
+.dps-tone-night {
+    --dps-chart-first: var(--dps-text);
+    --dps-chart-second: var(--dps-mark);
+}
+
+.dps-tone-dusk,
+.dps-tone-rose,
+.dps-tone-photograph {
+    --dps-chart-first: var(--dps-text);
+    --dps-chart-second: var(--dps-chart-light);
+}
+
+.dps-tone-lamp {
+    --dps-chart-second: var(--dps-ink-mark);
+}
+
+.dps-section,
+.dps-navbar,
+.dps-footer {
+    --dps-focus: var(--dps-text);
+}
+
+.dps-section {
+    background: var(--dps-paper);
+    color: var(--dps-text);
+    container: dps-band / inline-size;
+    position: relative;
+}
+
+.dps-tone-dusk {
+    background: linear-gradient(
+        var(--dps-deep),
+        var(--dps-plum) 45%,
+        var(--dps-rose)
+    );
+}
+
+/* Sunrise: no words stand on the strip in which the colours change over. */
+.dps-tone-sunrise {
+    --dps-strip: clamp(7rem, 13vw, 11rem);
+
+    background: linear-gradient(
+        var(--dps-rose),
+        var(--dps-dawn) var(--dps-strip),
+        var(--dps-warm) calc(var(--dps-strip) * 2.4)
+    );
+}
+
+.dps-tone-morning {
+    background: linear-gradient(var(--dps-warm), var(--dps-noon) 60%);
+}
+
+/* ------------------------------------------------------------------- page */
+
+.dps-shell,
+body:has(.dps-shell) {
+    container: dps-tokens / normal;
+    font-family: var(--theme-body-font, 'Source Sans 3'), system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.55;
+}
+
+body:has(.dps-shell) {
+    background: var(--dps-noon);
+    color: var(--dps-ink);
+}
+
+/* The colours of the site's own header and footer; see Foundation's
+   site-chrome.css. */
+.dps-shell.theme-site-chrome {
+    --dps-focus: var(--dps-on-deep);
+    --site-chrome-paper: var(--dps-deep);
+    --site-chrome-ink: var(--dps-on-deep);
+    --site-chrome-accent: var(--dps-deep-mark);
+}
+
+/* The page between the header and the footer lies in daylight. Everything here
+   that is not one of this theme's sections, such as written text, a form or a
+   shared widget, reads its colours from these names. */
+body:has(.dps-shell) .capell-layout-main,
+.dps-shell .capell-layout-main {
+    --dps-focus: var(--dps-ink);
+    --theme-surface: var(--dps-warm);
+    --theme-foreground: var(--dps-ink);
+    --theme-primary: var(--dps-ink-mark);
+    --theme-accent: var(--dps-ink-mark);
+
+    --foundation-page-bg: var(--dps-warm);
+    --foundation-surface-bg: var(--dps-sheet);
+    --foundation-section-bg: var(--dps-warm);
+    --foundation-card-bg: var(--dps-sheet);
+    --foundation-muted-bg: var(--dps-noon);
+    --foundation-section-muted-bg: var(--dps-noon);
+    --foundation-band-bg: var(--dps-warm);
+    --foundation-band-alt-bg: var(--dps-sheet);
+    --foundation-band-accent-bg: var(--dps-noon);
+    --foundation-band-accent-fg: var(--dps-ink);
+
+    --foundation-heading-fg: var(--dps-ink);
+    --foundation-body-fg: var(--dps-ink);
+    --foundation-muted-fg: color-mix(
+        in srgb,
+        var(--dps-ink) 84%,
+        var(--dps-warm)
+    );
+
+    --foundation-border: color-mix(
+        in srgb,
+        var(--dps-ink) 22%,
+        var(--dps-warm)
+    );
+    --foundation-border-strong: color-mix(
+        in srgb,
+        var(--dps-ink) 62%,
+        var(--dps-warm)
+    );
+    --foundation-band-border: color-mix(
+        in srgb,
+        var(--dps-ink) 22%,
+        var(--dps-warm)
+    );
+    --foundation-image-border: color-mix(
+        in srgb,
+        var(--dps-ink) 22%,
+        var(--dps-warm)
+    );
+
+    --foundation-focus-ring: var(--dps-ink-mark);
+    --foundation-accent: var(--dps-ink-mark);
+    --foundation-link: var(--dps-ink-mark);
+    --foundation-primary-action: var(--dps-solid);
+    --foundation-primary-action-fg: var(--dps-on-solid);
+
+    --capell-surface: var(--dps-sheet);
+    --capell-surface-muted: var(--dps-noon);
+    --capell-line: var(--foundation-border);
+    --capell-ink: var(--dps-ink);
+    --capell-ink-muted: var(--foundation-muted-fg);
+    --capell-accent: var(--dps-solid);
+    --capell-accent-ink: var(--dps-on-solid);
+
+    --color-light-gray: var(--dps-sheet);
+    --color-link: var(--dps-ink-mark);
+    --color-link-active: var(--dps-ink-mark);
+
+    /* Written text reads these three inside rgb(). A browser that does not know
+       this form inherits the page's ink. */
+    --color-base: from var(--dps-ink) r g b;
+    --color-heading: from var(--dps-ink) r g b;
+    --color-muted: from color-mix(in srgb, var(--dps-ink) 84%, var(--dps-warm))
+        r g b;
+
+    background: var(--dps-warm);
+    color: var(--dps-ink);
+}
+
+body:has(.dps-shell) :is(h1, h2, h3) {
+    font-family: var(--dps-heading-font);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+}
+
+/* Without weight of their own, so that every part below can set its distance. */
+:where(.dps-section, .dps-footer) :where(h1, h2, h3, p, figure) {
+    margin: 0;
+}
+
+.dps-section :is(h1, h2, h3) {
+    color: var(--dps-text);
+}
+
+.dps-section h1 {
+    font-size: calc(clamp(2.75rem, 6.7vw, 6rem) * var(--dps-heading-scale));
+    line-height: 1.02;
+}
+
+.dps-section h2 {
+    font-size: calc(
+        clamp(2.125rem, 3.5vw, 3.125rem) * var(--dps-heading-scale)
+    );
+    line-height: 1.05;
+}
+
+.dps-section h3 {
+    font-size: calc(
+        clamp(1.375rem, 1.7vw, 1.625rem) * var(--dps-heading-scale)
+    );
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+}
+
+.dps-section p {
+    overflow-wrap: break-word;
+}
+
+/* A very long word breaks in its own column and never widens the page. */
+:where(.dps-section, .dps-footer) :where(div, ul, ol, li, p, h3, figure) {
+    min-width: 0;
+}
+
+:where(.dps-section, .dps-footer, .dps-navbar) :where(ul, ol) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body:has(.dps-shell)
+    :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+    /* Not the colour of a button's own words: the ring lies on the page around it. */
+    outline: 3px solid var(--dps-focus, currentColor);
+    outline-offset: 3px;
+}
+
+.dps-shell ::selection,
+.dps-section ::selection {
+    background: var(--dps-amber);
+    color: var(--dps-on-amber);
+}
+
+/* Read aloud and not printed. The packaged sheet holds it, because a site's own build need not have looked in here. */
+:is(.dps-section, .dps-footer) .sr-only {
+    block-size: 1px;
+    border-width: 0;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+}
+
+/* ---------------------------------------------------------- section parts */
+
+.dps-section-inner {
+    container: dps-section / inline-size;
+    margin-inline: auto;
+    max-width: var(--dps-width);
+    padding: calc(clamp(3.75rem, 8vw, 7rem) * var(--dps-space))
+        var(--dps-gutter);
+}
+
+.dps-tone-sunrise > .dps-section-inner {
+    padding-block-start: calc(var(--dps-strip) + 2.5rem);
+}
+
+/* Two sections of one colour are one surface: the gap between them closes. */
+:is(.layout-widget, div):has(> .dps-tone-night)
+    + :is(.layout-widget, div)
+    > .dps-tone-night
+    > .dps-section-inner,
+:is(.layout-widget, div):has(> .dps-tone-day)
+    + :is(.layout-widget, div)
+    > .dps-tone-day
+    > .dps-section-inner {
+    padding-block-start: 0;
+}
+
+.dps-head {
+    max-width: 46rem;
+}
+
+.dps-head + * {
+    margin-block-start: clamp(2rem, 4vw, 3.25rem);
+}
+
+.dps-time {
+    font-family: var(--dps-heading-font);
+    font-size: clamp(5.25rem, 9vw, 7.5rem);
+    font-variant-numeric: lining-nums;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.85;
+}
+
+/* Words such as "early afternoon" where a time would stand. */
+.dps-time-long {
+    font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.dps-head > .dps-time + *,
+.dps-hero-words > .dps-time + * {
+    margin-block-start: 1.875rem;
+}
+
+.dps-kicker {
+    color: var(--dps-mark);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.dps-kicker + :is(h1, h2) {
+    margin-block-start: 0.5rem;
+}
+
+.dps-lede {
+    color: var(--dps-soft);
+    font-size: 1.1875rem;
+    max-width: 36rem;
+}
+
+:is(h1, h2) + .dps-lede {
+    margin-block-start: 1rem;
+}
+
+.dps-meta {
+    color: var(--dps-soft);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.dps-stack {
+    display: grid;
+    gap: 2.5rem;
+    min-width: 0;
+}
+
+.dps-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+}
+
+* + .dps-actions {
+    margin-block-start: 2rem;
+}
+
+.dps-button {
+    align-items: center;
+    background: var(--dps-action);
+    border: 2px solid var(--dps-action);
+    border-radius: min(var(--dps-radius), 1.625rem);
+    color: var(--dps-on-action);
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.2;
+    max-width: 100%;
+    min-block-size: 3.25rem;
+    overflow-wrap: anywhere;
+    padding: 0.5rem 1.375rem;
+    text-decoration: none;
+}
+
+.dps-button:hover {
+    background: color-mix(in srgb, var(--dps-action) 88%, var(--dps-text));
+}
+
+.dps-button-secondary {
+    background: transparent;
+    border-color: transparent;
+    color: var(--dps-text);
+    padding-inline: 0;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+}
+
+.dps-button-secondary:hover {
+    background: transparent;
+    text-decoration-thickness: 2px;
+}
+
+/* ----------------------------------------------------------------- opening */
+
+.dps-hero > .dps-section-inner {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.dps-hero-words {
+    min-width: 0;
+    position: relative;
+}
+
+.dps-hero .dps-lede {
+    font-size: clamp(1.1875rem, 1.6vw, 1.4375rem);
+    line-height: 1.45;
+    max-width: 34rem;
+}
+
+.dps-hero h1 + .dps-lede {
+    margin-block-start: 1.5rem;
+}
+
+.dps-back {
+    align-items: center;
+    color: var(--dps-text);
+    display: inline-flex;
+    font-weight: 700;
+    margin-block-end: 1rem;
+    min-block-size: 2.75rem;
+    text-underline-offset: 0.3em;
+}
+
+.dps-back::before,
+.dps-title-link::after {
+    border-block-start: 2px solid currentColor;
+    border-inline-start: 2px solid currentColor;
+    content: '';
+    flex: none;
+    height: 0.5em;
+    margin-inline-end: 0.6em;
+    transform: rotate(-45deg);
+    width: 0.5em;
+}
+
+.dps-back:dir(rtl)::before {
+    transform: rotate(45deg);
+}
+
+.dps-hero-photograph {
+    block-size: 100%;
+    inline-size: 100%;
+    inset: 0;
+    object-fit: cover;
+    position: absolute;
+}
+
+/* The words over the photograph stand on the page's darkest colour. */
+.dps-tone-photograph {
+    isolation: isolate;
+    overflow: clip;
+}
+
+.dps-tone-photograph .dps-hero-photograph {
+    z-index: -2;
+}
+
+.dps-tone-photograph::after {
+    background:
+        linear-gradient(transparent 72%, var(--dps-deep)),
+        linear-gradient(
+            90deg,
+            color-mix(in srgb, var(--dps-deep) 96%, transparent),
+            color-mix(in srgb, var(--dps-deep) 86%, transparent) 38%,
+            color-mix(
+                    in srgb,
+                    var(--dps-deep) calc(14% * var(--dps-scrim)),
+                    transparent
+                )
+                66%
+        );
+    content: '';
+    inset: 0;
+    position: absolute;
+    z-index: -1;
+}
+
+.dps-tone-photograph:dir(rtl)::after {
+    transform: scaleX(-1);
+}
+
+.dps-caption {
+    color: var(--dps-soft);
+    font-size: 1rem;
+    padding-block: 0.75rem 0;
+}
+
+.dps-hero > .dps-hero-caption {
+    padding-block: 0 1.5rem;
+}
+
+@media (min-width: 60rem) {
+    .dps-hero > .dps-hero-grid:not(.dps-hero-alone) {
+        align-items: center;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 28.5rem);
+    }
+
+    .dps-hero > .dps-hero-grid:has(.dps-window-media) {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+
+    .dps-hero:has(.dps-window-media) h1 {
+        font-size: calc(
+            clamp(2.75rem, 5vw, 4.75rem) * var(--dps-heading-scale)
+        );
+    }
+
+    .dps-tone-photograph > .dps-hero-grid:not(.dps-hero-alone) {
+        min-block-size: min(47.5rem, 88svh);
+    }
+
+    .dps-hero-alone h1 {
+        max-width: 11em;
+    }
+}
+
+@media (max-width: 59.99rem) {
+    .dps-hero-photograph {
+        block-size: 38rem;
+    }
+
+    .dps-tone-photograph::after {
+        background: linear-gradient(
+            color-mix(in srgb, var(--dps-deep) 82%, transparent),
+            color-mix(in srgb, var(--dps-deep) 70%, transparent) 24rem,
+            var(--dps-deep) 38rem
+        );
+    }
+}
+
+/* ------------------------------------------------- a screen of the product */
+
+.dps-screen {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+.dps-window {
+    margin: 0;
+    min-width: 0;
+}
+
+.dps-window > :is(.dps-panel, .dps-window-media) {
+    border: clamp(0.625rem, 1.1vw, 0.875rem) solid var(--dps-bezel);
+    border-radius: clamp(1.5rem, 2.4vw, 1.875rem);
+    box-shadow: 0 2.5rem 5.5rem rgb(0 0 0 / 0.45);
+}
+
+.dps-window-media {
+    block-size: auto;
+    display: block;
+    inline-size: 100%;
+}
+
+.dps-panel {
+    background: var(--dps-sheet);
+    border-radius: 0.75rem;
+    color: var(--dps-ink);
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+    padding: clamp(1.125rem, 2vw, 1.625rem);
+}
+
+.dps-panel-top {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 1.0625rem;
+    gap: 0.25rem 1rem;
+    justify-content: space-between;
+}
+
+.dps-panel-title {
+    font-family: var(--dps-heading-font);
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dps-panel-row {
+    align-items: center;
+    border-block-start: 1px solid
+        color-mix(in srgb, var(--dps-ink) 20%, transparent);
+    display: flex;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    gap: 0.75rem;
+    line-height: 1.25;
+    padding-block: 0.7rem;
+}
+
+.dps-panel-rows:first-child > .dps-panel-row:first-child {
+    border-block-start: 0;
+}
+
+.dps-panel-mark {
+    block-size: 1.625rem;
+    border: 2px solid var(--dps-ink);
+    border-radius: 0.4rem;
+    flex: none;
+    inline-size: 1.625rem;
+}
+
+.dps-panel-row-done .dps-panel-mark {
+    background: var(--dps-sheet-good);
+    border-color: var(--dps-sheet-good);
+    display: grid;
+    place-items: center;
+}
+
+.dps-panel-row-done .dps-panel-mark::after {
+    border-block-end: 3px solid var(--dps-sheet);
+    border-inline-end: 3px solid var(--dps-sheet);
+    block-size: 0.75rem;
+    content: '';
+    inline-size: 0.4rem;
+    transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.dps-panel-row-done .dps-panel-mark:dir(rtl)::after {
+    border-inline-end: 0;
+    border-inline-start: 3px solid var(--dps-sheet);
+}
+
+.dps-panel-row-done .dps-panel-name {
+    text-decoration: line-through;
+}
+
+.dps-panel-row:is(.dps-panel-row-ok, .dps-panel-row-warn, .dps-panel-row-error)
+    .dps-panel-mark {
+    block-size: 0.75rem;
+    border: 0;
+    border-radius: 50%;
+    inline-size: 0.75rem;
+}
+
+.dps-panel-row-ok .dps-panel-mark {
+    background: var(--dps-sheet-good);
+}
+
+.dps-panel-row-warn .dps-panel-mark {
+    background: var(--dps-sheet-fair);
+}
+
+.dps-panel-row-error .dps-panel-mark {
+    background: var(--dps-sheet-poor);
+}
+
+.dps-panel-words {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dps-panel-detail {
+    color: var(--dps-ink-soft);
+    display: block;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.dps-panel-value {
+    flex: 0 1 auto;
+    font-family: var(--dps-heading-font);
+    font-size: 1.375rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    text-align: end;
+}
+
+.dps-panel-row-error .dps-panel-value {
+    color: var(--dps-sheet-poor);
+}
+
+.dps-panel-finding {
+    background: var(--dps-lamp);
+    border-radius: 0.5rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.35;
+    padding: 0.75rem 1rem;
+}
+
+/* ------------------------------------------------------ words beside a part */
+
+/* A section in a narrow column of a page asks for its own width, not for the window's. */
+@container dps-band (min-width: 60rem) {
+    .dps-beside {
+        align-items: end;
+        display: grid;
+        gap: clamp(2.5rem, 5vw, 4.375rem);
+        grid-template-columns: var(
+            --dps-columns,
+            minmax(0, 24.375rem) minmax(0, 1fr)
+        );
+    }
+
+    .dps-beside > .dps-head + * {
+        margin-block-start: 0;
+    }
+
+    .dps-beside > .dps-scene-picture ~ * {
+        grid-column: 1 / -1;
+    }
+
+    /* Beside a long list the heading stands at its beginning. */
+    .dps-beside:has(> .dps-rows, > * > .dps-rows, li:nth-child(7)):not(
+            :has(> .dps-chart)
+        ) {
+        align-items: start;
+    }
+}
+
+/* ------------------------------------------------------------- picture row */
+
+.dps-scene-picture {
+    display: grid;
+    min-width: 0;
+    position: relative;
+}
+
+.dps-scene-media {
+    block-size: auto;
+    border-radius: var(--dps-radius);
+    display: block;
+    inline-size: 100%;
+}
+
+/* A tall picture beside a few words does not grow past the screen. */
+.dps-scene-media {
+    max-block-size: 44rem;
+    object-fit: cover;
+}
+
+.dps-scene-wide .dps-scene-media {
+    aspect-ratio: 1200 / 620;
+    object-fit: cover;
+}
+
+.dps-scene-picture .dps-panel {
+    margin: clamp(-3.75rem, -8vw, -2rem) clamp(0.75rem, 3vw, 1.5rem) 0;
+    position: relative;
+}
+
+.dps-scene-picture .dps-panel:only-child {
+    margin: 0;
+}
+
+.dps-scene .dps-panel-row {
+    font-size: 1.0625rem;
+    padding-block: 0.45rem;
+}
+
+.dps-scene .dps-panel-value {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.dps-scene-wide > .dps-section-inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 4vw, 3.25rem);
+}
+
+.dps-scene-wide .dps-scene-picture {
+    order: -1;
+}
+
+.dps-scene-wide.dps-tone-sunrise > .dps-section-inner {
+    padding-block-start: clamp(2.5rem, 5vw, 4.375rem);
+}
+
+.dps-scene-wide .dps-head + * {
+    margin-block-start: 0;
+}
+
+.dps-point p {
+    color: var(--dps-soft);
+    margin-block-start: 0.4rem;
+}
+
+@media (min-width: 60rem) {
+    .dps-scene-wide .dps-scene-picture .dps-panel {
+        inset-block-end: 2.125rem;
+        inset-inline-end: 2.125rem;
+        inline-size: 21rem;
+        box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 0.35);
+        margin: 0;
+        position: absolute;
+    }
+
+    .dps-scene-wide .dps-scene-picture .dps-panel:only-child {
+        inline-size: auto;
+        position: relative;
+    }
+
+    /* The time stands in a column of its own, and the words beside it. */
+    .dps-scene-wide .dps-head:has(> .dps-time) {
+        column-gap: 4.375rem;
+        display: grid;
+        grid-template-columns: minmax(0, 24.375rem) minmax(0, 1fr);
+        max-width: none;
+    }
+
+    .dps-scene-wide .dps-head > .dps-time {
+        grid-column: 1;
+        grid-row: 1 / span 5;
+    }
+
+    .dps-scene-wide .dps-head > .dps-time ~ * {
+        grid-column: 2;
+    }
+
+    .dps-scene-wide .dps-head > .dps-time + * {
+        margin-block-start: 0;
+    }
+}
+
+@media (max-width: 47.99rem) {
+    .dps-scene-wide .dps-scene-media {
+        aspect-ratio: 390 / 330;
+        border-radius: 0;
+        inline-size: calc(100% + var(--dps-gutter) * 2);
+        margin-inline: calc(var(--dps-gutter) * -1);
+        max-inline-size: none;
+    }
+
+    .dps-scene-wide.dps-tone-sunrise > .dps-section-inner {
+        padding-block-start: 1.875rem;
+    }
+}
+
+/* ----------------------------------------------------- timetable and steps */
+
+.dps-timetable {
+    background: var(--dps-card);
+    border-radius: calc(var(--dps-radius) + 0.25rem);
+    padding: clamp(1rem, 2.2vw, 1.75rem);
+}
+
+.dps-timetable-hours {
+    display: flex;
+    font-size: 1.0625rem;
+    font-weight: 700;
+}
+
+.dps-timetable-hours > * {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.dps-timetable-stage {
+    border-block-start: 1px solid var(--dps-line);
+    display: grid;
+    gap: 0.4rem 1rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin-block-start: 0.875rem;
+    padding-block-start: 0.875rem;
+}
+
+.dps-timetable-stage h3 {
+    font-family: inherit;
+    font-size: 1.125rem;
+    letter-spacing: 0;
+}
+
+.dps-timetable-stage p {
+    color: var(--dps-soft);
+    font-size: 1rem;
+}
+
+.dps-timetable-stage > :nth-child(n + 3) {
+    grid-column: 1 / -1;
+}
+
+.dps-timetable-bar {
+    block-size: 2.25rem;
+    fill: var(--dps-chart-second);
+    inline-size: 100%;
+}
+
+.dps-timetable-stage:nth-child(3n + 2) .dps-timetable-bar {
+    fill: color-mix(in oklch, var(--dps-chart-second), var(--dps-text) 55%);
+}
+
+.dps-timetable-stage:nth-child(3n) .dps-timetable-bar {
+    fill: color-mix(in oklch, var(--dps-rose), var(--dps-text) 62%);
+}
+
+.dps-timetable-bar:dir(rtl) {
+    transform: scaleX(-1);
+}
+
+.dps-rows-row {
+    border-block-start: 1px solid var(--dps-line);
+    display: grid;
+    gap: 0.4rem 2rem;
+    padding-block: 1.375rem;
+}
+
+.dps-rows-row:last-child {
+    border-block-end: 1px solid var(--dps-line);
+}
+
+.dps-rows-row p {
+    color: var(--dps-soft);
+}
+
+.dps-rows-row .dps-rows-time {
+    color: var(--dps-text);
+    font-weight: 700;
+}
+
+.dps-rows-row .dps-meta {
+    margin-block-start: 0.5rem;
+}
+
+@container dps-section (min-width: 48rem) {
+    .dps-rows-row {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+}
+
+/* ----------------------------------------- entries side by side, and lanes */
+
+.dps-pairs {
+    display: grid;
+    gap: clamp(1.75rem, 3.5vw, 3rem) clamp(2rem, 5vw, 4.375rem);
+}
+
+.dps-lanes {
+    display: grid;
+    gap: 2rem;
+}
+
+.dps-lane {
+    border-block-start: 3px solid var(--dps-text);
+    padding-block-start: 1rem;
+}
+
+.dps-lane p + p,
+.dps-lane h3 + p,
+.dps-card h3 + p {
+    color: var(--dps-soft);
+    margin-block-start: 0.5rem;
+}
+
+.dps-stat-value {
+    font-family: var(--dps-heading-font);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.dps-card {
+    background: var(--dps-card);
+    border-radius: var(--dps-radius);
+    padding: clamp(1.25rem, 2.4vw, 1.875rem);
+}
+
+.dps-card .dps-meta {
+    margin-block-start: 0.75rem;
+}
+
+.dps-card .dps-meta + .dps-meta {
+    margin-block-start: 0.1rem;
+}
+
+/* 43rem of words is what a window of 48rem leaves between the gutters. */
+@container dps-section (min-width: 43rem) {
+    .dps-pairs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* An odd entry takes the whole row, and no hole is left beside it. */
+    .dps-pairs > :first-child:nth-last-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .dps-pairs > .dps-point:first-child:nth-last-child(3) {
+        grid-column: auto;
+    }
+
+    .dps-pairs:has(> .dps-point:first-child:nth-last-child(3)) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .dps-lanes {
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+    }
+}
+
+/* ---------------------------------------------------- entries in one column */
+
+.dps-entry {
+    border-block-start: 1px solid var(--dps-line);
+    display: grid;
+    gap: 0.75rem clamp(1.5rem, 4vw, 3.5rem);
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+    position: relative;
+}
+
+.dps-entry:last-child {
+    border-block-end: 1px solid var(--dps-line);
+}
+
+.dps-entry-notes {
+    color: var(--dps-soft);
+    font-weight: 700;
+}
+
+.dps-entry-notes:empty {
+    display: none;
+}
+
+.dps-entry-words p {
+    color: var(--dps-soft);
+    margin-block-start: 0.5rem;
+    max-width: 40rem;
+}
+
+.dps-entry-words p:empty,
+.dps-section
+    :is(li, figure, div)
+    > :is(p, h3, figcaption, .dps-panel-value):empty {
+    display: none;
+}
+
+.dps-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.dps-title-link::after {
+    border-block-start: 0;
+    border-inline-start: 0;
+    height: auto;
+    inset: 0;
+    margin: 0;
+    position: absolute;
+    transform: none;
+    width: auto;
+}
+
+.dps-entry:hover .dps-title-link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+}
+
+.dps-entry:has(.dps-title-link:focus-visible) {
+    outline: 3px solid var(--dps-text);
+    outline-offset: 3px;
+}
+
+.dps-entry .dps-title-link:focus-visible {
+    outline: 0;
+}
+
+.dps-entry-media {
+    aspect-ratio: 3 / 2;
+    block-size: auto;
+    border-radius: var(--dps-radius);
+    display: block;
+    inline-size: 100%;
+    object-fit: cover;
+}
+
+@container dps-section (min-width: 43rem) {
+    .dps-entry {
+        align-items: center;
+        grid-template-columns:
+            minmax(0, 11rem) minmax(0, 1fr)
+            minmax(0, 17rem);
+    }
+
+    .dps-entry-notes:empty {
+        display: block;
+    }
+
+    .dps-entry-plain {
+        grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    }
+
+    .dps-entries-pictures .dps-entry:not(.dps-entry-plain) {
+        grid-template-columns:
+            minmax(0, 17rem) minmax(0, 1fr)
+            minmax(0, 10rem);
+    }
+
+    .dps-entries-pictures .dps-entry-media {
+        order: -1;
+    }
+
+    .dps-entries-pictures .dps-entry:not(.dps-entry-plain) .dps-entry-notes {
+        order: 2;
+        text-align: end;
+    }
+
+    /* Nothing holds a date or a label: the words take that room too. */
+    .dps-entries:not(:has(.dps-entry-notes > *)) .dps-entry {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dps-entries:not(:has(.dps-entry-notes > *)) .dps-entry-notes {
+        display: none;
+    }
+
+    .dps-entries:not(:has(.dps-entry-notes > *))
+        .dps-entry:not(.dps-entry-plain) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+    }
+}
+
+@media (max-width: 47.99rem) {
+    .dps-entries-pictures .dps-entry-media {
+        order: -1;
+    }
+}
+
+/* ------------------------------------------------------- labels and a quote */
+
+.dps-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+}
+
+* + .dps-badge-row {
+    margin-block-start: 1.75rem;
+}
+
+.dps-badge {
+    border: 1px solid var(--dps-line);
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    padding: 0.35rem 0.75rem;
+}
+
+.dps-quote {
+    margin: 0;
+}
+
+.dps-quote + .dps-quote {
+    border-block-start: 1px solid var(--dps-line);
+    margin-block-start: 3rem;
+    padding-block-start: 3rem;
+}
+
+.dps-quote blockquote {
+    font-family: var(--dps-heading-font);
+    font-size: calc(
+        clamp(2.125rem, 4.4vw, 3.875rem) * var(--dps-heading-scale)
+    );
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    margin: 0;
+    max-width: 19em;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+}
+
+.dps-quote figcaption {
+    font-size: 1.1875rem;
+    margin-block-start: 1.5rem;
+}
+
+/* --------------------------------------------------------------- bar chart */
+
+:where(.dps-chart) {
+    margin: 0;
+}
+
+.dps-chart {
+    min-width: 0;
+}
+
+.dps-bars {
+    align-items: end;
+    display: flex;
+    gap: clamp(0.4rem, 1.5vw, 1.125rem);
+}
+
+.dps-bars > li {
+    flex: 1 1 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.25;
+    max-inline-size: 9rem;
+    min-width: 0;
+    text-align: center;
+}
+
+.dps-bars > li > span {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.dps-bars > li > .dps-bar {
+    block-size: clamp(14rem, 27vw, 24rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    margin-block-end: 0.625rem;
+}
+
+.dps-bar > svg {
+    flex: 0 1 auto;
+    min-block-size: 2px;
+}
+
+.dps-bar > :is(svg, svg:first-of-type) {
+    border-radius: 0;
+}
+
+.dps-bar > svg:first-of-type {
+    border-start-end-radius: 0.5rem;
+    border-start-start-radius: 0.5rem;
+}
+
+.dps-bar-first {
+    background: var(--dps-chart-first);
+}
+
+.dps-bar-second {
+    background: var(--dps-chart-second);
+}
+
+.dps-bar-number {
+    font-variant-numeric: tabular-nums;
+}
+
+.dps-chart-key {
+    display: flex;
+    flex-wrap: wrap;
+    font-weight: 700;
+    gap: 0.5rem 1.625rem;
+    overflow-wrap: anywhere;
+}
+
+.dps-chart-key > span {
+    min-width: 0;
+}
+
+.dps-bars + .dps-chart-key {
+    margin-block-start: 1.125rem;
+}
+
+.dps-chart-key > span::before {
+    background: var(--dps-chart-first);
+    block-size: 1rem;
+    border-radius: 0.25rem;
+    content: '';
+    display: inline-block;
+    inline-size: 1rem;
+    margin-inline-end: 0.5rem;
+    vertical-align: -0.1rem;
+}
+
+.dps-chart-key > .dps-chart-key-second::before {
+    background: var(--dps-chart-second);
+}
+
+/* With many bars the words under them are small, and take more than one line. */
+@media (max-width: 79.99rem) {
+    .dps-bars-many {
+        gap: 0.2rem;
+    }
+
+    .dps-bars-many > li {
+        font-size: 0.875rem;
+    }
+}
+
+/* ----------------------------------------------- the price, or a last word */
+
+.dps-cta-inner {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem 3.5rem;
+    padding-block: calc(clamp(3.5rem, 5.5vw, 4.5rem) * var(--dps-space));
+}
+
+.dps-cta .dps-time {
+    font-size: clamp(6.5rem, 11vw, 9.375rem);
+}
+
+.dps-cta .dps-time-long {
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
+    max-width: 100%;
+}
+
+/* Five or six signs, such as £1,250 or 3.40am, stay on one line on a phone. */
+@media (max-width: 29.99rem) {
+    .dps-section .dps-time-wide:not(.dps-time-long) {
+        font-size: min(22vw, 5.25rem);
+    }
+}
+
+.dps-cta-words {
+    flex: 1 1 20rem;
+    min-width: 0;
+}
+
+.dps-cta .dps-lede {
+    max-width: 40rem;
+}
+
+.dps-cta h2 + .dps-lede {
+    margin-block-start: 0.6rem;
+}
+
+.dps-cta .dps-actions {
+    margin-block-start: 0;
+}
+
+.dps-cta h2 {
+    font-size: calc(clamp(2rem, 2.9vw, 2.5rem) * var(--dps-heading-scale));
+}
+
+/* -------------------------------------------------------- email box, forms */
+
+.dps-form {
+    display: grid;
+    gap: 0.625rem;
+    max-width: 34rem;
+}
+
+.dps-form label {
+    font-weight: 700;
+}
+
+.dps-form input:not([type='hidden']) {
+    background: var(--dps-sheet);
+    border: 1px solid color-mix(in srgb, var(--dps-ink) 62%, transparent);
+    border-radius: min(var(--dps-radius), 0.75rem);
+    color: var(--dps-ink);
+    font: inherit;
+    inline-size: 100%;
+    min-block-size: 3.25rem;
+    padding: 0.5rem 1rem;
+}
+
+.dps-form input::placeholder {
+    color: var(--dps-ink-soft);
+}
+
+.dps-form .dps-button {
+    justify-self: start;
+}
+
+.dps-form-note {
+    color: var(--dps-soft);
+    font-size: 1rem;
+}
+
+body:has(.dps-shell) .theme-contact-split {
+    background: var(--dps-warm);
+    border: 0;
+    color: var(--dps-ink);
+}
+
+body:has(.dps-shell) .theme-contact-split > div {
+    max-width: var(--dps-width);
+    padding: calc(clamp(3rem, 6vw, 5rem) * var(--dps-space)) var(--dps-gutter);
+}
+
+body:has(.dps-shell) .theme-contact-split h2 {
+    font-size: calc(
+        clamp(2.125rem, 3.5vw, 3.125rem) * var(--dps-heading-scale)
+    );
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+/* The form carries its own box, name and small type; the section has said the
+   first two already. */
+body:has(.dps-shell)
+    .theme-contact-split
+    .capell-form-element
+    > :is(div, section) {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    color: var(--dps-ink);
+    padding: 0;
+}
+
+body:has(.dps-shell) .theme-contact-split .capell-form__title {
+    font-size: 1.5rem;
+}
+
+body:has(.dps-shell)
+    .theme-contact-split
+    :is(label, legend, .capell-form__title, .capell-form__description) {
+    color: var(--dps-ink);
+}
+
+body:has(.dps-shell)
+    .theme-contact-split
+    :is(p, label, legend, input, select, textarea, .capell-form__description) {
+    font-size: 1.0625rem;
+}
+
+body:has(.dps-shell) .theme-contact-split :is(input, select, textarea) {
+    background-color: var(--dps-sheet);
+    border-color: var(--foundation-border-strong);
+    color: var(--dps-ink);
+    min-block-size: 3rem;
+}
+
+body:has(.dps-shell) .theme-contact-split textarea {
+    min-block-size: 9rem;
+}
+
+body:has(.dps-shell)
+    .theme-contact-split
+    :is(button[type='submit'], .theme-form-fallback__link) {
+    align-items: center;
+    background: var(--dps-solid);
+    border-radius: min(var(--dps-radius), 1.625rem);
+    color: var(--dps-on-solid);
+    display: inline-flex;
+    font-size: 1.125rem;
+    font-weight: 700;
+    min-block-size: 3.25rem;
+    padding-inline: 1.375rem;
+    text-decoration: none;
+}
+
+body:has(.dps-shell) .theme-contact-split address {
+    font-size: 1.125rem;
+}
+
+/* ------------------------------------------------------------ written text */
+
+body:has(.dps-shell) .capell-page-content {
+    margin-block: 0;
+}
+
+body:has(.dps-shell) .capell-page-content > div,
+body:has(.dps-shell) .capell-page-content.capell-standard-page {
+    margin-inline: auto;
+    max-width: var(--dps-width);
+    padding: calc(clamp(2.75rem, 5.5vw, 5rem) * var(--dps-space))
+        var(--dps-gutter);
+}
+
+body:has(.dps-shell) .capell-page-content .capell-standard-page-content {
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    margin-inline: 0;
+    max-width: 39rem;
+    padding: 0;
+}
+
+body:has(.dps-shell)
+    .capell-standard-page-content
+    :is(h1, h2, h3, h4, p, li, dt, dd, strong) {
+    color: var(--dps-ink);
+}
+
+body:has(.dps-shell) .capell-standard-page-content > h1 {
+    font-size: calc(clamp(2.5rem, 5vw, 4.25rem) * var(--dps-heading-scale));
+    line-height: 1.04;
+    margin-block: 0 1.25rem;
+}
+
+body:has(.dps-shell) .capell-standard-page-content h2 {
+    font-size: calc(clamp(1.75rem, 2.4vw, 2.125rem) * var(--dps-heading-scale));
+    line-height: 1.1;
+    margin-block: 2.5rem 0.75rem;
+}
+
+body:has(.dps-shell) .capell-standard-page-content h3 {
+    font-size: 1.375rem;
+    line-height: 1.2;
+    margin-block: 2rem 0.5rem;
+}
+
+body:has(.dps-shell)
+    .capell-standard-page-content
+    :is(p, ul, ol, dl, table, pre, figure) {
+    margin-block: 0 1.15rem;
+}
+
+body:has(.dps-shell) .capell-standard-page-content > :first-child {
+    margin-block-start: 0;
+}
+
+body:has(.dps-shell) .capell-standard-page-content a {
+    color: var(--dps-ink-mark);
+    text-underline-offset: 0.2em;
+}
+
+body:has(.dps-shell) .capell-standard-page-content img {
+    block-size: auto;
+    border-radius: var(--dps-radius);
+    max-inline-size: 100%;
+}
+
+/*
+ * The page's own picture opens the text, wider than the column of words. `100cqi` is the width of the page's own
+ * article: a layout with side space makes that narrower than the window.
+ */
+body:has(.dps-shell)
+    .capell-standard-page-content
+    > img.object-cover:first-child {
+    float: none;
+    inline-size: min(48rem, 100vw - var(--dps-gutter) * 2, 100cqi);
+    margin: 0 0 clamp(1.75rem, 3vw, 2.75rem);
+    max-inline-size: none;
+}
+
+/* ------------------------------------------------------------------ header */
+
+.dps-navbar {
+    background: var(--dps-paper);
+    color: var(--dps-text);
+    position: relative;
+    z-index: 5;
+}
+
+.dps-navbar-inner {
+    align-items: center;
+    display: flex;
+    gap: 0.875rem clamp(1rem, 2.2vw, 1.875rem);
+    margin-inline: auto;
+    max-width: var(--dps-width);
+    min-block-size: 4.25rem;
+    padding: 0.5rem var(--dps-gutter);
+}
+
+.dps-navbar a:not(.dps-button) {
+    align-items: center;
+    color: var(--dps-text);
+    display: inline-flex;
+    font-weight: 700;
+    min-block-size: 2.75rem;
+    text-decoration: none;
+}
+
+.dps-navbar a:not(.dps-button):hover,
+.dps-navbar a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+}
+
+.dps-navbar-brand {
+    margin-inline-end: auto;
+    min-width: 0;
+}
+
+.dps-navbar-wordmark {
+    font-family: var(--dps-heading-font);
+    font-size: clamp(1.5rem, 2.1vw, 1.8125rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+.dps-navbar-links {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(1rem, 2.2vw, 1.875rem);
+}
+
+/* Two rings, so that one of them shows on any header. */
+.dps-shell .dps-navbar-links a:focus-visible {
+    box-shadow:
+        0 0 0 3px var(--dps-paper),
+        0 0 0 6px var(--dps-text);
+    outline-color: transparent;
+}
+
+.dps-navbar-actions {
+    align-items: center;
+    display: flex;
+    gap: clamp(1rem, 2.2vw, 1.875rem);
+}
+
+@media (min-width: 64rem) {
+    .dps-navbar-inner {
+        min-block-size: 5.5rem;
+    }
+}
+
+@media (max-width: 47.99rem) {
+    .dps-navbar-inner {
+        gap: 0.75rem;
+    }
+
+    .dps-navbar .dps-button {
+        font-size: 1rem;
+        line-height: 1.1;
+        min-block-size: 2.75rem;
+        padding: 0.25rem 0.75rem;
+    }
+}
+
+/* The name, the main button and the menu stay on one line on a small phone. */
+@media (max-width: 24rem) {
+    .dps-navbar-wordmark {
+        font-size: 1.3125rem;
+    }
+
+    .dps-navbar .capell-mobile-nav__toggle {
+        padding-inline: 0.75rem;
+    }
+}
+
+/* ------------------------------------------------------------------ footer */
+
+.dps-footer {
+    background: var(--dps-paper);
+    color: var(--dps-text);
+}
+
+.dps-footer .dps-section-inner {
+    padding-block: clamp(3rem, 5vw, 4rem) 1.875rem;
+}
+
+.dps-footer-grid {
+    display: grid;
+    gap: 2.25rem 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+}
+
+.dps-footer-grid > * {
+    min-width: 0;
+}
+
+.dps-footer-brand {
+    grid-column: 1 / -1;
+}
+
+.dps-footer-wordmark {
+    font-family: var(--dps-heading-font);
+    font-size: 2.125rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-block-end: 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.dps-footer-heading {
+    font-size: 1.125rem;
+    margin-block-end: 0.25rem;
+}
+
+.dps-footer-heading:empty {
+    display: none;
+}
+
+body:has(.dps-shell) .dps-footer-heading {
+    font-family: inherit;
+    letter-spacing: 0;
+}
+
+.dps-footer-links {
+    overflow-wrap: anywhere;
+}
+
+.dps-footer-links a {
+    align-items: center;
+    color: var(--dps-text);
+    display: inline-flex;
+    min-block-size: 2.75rem;
+    line-height: 1.3;
+    min-inline-size: 2.75rem;
+    padding-block: 0.375rem;
+    text-decoration: none;
+}
+
+.dps-footer-brand .dps-footer-links a,
+.dps-footer-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+.dps-footer-base {
+    align-items: center;
+    border-block-start: 1px solid var(--dps-line);
+    color: var(--dps-soft);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 1.0625rem;
+    gap: 0.25rem 1.625rem;
+    margin-block-start: 2.5rem;
+    padding-block-start: 1rem;
+}
+
+.dps-footer-base .dps-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.625rem;
+}
+
+@media (min-width: 60rem) {
+    .dps-footer-grid:has(> .dps-footer-brand):has(> section) {
+        grid-template-columns: minmax(0, 1.4fr) repeat(
+                auto-fit,
+                minmax(9.5rem, 1fr)
+            );
+    }
+
+    .dps-footer-brand:not(:only-child) {
+        grid-column: auto;
+    }
+}
+
+/* ------------------------------------------- choices of the look as a whole */
+
+/* The owner's settings arrive as custom properties; the shell and the page are
+   the containers that these ask. */
+@container dps-tokens style(--theme-spacing: compact) {
+    .dps-section,
+    .capell-page-content,
+    .theme-contact-split {
+        --dps-space: 0.72;
+    }
+}
+
+@container dps-tokens style(--theme-spacing: airy) {
+    .dps-section,
+    .capell-page-content,
+    .theme-contact-split {
+        --dps-space: 1.2;
+    }
+}
+
+/* `editorial` keeps a narrow column of words beside a wide part, `structured` gives both the same width. */
+@container dps-tokens style(--theme-layout-presentation: editorial) {
+    .dps-beside {
+        --dps-columns: minmax(0, 24.375rem) minmax(0, 1fr);
+    }
+}
+
+@container dps-tokens style(--theme-layout-presentation: structured) {
+    .dps-beside {
+        --dps-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container dps-tokens style(--theme-layout-presentation: full-bleed) {
+    .dps-section,
+    .dps-navbar,
+    .dps-footer,
+    .capell-page-content,
+    .theme-contact-split {
+        --dps-width: 110rem;
+    }
+}
+
+@container dps-tokens style(--theme-heading-scale: compact) {
+    .dps-section,
+    .capell-page-content,
+    .theme-contact-split {
+        --dps-heading-scale: 0.86;
+    }
+}
+
+@container dps-tokens style(--theme-heading-scale: expressive) {
+    .dps-section,
+    .capell-page-content,
+    .theme-contact-split {
+        --dps-heading-scale: 1.1;
+    }
+}
+
+@container dps-tokens style(--theme-card-style: bordered) {
+    .dps-card,
+    .dps-timetable {
+        border: 1px solid var(--dps-line);
+    }
+}
+
+@container dps-tokens style(--theme-card-style: hairline) {
+    .dps-card,
+    .dps-timetable {
+        background: none;
+        border: 1px solid var(--dps-line);
+    }
+}
+
+@container dps-tokens style(--theme-card-density: comfortable) {
+    .dps-card {
+        padding: clamp(1.125rem, 1.8vw, 1.5rem);
+    }
+
+    .dps-panel-row {
+        padding-block: 0.575rem;
+    }
+}
+
+@container dps-tokens style(--theme-card-density: compact) {
+    .dps-card {
+        padding: 1rem;
+    }
+
+    .dps-panel-row {
+        padding-block: 0.45rem;
+    }
+}
+
+@container dps-tokens style(--theme-overlay-treatment: none) {
+    .dps-section {
+        --dps-scrim: 0;
+    }
+}
+
+@container dps-tokens style(--theme-overlay-treatment: strong) {
+    .dps-section {
+        --dps-scrim: 2.6;
+    }
+}
+
+/* How the product is framed: as a tablet (the usual look), a thin line, or not
+   at all. */
+@container dps-tokens style(--theme-window-chrome: frame) {
+    .dps-window > :is(.dps-panel, .dps-window-media) {
+        border-color: var(--dps-line);
+        border-radius: var(--dps-radius);
+        border-width: 1px;
+    }
+}
+
+@container dps-tokens style(--theme-window-chrome: none) {
+    .dps-window > :is(.dps-panel, .dps-window-media) {
+        border: 0;
+        border-radius: var(--dps-radius);
+        box-shadow: none;
+    }
+}
+
+/* --------------------------------------------- paper, contrast and forced colours */
+
+@media print {
+    body:has(.dps-shell),
+    body:has(.dps-shell) .dps-section,
+    body:has(.dps-shell) .dps-section * {
+        background: transparent !important;
+        box-shadow: none !important;
+        color: #111318 !important;
+    }
+
+    .dps-navbar,
+    .dps-section .dps-actions,
+    .dps-footer,
+    .dps-hero-photograph,
+    .dps-tone-photograph::after {
+        display: none !important;
+    }
+
+    .dps-section .dps-section-inner {
+        padding: 1rem 0 !important;
+    }
+
+    .dps-section .dps-bar > svg {
+        background: #555555 !important;
+        print-color-adjust: exact;
+    }
+
+    .dps-section .dps-bar > .dps-bar-second {
+        background: #bbbbbb !important;
+    }
+
+    :is(.dps-card, .dps-panel, .dps-entry, .dps-quote, .dps-chart) {
+        break-inside: avoid;
+    }
+}
+
+@media (forced-colors: active) {
+    .dps-card,
+    .dps-panel,
+    .dps-timetable,
+    .dps-button {
+        border: 1px solid;
+    }
+
+    .dps-panel-mark,
+    .dps-bar > svg,
+    .dps-timetable-bar,
+    .dps-chart-key > span::before {
+        forced-color-adjust: none;
+    }
+}
+
+@media (prefers-contrast: more) {
+    body:has(.dps-shell) .dps-section,
+    .dps-footer {
+        --dps-line: currentColor;
+        --dps-soft: var(--dps-text);
+    }
+}
+
+/* View Transitions (Wave 6.5): opt every same-origin navigation into a smooth
+   cross-document transition where supported; a static fallback everywhere else.
+   Reduced-motion users still navigate — just without the animation. */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+/* Shared mobile disclosure navigation. */
+.capell-mobile-nav {
+    display: none;
+    margin-inline-start: auto;
+    position: relative;
+}
+
+.dps-navbar-actions + .capell-mobile-nav {
+    margin-inline-start: 0;
+}
+
+.capell-mobile-nav__toggle {
+    align-items: center;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 1rem;
+    font-weight: 700;
+    justify-content: center;
+    line-height: 1;
+    list-style: none;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+}
+
+.capell-mobile-nav__toggle::-webkit-details-marker {
+    display: none;
+}
+
+.capell-mobile-nav__panel {
+    background: var(--dps-deep, Canvas);
+    border: 1px solid currentColor;
+    border-radius: 0.75rem;
+    box-shadow: 0 1.25rem 3rem color-mix(in srgb, #000000 18%, transparent);
+    color: var(--dps-on-deep, CanvasText);
+    display: grid;
+    gap: 0.35rem;
+    inset-inline-end: 0;
+    margin-block-start: 0.75rem;
+    min-inline-size: min(18rem, calc(100vw - 2rem));
+    padding: 0.65rem;
+    position: absolute;
+    z-index: 50;
+}
+
+.capell-mobile-nav__panel a {
+    align-items: center;
+    border-radius: 0.5rem;
+    display: flex;
+    min-height: 2.75rem;
+    padding: 0.7rem 0.85rem;
+    text-decoration: none;
+}
+
+.capell-mobile-nav__cta {
+    border: 1px solid currentColor;
+    font-weight: 700;
+}
+
+@media (max-width: 1023px) {
+    .capell-desktop-nav,
+    .capell-desktop-nav-action {
+        display: none !important;
+    }
+
+    .dps-navbar .capell-mobile-nav {
+        display: block;
+    }
+}
+
+/* Foundation gives an error page a narrow column. A section of this theme takes
+   the whole width there too. */
+body:has(.dps-shell) .capell-error-page:has(.dps-section) {
+    max-inline-size: none;
+    padding: 0;
+}
+
+/* Suggestions on an error page, in this theme's colours. */
+body:has(.dps-shell) .capell-error-recovery {
+    --capell-recovery-fg: var(--dps-ink);
+    --capell-recovery-heading: var(--dps-ink);
+    --capell-recovery-link: var(--dps-ink-mark);
+    --capell-recovery-heading-font: var(--dps-heading-font);
+}

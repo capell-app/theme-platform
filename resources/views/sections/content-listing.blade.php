@@ -1,65 +1,21 @@
 @php
-    use Capell\Core\Support\Security\PublicUrlSanitizer;
+    use Capell\ThemePlatform\Enums\SectionTone;
+    use Capell\ThemePlatform\Support\SectionContent;
 
-    $items = data_get($section, 'items', data_get($section, 'posts', []));
+    $entries = SectionContent::entries($section, 'items', 'posts');
 @endphp
 
-<section
-    id="content-listing"
-    class="dps-section"
+<x-capell-theme-platform::band
+    :$section
+    name="content-listing"
+    :tone="SectionTone::Day"
 >
-    <div class="dps-section-inner">
-        @if (filled(data_get($section, 'kicker')))
-            <p class="dps-kicker">{{ data_get($section, 'kicker') }}</p>
-        @endif
-        @if (filled(data_get($section, 'heading')))
-            <h2>{{ data_get($section, 'heading') }}</h2>
-        @endif
-        @if (filled(data_get($section, 'summary')))
-            <p class="dps-lede">{{ data_get($section, 'summary') }}</p>
-        @endif
-
-        @if (is_iterable($items) && collect($items)->isNotEmpty())
-            <div class="dps-grid dps-grid-2 dps-section-body">
-                @foreach ($items as $item)
-                    @php
-                        $itemUrl = PublicUrlSanitizer::sanitize(data_get($item, 'url', data_get($item, 'href')));
-                        $itemImage = PublicUrlSanitizer::sanitize(data_get($item, 'image', data_get($item, 'imageUrl')));
-                        $itemAlt = data_get($item, 'imageAlt', data_get($item, 'title', ''));
-                    @endphp
-
-                    <article class="dps-card dps-listing-card">
-                        @if (filled($itemImage))
-                            <x-capell::image-source
-                                :image="$itemImage"
-                                alt="{{ $itemAlt }}"
-                                loading="lazy"
-                                decoding="async"
-                                class="dps-listing-media"
-                            />
-                        @endif
-
-                        <div class="dps-listing-body">
-                            <p class="dps-meta">{{ data_get($item, 'category', data_get($item, 'meta', '')) }}</p>
-                            <h3>
-                                @if (filled($itemUrl))
-                                    <a
-                                        class="dps-title-link"
-                                        href="{{ $itemUrl }}"
-                                    >
-                                        {{ data_get($item, 'title', data_get($item, 'name', '')) }}
-                                    </a>
-                                @else
-                                    {{ data_get($item, 'title', data_get($item, 'name', '')) }}
-                                @endif
-                            </h3>
-                            <p>{{ data_get($item, 'summary', data_get($item, 'description', '')) }}</p>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
-        @else
-            <p class="dps-lede">{{ __('capell-theme-platform::sections.listing.empty') }}</p>
-        @endif
-    </div>
-</section>
+    @if ($entries !== [])
+        <x-capell-theme-platform::entries
+            :$entries
+            pictures-first
+        />
+    @else
+        <p class="dps-lede">{{ __('capell-theme-platform::sections.listing.empty') }}</p>
+    @endif
+</x-capell-theme-platform::band>

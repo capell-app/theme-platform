@@ -7,7 +7,7 @@
     "capellApiVersion": "^1.0",
     "version": "1.0.0",
     "launchStatus": "preview",
-    "description": "Theme for software product sites, with a framed product window and blocks for workflow steps, a changelog, security and a roadmap.",
+    "description": "Theme for software product sites, told as one working day, with photographs, a product screen, a small bar chart and one price.",
     "product": {
         "group": "Capell Themes",
         "tier": "free",
@@ -22,7 +22,7 @@
             "capell-app/frontend",
             "capell-app/layout-builder"
         ],
-        "supports": ["capell-app/newsletter"],
+        "supports": ["capell-app/form-builder", "capell-app/newsletter"],
         "conflicts": []
     },
     "providers": {
@@ -149,48 +149,48 @@
         "privateDocsRequested": false
     },
     "marketplace": {
-        "summary": "Three looks for a software company's home page, two dark and one light called Daylight, each with the product in a framed window.",
-        "description": "Software companies selling to teams get a home page with a framed product window, plus blocks for workflow steps, automation, a changelog, security and a roadmap. The looks are Platform in periwinkle blue and Ember in burnt orange, both dark, and Daylight, which is light with ink text on a pale blue-white page. Blocks are placed in Layout Builder, and the newsletter block needs the Newsletter package.",
-        "problem": "Our product site looks like a brochure and I want it to feel like the software our customers use all day.",
-        "outcome": "Your home page shows the product in a framed window, with the roadmap and changelog you write underneath.",
+        "summary": "A software company's home page told as one working day, from a night photograph to daylight, in three looks, one of them light.",
+        "description": "Software companies get a home page that follows their customers through a working day. It opens on a photograph with a screen of the product, goes on with a timetable and a customer's words, and ends on one price. You choose a background for each section, from night to daylight. The looks are Platform in night plum and lamp yellow, Ember in burnt orange, and Daylight, which is light. Sections are placed in Layout Builder, and the newsletter section needs the Newsletter package.",
+        "problem": "Our product site lists features, and nobody can tell from it when in the day our software helps them.",
+        "outcome": "Your home page shows your customer's day with your product in it, and ends on one price and one button.",
         "faq": [
             {
-                "question": "Does the theme write the changelog and roadmap entries?",
-                "answer": "No. You type every heading and entry yourself, including the label beside each changelog entry and the roadmap columns such as Now, Next and Later. Nothing fills them in from your product."
+                "question": "Do I have to write times beside my sections?",
+                "answer": "No. The time is one field of a section. Leave it empty and the section stands on its own, with its heading and its background."
             },
             {
-                "question": "What goes in the framed window on the home page?",
-                "answer": "A picture you add, or a small table of integrations with a status for each that you type in. The window is a frame for your content and does not show a live view of your product."
+                "question": "Does the product screen show live data?",
+                "answer": "No. You type its heading, its rows and the note under them, and it is printed as text. A picture of your product can stand there instead."
             },
             {
                 "question": "Is there a light version?",
-                "answer": "Yes. Daylight is the light look, with dark text on a pale blue-white page. Platform, the default, and Ember are both dark."
+                "answer": "Yes. Daylight is the light look, with dark text on a pale blue-white page. In all three looks you choose for each section whether it stands on night or on daylight."
             },
             {
-                "question": "Does the newsletter block work on its own?",
-                "answer": "No. It needs the Newsletter package, and it prints the label Product updates."
+                "question": "Does the newsletter section work on its own?",
+                "answer": "No. It needs the Newsletter package."
             }
         ],
         "screenshots": [
             {
                 "path": "docs/screenshots/platform-homepage.webp",
-                "alt": "A dark product home page with a framed window beside a headline, workflow steps, automation cards, a roadmap and security",
-                "caption": "The whole product story on one dark page, from the headline to a demo request."
+                "alt": "A dark product home page with a bakery photograph and the product on a tablet, then a timetable, a bar chart and one price",
+                "caption": "The page follows one working day, from before dawn to closing time."
             },
             {
                 "path": "docs/screenshots/platform-landing.webp",
-                "alt": "A dark page about following one release workflow, with a framed photo, three numbered cards, automation cards and a roadmap",
-                "caption": "A guided scenario that walks through the same blocks with release wording."
+                "alt": "A customer story on dark blue with a photograph of dough, short chapters and a brown band with a price of £38",
+                "caption": "A customer story reads as an article and ends on the price."
             },
             {
                 "path": "docs/screenshots/platform-listing.webp",
-                "alt": "A dark workflow library page with a framed laptop photo, four numbered rows and a grid of four cards, one reading Welcome",
-                "caption": "Visitors browse featured workflows and the cards that follow."
+                "alt": "A page of customer stories, each with a photograph, a title, a short summary and its date",
+                "caption": "Visitors browse the stories and open the one that is like their own day."
             },
             {
                 "path": "docs/screenshots/platform-search.webp",
-                "alt": "A dark page headed No workflows match that filter with an empty framed window, four numbered workflow rows and a demo button",
-                "caption": "What visitors see when a filter finds nothing, with popular workflows to start from."
+                "alt": "A page headed No story has those words with a button to every story and the three newest stories below",
+                "caption": "A search that finds nothing still offers the newest stories."
             }
         ],
         "categories": ["frontend", "themes"]
@@ -202,6 +202,11 @@
             {
                 "type": "content-widget",
                 "key": "renderable:layout-widget:capell.widget.platform.agents-automation",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.platform.bar-chart",
                 "providerBucket": "runtime"
             },
             {

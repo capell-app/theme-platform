@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Capell\Tests\Support\UnfilledThemeSections;
 use Dom\HTMLDocument;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
 
 /*
@@ -57,17 +58,17 @@ it('keeps flat primary and secondary hero actions, but only with a URL', functio
         ->and($buttons->item(0)?->getAttribute('href'))->toBe('/start');
 });
 
-it('omits the hero kicker, summary, actions and window caption the owner did not supply', function (): void {
+it('omits the hero kicker, summary, actions and caption the owner did not supply', function (): void {
     $document = HTMLDocument::createFromString(platformSectionHtml('hero', ['heading' => 'Owner headline']), LIBXML_NOERROR);
 
     expect($document->querySelector('h1')?->textContent)->toBe('Owner headline')
         ->and($document->querySelector('.dps-kicker'))->toBeNull()
         ->and($document->querySelector('.dps-lede'))->toBeNull()
         ->and($document->querySelector('.dps-actions'))->toBeNull()
-        ->and($document->querySelector('.dps-window-caption'))->toBeNull();
+        ->and($document->querySelector('.dps-caption'))->toBeNull();
 });
 
-it('renders the hero as an interface fragment with its finding and a fixed set of status tones', function (): void {
+it('draws the stored screen of the product with its finding and a fixed set of states', function (): void {
     $document = HTMLDocument::createFromString(platformSectionHtml('hero', [
         'heading' => 'Owner headline',
         'mediaUrl' => '/storage/hero.jpg',
@@ -83,23 +84,23 @@ it('renders the hero as an interface fragment with its finding and a fixed set o
         ],
     ]), LIBXML_NOERROR);
 
-    expect($document->querySelector('.dps-fragment-finding')?->textContent)->toContain('One integration needs attention.')
-        ->and($document->querySelectorAll('.dps-fragment-table tbody tr'))->toHaveCount(3)
-        ->and($document->querySelector('.dps-fragment-status--warn'))->not->toBeNull()
-        ->and($document->querySelectorAll('.dps-fragment-status--ok'))->toHaveCount(2)
-        ->and($document->querySelector('.dps-fragment-table script'))->toBeNull()
-        ->and($document->querySelector('.dps-window-media'))->toBeNull()
-        ->and($document->querySelector('.dps-fragment-table caption, .dps-fragment-table thead th[scope=col]'))->not->toBeNull();
+    expect($document->querySelector('.dps-panel-finding')?->textContent)->toContain('One integration needs attention.')
+        ->and($document->querySelectorAll('.dps-panel-row'))->toHaveCount(3)
+        ->and($document->querySelectorAll('.dps-panel-row-warn'))->toHaveCount(1)
+        ->and($document->querySelectorAll('.dps-panel-row-plain'))->toHaveCount(1)
+        ->and($document->querySelector('.dps-panel script'))->toBeNull()
+        // The owner's picture stays beside the screen.
+        ->and($document->querySelector('.dps-window-media'))->not->toBeNull();
 });
 
-it('falls back to the supplied image when the hero has no fragment rows', function (): void {
+it('draws the picture alone when the screen of the product is empty', function (): void {
     $document = HTMLDocument::createFromString(platformSectionHtml('hero', [
         'heading' => 'Owner headline',
         'mediaUrl' => '/storage/hero.jpg',
-        'fragment' => ['finding' => 'Orphan finding', 'rows' => []],
+        'fragment' => ['title' => '', 'finding' => '', 'rows' => []],
     ]), LIBXML_NOERROR);
 
-    expect($document->querySelector('.dps-fragment'))->toBeNull()
+    expect($document->querySelector('.dps-panel'))->toBeNull()
         ->and($document->querySelector('.dps-window-media'))->not->toBeNull();
 });
 
@@ -112,6 +113,33 @@ it('keeps a roadmap and cta without a safe URL from rendering dead buttons', fun
     'roadmap' => ['planning-roadmap', ['heading' => 'Owner roadmap', 'items' => [['title' => 'Now', 'summary' => 'Owner lane']]]],
     'cta' => ['cta', ['heading' => 'Owner call to action', 'label' => 'Talk to us']],
 ]);
+
+it('puts no label of its own above the owner section', function (string $view, array $section): void {
+    $unlabelled = HTMLDocument::createFromString(platformSectionHtml($view, $section), LIBXML_NOERROR);
+    $labelled = HTMLDocument::createFromString(platformSectionHtml($view, [...$section, 'kicker' => 'Owner label']), LIBXML_NOERROR);
+
+    expect($unlabelled->querySelector('section'))->not->toBeNull()
+        ->and($unlabelled->querySelector('.dps-kicker'))->toBeNull()
+        ->and($labelled->querySelector('.dps-kicker')?->textContent)->toContain('Owner label');
+})->with([
+    'system-hero' => ['system-hero', ['items' => [['title' => 'Owner item']]]],
+    'workflow-rails' => ['workflow-rails', ['items' => [['title' => 'Owner item']]]],
+    'agents-automation' => ['agents-automation', ['items' => [['title' => 'Owner item']]]],
+    'planning-roadmap' => ['planning-roadmap', ['items' => [['title' => 'Owner item']]]],
+    'changelog-integrations' => ['changelog-integrations', ['items' => [['title' => 'Owner item']]]],
+    'security-proof' => ['security-proof', ['items' => [['title' => 'Owner item']]]],
+    'proof' => ['proof', ['items' => [['title' => 'Owner item']]]],
+    'newsletter' => ['newsletter', []],
+    'cta' => ['cta', ['heading' => 'Owner call to action']],
+]);
+
+it('labels the roadmap button and the evidence list only in the owner words', function (): void {
+    $roadmap = HTMLDocument::createFromString(platformSectionHtml('planning-roadmap', ['items' => [['title' => 'Now']], 'url' => '/plans']), LIBXML_NOERROR);
+    $evidence = HTMLDocument::createFromString(platformSectionHtml('security-proof', ['items' => [['title' => 'Control']], 'badges' => ['Owner badge']]), LIBXML_NOERROR);
+
+    expect($roadmap->querySelectorAll('a'))->toHaveCount(0)
+        ->and($evidence->querySelector('.dps-badge-row')?->hasAttribute('aria-label'))->toBeFalse();
+});
 
 it('prints no invented automation notes on owner items', function (): void {
     $document = HTMLDocument::createFromString(platformSectionHtml('agents-automation', [
@@ -129,7 +157,7 @@ it('prints no invented review badges on owner security items', function (): void
     ]), LIBXML_NOERROR);
 
     expect($document->querySelector('.dps-badge-row'))->toBeNull()
-        ->and($document->querySelectorAll('.dps-card'))->toHaveCount(1);
+        ->and($document->querySelectorAll('.dps-rows-row'))->toHaveCount(1);
 });
 
 it('renders navigation without invented links, brand or demo-page targets', function (): void {
@@ -187,6 +215,9 @@ it('renders the footer base note the owner supplies', function (): void {
 });
 
 it('renders the newsletter form without an invented summary or sending promise', function (): void {
+    Route::has('capell-newsletter.subscribe') || Route::post('/newsletter/subscribe', static fn (): string => 'subscribed')->name('capell-newsletter.subscribe');
+    Route::getRoutes()->refreshNameLookups();
+
     $document = HTMLDocument::createFromString(platformSectionHtml('newsletter', []), LIBXML_NOERROR);
 
     expect($document->querySelector('input[type="email"]'))->not->toBeNull()
@@ -197,6 +228,7 @@ it('renders the newsletter form without an invented summary or sending promise',
 $unfilled = UnfilledThemeSections::for(dirname(__DIR__, 2));
 $sectionsWithoutMarkup = [
     'agents-automation',
+    'bar-chart',
     'changelog-integrations',
     'cta',
     'footer',

@@ -2,11 +2,11 @@
     "shell": "dps-shell",
     "presets": {
         "platform": {
-            "primary": "#6478ed",
-            "accent": "#8b9cff",
-            "neutral": "#c8cedf",
-            "surface": "#090a10",
-            "foreground": "#f4f6ff"
+            "primary": "#e58aa0",
+            "accent": "#ffb54a",
+            "neutral": "#d6ecfa",
+            "surface": "#1c1a38",
+            "foreground": "#fffaf2"
         },
         "ember": {
             "primary": "#d96f3d",
@@ -25,58 +25,280 @@
     },
     "pairs": [
         {
-            "use": "Headings and body copy",
+            "use": "Text on the usual background",
+            "text": "--dps-text",
+            "surface": "--dps-paper",
+            "minimum": 4.5
+        },
+        {
+            "use": "Supporting text on the usual background",
+            "text": "--dps-soft",
+            "surface": "--dps-paper",
+            "minimum": 4.5
+        },
+        {
+            "use": "Small line above a heading",
+            "text": "--dps-mark",
+            "surface": "--dps-paper",
+            "minimum": 4.5
+        },
+        {
+            "use": "Text on a card",
+            "text": "--dps-text",
+            "surface": "--dps-card",
+            "minimum": 4.5
+        },
+        {
+            "use": "Main button",
+            "text": "--dps-on-action",
+            "surface": "--dps-action",
+            "minimum": 4.5
+        },
+        {
+            "use": "Text at night",
+            "text": "--dps-on-night",
+            "surface": "--dps-night",
+            "minimum": 4.5
+        },
+        {
+            "use": "Small line at night",
+            "text": "--dps-night-mark",
+            "surface": "--dps-night",
+            "minimum": 4.5
+        },
+        {
+            "use": "Text on deep night",
+            "text": "--dps-on-deep",
+            "surface": "--dps-deep",
+            "minimum": 4.5
+        },
+        {
+            "use": "Small line on deep night",
+            "text": "--dps-deep-mark",
+            "surface": "--dps-deep",
+            "minimum": 4.5
+        },
+        {
+            "use": "Text on dusk",
+            "text": "--dps-on-deep",
+            "surface": "--dps-plum",
+            "minimum": 4.5
+        },
+        {
+            "use": "Small line on dusk",
+            "text": "--dps-deep-mark",
+            "surface": "--dps-plum",
+            "minimum": 4.5
+        },
+        {
+            "use": "Text on rose",
+            "text": "--dps-on-deep",
+            "surface": "--dps-rose",
+            "minimum": 4.5
+        },
+        {
+            "use": "Small line on rose",
+            "text": "--dps-deep-mark",
+            "surface": "--dps-rose",
+            "minimum": 4.5
+        },
+        {
+            "use": "Text on a card on rose",
+            "text": "--dps-on-deep",
+            "surface": "--dps-rose-card",
+            "minimum": 4.5
+        },
+        {
+            "use": "Text on the sunrise",
             "text": "--dps-ink",
-            "surface": "--dps-paper",
+            "surface": "--dps-dawn",
             "minimum": 4.5
         },
         {
-            "use": "Supporting copy",
-            "text": "--dps-muted",
-            "surface": "--dps-paper",
+            "use": "Supporting text on the sunrise",
+            "text": "--dps-ink-soft",
+            "surface": "--dps-dawn",
             "minimum": 4.5
         },
         {
-            "use": "Supporting copy on a panel",
-            "text": "--dps-muted",
-            "surface": "--dps-panel",
+            "use": "Text on a warm morning",
+            "text": "--dps-ink",
+            "surface": "--dps-warm",
             "minimum": 4.5
         },
         {
-            "use": "Captions and metadata",
-            "text": "--dps-faint",
-            "surface": "--dps-paper",
+            "use": "Supporting text on a warm morning",
+            "text": "--dps-ink-soft",
+            "surface": "--dps-warm",
             "minimum": 4.5
         },
         {
-            "use": "Section labels and links",
-            "text": "--dps-accent",
-            "surface": "--dps-paper",
+            "use": "Text on the pale blue day",
+            "text": "--dps-ink",
+            "surface": "--dps-noon",
             "minimum": 4.5
         },
         {
-            "use": "Positive status",
-            "text": "--dps-positive",
-            "surface": "--dps-paper",
+            "use": "Supporting text on the pale blue day",
+            "text": "--dps-ink-soft",
+            "surface": "--dps-noon",
             "minimum": 4.5
         },
         {
-            "use": "Warning status",
-            "text": "--dps-warning",
-            "surface": "--dps-paper",
+            "use": "Text on the lamp",
+            "text": "--dps-ink",
+            "surface": "--dps-lamp",
             "minimum": 4.5
         },
         {
-            "use": "Primary button label",
-            "text": "--dps-paper",
-            "surface": "--dps-ink",
+            "use": "Supporting text on the lamp",
+            "text": "--dps-ink-soft",
+            "surface": "--dps-lamp",
             "minimum": 4.5
+        },
+        {
+            "use": "Text on a screen of the product",
+            "text": "--dps-ink",
+            "surface": "--dps-sheet",
+            "minimum": 4.5
+        },
+        {
+            "use": "Supporting text on a screen of the product",
+            "text": "--dps-ink-soft",
+            "surface": "--dps-sheet",
+            "minimum": 4.5
+        },
+        {
+            "use": "Links and small lines on a warm morning",
+            "text": "--dps-ink-mark",
+            "surface": "--dps-warm",
+            "minimum": 4.5
+        },
+        {
+            "use": "Links and small lines on the pale blue day",
+            "text": "--dps-ink-mark",
+            "surface": "--dps-noon",
+            "minimum": 4.5
+        },
+        {
+            "use": "Main button on dark",
+            "text": "--dps-on-amber",
+            "surface": "--dps-amber",
+            "minimum": 4.5
+        },
+        {
+            "use": "Main button on light",
+            "text": "--dps-on-solid",
+            "surface": "--dps-solid",
+            "minimum": 4.5
+        },
+        {
+            "use": "A value that runs low",
+            "text": "--dps-sheet-poor",
+            "surface": "--dps-sheet",
+            "minimum": 4.5
+        },
+        {
+            "use": "Mark: good",
+            "text": "--dps-sheet-good",
+            "surface": "--dps-sheet",
+            "minimum": 3
+        },
+        {
+            "use": "Mark: fair",
+            "text": "--dps-sheet-fair",
+            "surface": "--dps-sheet",
+            "minimum": 3
+        },
+        {
+            "use": "Mark: poor",
+            "text": "--dps-sheet-poor",
+            "surface": "--dps-sheet",
+            "minimum": 3
+        },
+        {
+            "use": "Bar, first part",
+            "text": "--dps-chart-first",
+            "surface": "--dps-warm",
+            "minimum": 3
+        },
+        {
+            "use": "Bar, first part",
+            "text": "--dps-chart-first",
+            "surface": "--dps-noon",
+            "minimum": 3
+        },
+        {
+            "use": "Bar, second part",
+            "text": "--dps-chart-second",
+            "surface": "--dps-warm",
+            "minimum": 3
+        },
+        {
+            "use": "Bar, second part",
+            "text": "--dps-chart-second",
+            "surface": "--dps-noon",
+            "minimum": 3
+        },
+        {
+            "use": "Bar at night, first part",
+            "text": "--dps-on-night",
+            "surface": "--dps-night",
+            "minimum": 3
+        },
+        {
+            "use": "Bar at night, second part",
+            "text": "--dps-night-mark",
+            "surface": "--dps-night",
+            "minimum": 3
+        },
+        {
+            "use": "Bar at dusk, first part",
+            "text": "--dps-on-deep",
+            "surface": "--dps-deep",
+            "minimum": 3
+        },
+        {
+            "use": "Bar at dusk and on a photograph, second part",
+            "text": "--dps-chart-light",
+            "surface": "--dps-deep",
+            "minimum": 3
+        },
+        {
+            "use": "Bar at dusk, second part",
+            "text": "--dps-chart-light",
+            "surface": "--dps-plum",
+            "minimum": 3
+        },
+        {
+            "use": "Bar on rose, first part",
+            "text": "--dps-on-deep",
+            "surface": "--dps-rose",
+            "minimum": 3
+        },
+        {
+            "use": "Bar on rose, second part",
+            "text": "--dps-chart-light",
+            "surface": "--dps-rose",
+            "minimum": 3
+        },
+        {
+            "use": "Bar of the timetable on rose",
+            "text": "--dps-chart-light",
+            "surface": "--dps-rose-card",
+            "minimum": 3
+        },
+        {
+            "use": "Bar on the lamp, first part",
+            "text": "--dps-chart-first",
+            "surface": "--dps-lamp",
+            "minimum": 3
+        },
+        {
+            "use": "Bar on the lamp, second part",
+            "text": "--dps-ink-mark",
+            "surface": "--dps-lamp",
+            "minimum": 3
         }
-    ],
-    "notText": {
-        "--theme-foreground": "Same value as the ink token",
-        "--dps-accent-line": "Decorative rule",
-        "--dps-field": "Field background",
-        "--dps-line": "Hairline rule"
-    }
+    ]
 }

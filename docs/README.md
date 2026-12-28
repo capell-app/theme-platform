@@ -1,6 +1,6 @@
 # Theme Platform Docs
 
-A dark Capell theme for product-led SaaS, workflow platforms, technical operations tools, AI-assisted work products, planning systems, and security-conscious teams.
+A Capell theme for software products that are used through the working day, such as planning, ordering and workflow tools.
 
 Start at the [package README](../README.md) when deciding whether to install this package. Use the docs below for setup, extension, debugging, and verification details.
 

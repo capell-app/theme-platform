@@ -6,7 +6,6 @@ use Capell\Core\Enums\VendorAssetEnum;
 use Capell\Core\Facades\CapellCore;
 use Capell\Core\ThemeStudio\Assets\ThemeTokenRenderer;
 use Capell\Core\ThemeStudio\Data\BrandProfileData;
-use Capell\Core\ThemeStudio\Data\ThemeFrontendBuildAssetsData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\Tests\Support\RenderedDocument;
 use Capell\ThemePlatform\Health\ThemePlatformHealthCheck;
@@ -18,15 +17,11 @@ it('defines the platform renderer contract', function (): void {
     expect($definition->package)->toBe('capell-app/theme-platform')
         ->and($definition->key)->toBe(PlatformThemeServiceProvider::THEME_KEY)
         ->and($definition->name)->toBe('Platform')
-        ->and(collect($definition->presets)->every(fn ($preset): bool => str_contains($definition->description, $preset->name)))->toBeTrue()
-        ->and($definition->tags)->toContain('Dark SaaS', 'Product System', 'Workflows', 'Automation', 'Security')
-        ->and($definition->bestFit)->toContain('Product-led SaaS', 'Workflow platforms', 'Technical operations tools')
-        ->and($definition->includedSections)->toContain('hero', 'workflow-rails', 'changelog-integrations', 'security-proof', 'newsletter', 'cta')
-        ->and($definition->assets)->toBe([])
-        ->and($definition->frontendBuildAssets())->toBeInstanceOf(ThemeFrontendBuildAssetsData::class)
-        ->and($definition->frontendBuildAssets()?->cssSource)->toBe('resources/css/theme-platform.css')
-        ->and($definition->frontendBuildAssets()?->cssBuildInput)->toBe('resources/css/capell/themes/platform.css')
-        ->and($definition->frontendBuildAssets()?->condition)->toBe('theme-css:platform')
+        ->and(array_column($definition->presets, 'name'))->toBe(['Platform', 'Ember', 'Daylight'])
+        ->and($definition->tags)->toContain('Product', 'Software', 'Photography', 'Bar chart')
+        ->and($definition->bestFit)->toContain('Workflow products', 'Planning and ordering tools')
+        ->and($definition->includedSections)->toContain('hero', 'workflow-rails', 'bar-chart', 'changelog-integrations', 'security-proof', 'newsletter', 'cta')
+        ->and($definition->assets)->toBe(['css' => 'vendor/capell/themes/platform.css'])
         ->and($definition->presets)->toHaveCount(3)
         ->and($definition->presets[0]->key)->toBe('platform')
         ->and($definition->presets[0]->values['primaryColor'])->not->toBe($definition->presets[0]->values['accentColor'])

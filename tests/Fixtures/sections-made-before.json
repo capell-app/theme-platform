@@ -1,0 +1,298 @@
+{
+    "a hero with a picture and buttons": {
+        "type": "hero",
+        "kicker": "Old kicker",
+        "heading": "Old hero heading",
+        "summary": "Old hero summary",
+        "actions": [
+            {
+                "label": "Old demo",
+                "url": "/old-demo",
+                "style": "primary"
+            },
+            {
+                "label": "Old tour",
+                "href": "#old-tour",
+                "style": "secondary"
+            }
+        ],
+        "mediaUrl": "/storage/old-hero.webp",
+        "mediaAlt": "Old workspace picture"
+    },
+    "a hero with a product screen": {
+        "type": "hero",
+        "heading": "Old screen heading",
+        "summary": "Old screen summary",
+        "primary_label": "Old first",
+        "primary_url": "/old-first",
+        "secondary_label": "Old second",
+        "secondary_url": "/old-second",
+        "fragment": {
+            "title": "Old integrations",
+            "finding": "Old finding in three days",
+            "rows": [
+                {
+                    "name": "Old billing",
+                    "status": "Connected before",
+                    "detail": "Synced before",
+                    "tone": "ok"
+                },
+                {
+                    "name": "Old alerts",
+                    "status": "Needs a look",
+                    "detail": "Expires before",
+                    "tone": "warn"
+                },
+                {
+                    "name": "Old export",
+                    "status": "Paused before",
+                    "detail": "Waits before",
+                    "tone": "error"
+                }
+            ]
+        }
+    },
+    "a hero under its older names": {
+        "type": "hero",
+        "title": "Older hero title",
+        "description": "Older hero description",
+        "primary_label": "Older first",
+        "primary": {
+            "href": "/older-first"
+        },
+        "secondary_label": "Older second",
+        "secondary": {
+            "href": "https://example.test/older"
+        },
+        "media_url": "/storage/older.webp",
+        "media_alt": "Older picture words"
+    },
+    "a system overview": {
+        "type": "system-hero",
+        "kicker": "Old system kicker",
+        "heading": "Old system heading",
+        "summary": "Old system summary",
+        "image": "/storage/old-system.webp",
+        "imageAlt": "Old system picture",
+        "items": [
+            {
+                "title": "Old surface one",
+                "summary": "Old surface words one"
+            },
+            {
+                "name": "Old surface two",
+                "summary": "Old surface words two"
+            },
+            {
+                "title": "Old surface three",
+                "summary": "Old surface words three"
+            }
+        ]
+    },
+    "a system overview with the older picture key": {
+        "type": "system-hero",
+        "heading": "Older system heading",
+        "imageUrl": "/storage/older-system.webp",
+        "imageAlt": "Older system picture",
+        "items": [
+            {
+                "title": "Older surface",
+                "summary": "Older surface words"
+            }
+        ]
+    },
+    "workflow rails": {
+        "type": "workflow-rails",
+        "kicker": "Old rails kicker",
+        "heading": "Old rails heading",
+        "summary": "Old rails summary",
+        "items": [
+            {
+                "title": "Old rail one",
+                "summary": "Old rail words one"
+            },
+            {
+                "name": "Old rail two",
+                "summary": "Old rail words two"
+            }
+        ]
+    },
+    "automation": {
+        "type": "agents-automation",
+        "kicker": "Old agents kicker",
+        "heading": "Old agents heading",
+        "summary": "Old agents summary",
+        "items": [
+            {
+                "title": "Old agent one",
+                "summary": "Old agent words",
+                "meta": "Old agent meta",
+                "care_note": "Old agent care note"
+            },
+            {
+                "name": "Old agent two",
+                "description": "Old agent description",
+                "category": "Old agent category"
+            }
+        ]
+    },
+    "a roadmap": {
+        "type": "planning-roadmap",
+        "kicker": "Old plan kicker",
+        "heading": "Old plan heading",
+        "summary": "Old plan summary",
+        "url": "/old-plan",
+        "label": "Old plan link",
+        "items": [
+            {
+                "title": "Old now",
+                "summary": "Old now words"
+            },
+            {
+                "title": "Old next",
+                "summary": "Old next words"
+            },
+            {
+                "name": "Old later",
+                "summary": "Old later words"
+            }
+        ]
+    },
+    "a changelog": {
+        "type": "changelog-integrations",
+        "kicker": "Old log kicker",
+        "heading": "Old log heading",
+        "summary": "Old log summary",
+        "items": [
+            {
+                "title": "Old entry one",
+                "summary": "Old entry words",
+                "meta": "v4.8 before",
+                "image": "/storage/old-entry.webp",
+                "imageAlt": "Old entry picture"
+            },
+            {
+                "name": "Old entry two",
+                "description": "Old entry description",
+                "category": "Old entry category",
+                "imageUrl": "/storage/old-entry-two.webp"
+            }
+        ]
+    },
+    "a changelog under its older name": {
+        "type": "changelog-integrations",
+        "heading": "Older log heading",
+        "stories": [
+            {
+                "title": "Older story",
+                "description": "Older story words",
+                "meta": "Older story meta"
+            }
+        ]
+    },
+    "security": {
+        "type": "security-proof",
+        "kicker": "Old security kicker",
+        "heading": "Old security heading",
+        "summary": "Old security summary",
+        "evidence_label": "Old evidence label",
+        "badges": ["Old badge one", "Old badge two"],
+        "items": [
+            {
+                "title": "Old safeguard",
+                "summary": "Old safeguard words",
+                "meta": "Old safeguard meta"
+            },
+            {
+                "name": "Old safeguard two",
+                "summary": "Old safeguard words two"
+            }
+        ]
+    },
+    "proof": {
+        "type": "proof",
+        "kicker": "Old proof kicker",
+        "heading": "Old proof heading",
+        "summary": "Old proof summary",
+        "items": [
+            {
+                "value": "Old value",
+                "label": "Old value label"
+            },
+            {
+                "title": "Old value title",
+                "summary": "Old value summary"
+            }
+        ]
+    },
+    "a listing": {
+        "type": "content-listing",
+        "kicker": "Old list kicker",
+        "heading": "Old list heading",
+        "summary": "Old list summary",
+        "items": [
+            {
+                "title": "Old page one",
+                "category": "Old page category",
+                "summary": "Old page words",
+                "url": "/old-page",
+                "image": "/storage/old-page.webp",
+                "imageAlt": "Old page picture"
+            },
+            {
+                "name": "Old page two",
+                "href": "/old-page-two",
+                "meta": "Old page meta",
+                "description": "Old page description"
+            }
+        ]
+    },
+    "a listing under its older name": {
+        "type": "content-listing",
+        "heading": "Older list heading",
+        "posts": [
+            {
+                "title": "Older post",
+                "url": "/older-post",
+                "summary": "Older post words",
+                "category": "Older post category"
+            }
+        ]
+    },
+    "a newsletter": {
+        "type": "newsletter",
+        "kicker": "Old letter kicker",
+        "heading": "Old letter heading",
+        "summary": "Old letter summary",
+        "action": "#newsletter",
+        "email_label": "Old email label",
+        "button": "Old letter button",
+        "note": "Old letter note"
+    },
+    "a closing message": {
+        "type": "cta",
+        "kicker": "Old closing kicker",
+        "heading": "Old closing heading",
+        "summary": "Old closing summary",
+        "url": "/old-closing",
+        "label": "Old closing button",
+        "actions": [
+            {
+                "label": "Old closing button",
+                "url": "/old-closing",
+                "style": "primary"
+            },
+            {
+                "label": "Old closing second",
+                "url": "/old-closing-second",
+                "style": "secondary"
+            }
+        ]
+    },
+    "a closing message with one address": {
+        "type": "cta",
+        "heading": "Older closing heading",
+        "label": "Older closing button",
+        "url": "/older-closing"
+    }
+}

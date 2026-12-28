@@ -22,7 +22,27 @@ enum WidgetComponentEnum: string
     case PlanningRoadmap = 'capell.widget.platform.planning-roadmap';
     case SecurityProof = 'capell.widget.platform.security-proof';
     case Proof = 'capell.widget.platform.proof';
+    case BarChart = 'capell.widget.platform.bar-chart';
     case ContentListing = 'capell.widget.platform.content-listing';
     case Newsletter = 'capell.widget.platform.newsletter';
     case Cta = 'capell.widget.platform.cta';
+
+    /** The icon in the Add widget window. */
+    public function icon(): string
+    {
+        return match ($this) {
+            self::Hero => 'heroicon-o-rocket-launch',
+            self::SystemHero => 'heroicon-o-photo',
+            self::ChangelogIntegrations => 'heroicon-o-megaphone',
+            self::WorkflowRails => 'heroicon-o-clock',
+            self::AgentsAutomation => 'heroicon-o-sparkles',
+            self::PlanningRoadmap => 'heroicon-o-map',
+            self::SecurityProof => 'heroicon-o-shield-check',
+            self::Proof => 'heroicon-o-chat-bubble-left-right',
+            self::BarChart => 'heroicon-o-chart-bar',
+            self::ContentListing => 'heroicon-o-list-bullet',
+            self::Newsletter => 'heroicon-o-envelope',
+            self::Cta => 'heroicon-o-cursor-arrow-rays',
+        };
+    }
 }

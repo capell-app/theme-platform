@@ -1,14 +1,18 @@
 {
     "name": "capell-app/theme-platform",
-    "description": "Theme for software product sites with a framed product window, roadmap and changelog blocks, and dark blue, dark orange and light looks.",
+    "description": "Theme for software product sites, told as one working day, with photographs, a product screen, a bar chart and one price.",
     "type": "library",
     "license": "MIT",
     "require": {
         "php": "^8.4",
         "capell-app/core": "^1.0.87",
-        "capell-app/theme-foundation": "^1.0",
+        "capell-app/theme-foundation": "^1.0.66",
         "capell-app/frontend": "^1.0",
-        "capell-app/layout-builder": "^1.0.65"
+        "capell-app/layout-builder": "^1.0.67"
+    },
+    "suggest": {
+        "capell-app/form-builder": "Shows a form on the contact page of the demo.",
+        "capell-app/newsletter": "Shows a sign-up form in the newsletter section."
     },
     "require-dev": {
         "pestphp/pest": "^3.0|^1.0 || ^4.0 || ^5.0",

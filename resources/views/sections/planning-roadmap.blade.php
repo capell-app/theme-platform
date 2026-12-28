@@ -1,49 +1,27 @@
 @php
-    use Capell\Core\Support\Security\PublicUrlSanitizer;
+    use Capell\ThemePlatform\Enums\SectionTone;
+    use Capell\ThemePlatform\Support\SectionContent;
 
-    $heading = data_get($section, 'heading');
-    $summary = data_get($section, 'summary');
-    $lanes = collect(data_get($section, 'items', []));
-    $label = data_get($section, 'label', __('capell-theme-platform::sections.updates.button'));
-    $url = PublicUrlSanitizer::sanitize(data_get($section, 'url'));
+    $lanes = SectionContent::rows($section, 'items');
+    $buttons = array_map(static fn (array $button): array => [...$button, 'quiet' => true], SectionContent::buttons($section));
 @endphp
 
-@if ($lanes->isNotEmpty())
-    <section
-        id="planning-roadmap"
-        class="dps-section dps-section-raised"
+@if ($lanes !== [])
+    <x-capell-theme-platform::band
+        :$section
+        name="planning-roadmap"
+        :tone="SectionTone::Morning"
     >
-        <div class="dps-section-inner">
-            <div class="dps-heading-row">
-                <div>
-                    <p class="dps-kicker">{{ __('capell-theme-platform::sections.updates.kicker') }}</p>
-                    @if (filled($heading))
-                        <h2>{{ $heading }}</h2>
-                    @endif
-                    @if (filled($summary))
-                        <p class="dps-lede">{{ $summary }}</p>
-                    @endif
-                </div>
-                @if ($url !== null)
-                    <a
-                        class="dps-button dps-button-secondary"
-                        href="{{ $url }}"
-                    >
-                        {{ $label }}
-                    </a>
-                @endif
-            </div>
-
-            <div class="dps-lanes">
-                @foreach ($lanes as $lane)
-                    <article class="dps-lane">
-                        <span class="dps-lane-label">
-                            {{ data_get($lane, 'title', data_get($lane, 'name', '')) }}
-                        </span>
-                        <p>{{ data_get($lane, 'summary', '') }}</p>
-                    </article>
-                @endforeach
-            </div>
-        </div>
-    </section>
+        <ul
+            @class(['dps-lanes' => count($lanes) <= 4, 'dps-pairs' => count($lanes) > 4])
+        >
+            @foreach ($lanes as $lane)
+                <li class="dps-lane">
+                    <h3>{{ SectionContent::words($lane, 'title', 'name') }}</h3>
+                    <p>{{ SectionContent::words($lane, 'summary', 'description') }}</p>
+                </li>
+            @endforeach
+        </ul>
+        <x-capell-theme-platform::buttons :$buttons />
+    </x-capell-theme-platform::band>
 @endif

@@ -1,32 +1,39 @@
 @php
-    $items = collect(data_get($section, 'items', []));
+    use Capell\ThemePlatform\Enums\SectionTone;
+    use Capell\ThemePlatform\Support\SectionContent;
+
+    $items = SectionContent::rows($section, 'items');
+    $isQuote = data_get($section, 'variant') === 'quote';
 @endphp
 
-@if ($items->isNotEmpty())
-    <section
-        id="proof"
-        class="dps-section"
+@if ($items !== [])
+    <x-capell-theme-platform::band
+        :$section
+        name="proof"
+        :tone="$isQuote ? SectionTone::Rose : SectionTone::Morning"
     >
-        <div class="dps-section-inner">
-            <p class="dps-kicker">{{ __('capell-theme-platform::sections.proof.kicker') }}</p>
-            @if (filled(data_get($section, 'heading')))
-                <h2>{{ data_get($section, 'heading') }}</h2>
-            @endif
-
-            @if (filled(data_get($section, 'summary')))
-                <p class="dps-lede">{{ data_get($section, 'summary') }}</p>
-            @endif
-
-            <div class="dps-grid dps-section-body">
+        @if ($isQuote)
+            @foreach ($items as $item)
+                <figure class="dps-quote">
+                    <blockquote>
+                        {{ SectionContent::words($item, 'value', 'title') }}
+                    </blockquote>
+                    <figcaption>
+                        {{ SectionContent::words($item, 'label', 'summary') }}
+                    </figcaption>
+                </figure>
+            @endforeach
+        @else
+            <ul
+                @class(['dps-lanes' => count($items) <= 4, 'dps-pairs' => count($items) > 4])
+            >
                 @foreach ($items as $item)
-                    <article class="dps-card">
-                        <span class="dps-stat-value">
-                            {{ data_get($item, 'value', data_get($item, 'title', '')) }}
-                        </span>
-                        <p>{{ data_get($item, 'label', data_get($item, 'summary', '')) }}</p>
-                    </article>
+                    <li class="dps-lane">
+                        <p class="dps-stat-value">{{ SectionContent::words($item, 'value', 'title') }}</p>
+                        <p>{{ SectionContent::words($item, 'label', 'summary') }}</p>
+                    </li>
                 @endforeach
-            </div>
-        </div>
-    </section>
+            </ul>
+        @endif
+    </x-capell-theme-platform::band>
 @endif

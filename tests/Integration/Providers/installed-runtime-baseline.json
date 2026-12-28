@@ -5,9 +5,9 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "d779a5d222fb34cbaed8ccb7133e0c8a9f6e1d5d",
+                "commit": "868626317d6d252d9c5bb65a38e1ccb68259560d",
                 "providers": {
-                    "PlatformThemeServiceProvider.php": "ddd8a39dca51da964fc5beff2d6c7a2b2ef502bbf8b6ce9ed5605614fc0ee965",
+                    "PlatformThemeServiceProvider.php": "989516150e10a284944c15f97993f2400054deb58f012acbaf56b53a9c9aeecc",
                     "Providers/ConsoleServiceProvider.php": "42d07416a2ea31ac34d21d5358fd9de0e0e59b2fd03e965365cb0493774c58f9"
                 },
                 "configure": null
@@ -24,6 +24,13 @@
                     ]
                 },
                 "listeners": {
+                    "composing: capell-theme-platform::.widget.section": [
+                        [
+                            "<package:theme-foundation>/src/Support/Providers/RegistersOptionalThemeSectionAvailability.php",
+                            "static Capell\\ThemePlatform\\PlatformThemeServiceProvider(Illuminate\\Contracts\\View\\View $view):void",
+                            []
+                        ]
+                    ],
                     "composing: capell-theme-platform::widget.section": [
                         [
                             "<package:theme-foundation>/src/Support/Providers/RegistersOptionalThemeSectionAvailability.php",
@@ -98,6 +105,14 @@
                     [
                         "content-widget",
                         "renderable:layout-widget:capell.widget.platform.proof",
+                        "Capell\\Core\\Data\\RenderableDefinitionData",
+                        "Capell\\Core\\Support\\Renderables\\RenderableRegistry",
+                        "runtime",
+                        "context"
+                    ],
+                    [
+                        "content-widget",
+                        "renderable:layout-widget:capell.widget.platform.bar-chart",
                         "Capell\\Core\\Data\\RenderableDefinitionData",
                         "Capell\\Core\\Support\\Renderables\\RenderableRegistry",
                         "runtime",
@@ -180,6 +195,11 @@
                         ],
                         [
                             "content-widget",
+                            "renderable:layout-widget:capell.widget.platform.bar-chart",
+                            "Capell\\Core\\Data\\RenderableDefinitionData"
+                        ],
+                        [
+                            "content-widget",
                             "renderable:layout-widget:capell.widget.platform.content-listing",
                             "Capell\\Core\\Data\\RenderableDefinitionData"
                         ],
@@ -255,6 +275,19 @@
                                         "blade": "capell-theme-platform::widget.section",
                                         "contribution": null,
                                         "key": "capell.widget.platform.agents-automation",
+                                        "livewire": null,
+                                        "type": "layout-widget",
+                                        "viewDataResolver": null
+                                    }
+                                ],
+                                "capell.widget.platform.bar-chart": [
+                                    "Capell\\Core\\Data\\RenderableDefinitionData",
+                                    {
+                                        "adminPreview": null,
+                                        "assetComponent": null,
+                                        "blade": "capell-theme-platform::widget.section",
+                                        "contribution": null,
+                                        "key": "capell.widget.platform.bar-chart",
                                         "livewire": null,
                                         "type": "layout-widget",
                                         "viewDataResolver": null
@@ -406,25 +439,19 @@
                             "platform": [
                                 "Capell\\Core\\ThemeStudio\\Data\\ThemeDefinitionData",
                                 {
-                                    "assets": [],
+                                    "assets": {
+                                        "css": "vendor/capell/themes/platform.css"
+                                    },
                                     "bestFit": [
-                                        "Product-led SaaS",
-                                        "Workflow platforms",
-                                        "Technical operations tools",
-                                        "AI-assisted work products",
-                                        "Team planning systems"
+                                        "Software for one trade",
+                                        "Workflow products",
+                                        "Planning and ordering tools",
+                                        "Subscription products",
+                                        "Products used through the working day"
                                     ],
-                                    "description": "Dark product-UI shells with refined borders for SaaS, in the default Platform look, an Ember variant and a light Daylight variant. Roadmaps, changelogs and security proof sit in the same product windows.",
+                                    "description": "For software products, with a large photograph, the product on a screen and one price.",
                                     "extends": "default",
                                     "frontend": {
-                                        "assets": [
-                                            "Capell\\Core\\ThemeStudio\\Data\\ThemeFrontendBuildAssetsData",
-                                            {
-                                                "condition": "theme-css:platform",
-                                                "cssBuildInput": "resources/css/capell/themes/platform.css",
-                                                "cssSource": "resources/css/theme-platform.css"
-                                            }
-                                        ],
                                         "editor": {
                                             "groups": {
                                                 "identity": ["windowChrome"],
@@ -488,6 +515,9 @@
                                                     ]
                                                 }
                                             }
+                                        },
+                                        "runtime": {
+                                            "uses_foundation_script": true
                                         }
                                     },
                                     "includedSections": [
@@ -500,6 +530,7 @@
                                         "changelog-integrations",
                                         "security-proof",
                                         "proof",
+                                        "bar-chart",
                                         "content-listing",
                                         "newsletter",
                                         "cta",
@@ -512,7 +543,7 @@
                                         [
                                             "Capell\\Core\\ThemeStudio\\Data\\ThemePresetData",
                                             {
-                                                "description": "Platform visual preset for near-black surfaces, refined grey borders, soft functional glows, detailed product UI shells, workflow rails, automation, planning roadmaps, changelog, integrations, customer proof, and security.",
+                                                "description": "Night plum, dawn rose and lamp yellow, with a heavy serif for headings.",
                                                 "key": "platform",
                                                 "layout": null,
                                                 "name": "Platform",
@@ -520,23 +551,23 @@
                                                 "sectionVariants": [],
                                                 "typePairing": null,
                                                 "values": {
-                                                    "accentColor": "#8b9cff",
+                                                    "accentColor": "#ffb54a",
                                                     "alignment": "left",
-                                                    "bodyFont": "inter",
+                                                    "bodyFont": "source-sans",
                                                     "cardDensity": "spacious",
                                                     "cardStyle": "bordered",
-                                                    "foregroundColor": "#f4f6ff",
-                                                    "headingFont": "sora",
+                                                    "foregroundColor": "#fffaf2",
+                                                    "headingFont": "source-serif",
                                                     "headingScale": "balanced",
                                                     "layoutPresentation": "editorial",
                                                     "mediaTreatment": "illustrated",
                                                     "motionIntensity": "subtle",
                                                     "navigationStyle": "prominent",
-                                                    "neutralColor": "#c8cedf",
-                                                    "primaryColor": "#6478ed",
+                                                    "neutralColor": "#d6ecfa",
+                                                    "primaryColor": "#e58aa0",
                                                     "radius": "md",
                                                     "spacing": "balanced",
-                                                    "surfaceColor": "#090a10",
+                                                    "surfaceColor": "#1c1a38",
                                                     "windowChrome": "titlebar"
                                                 },
                                                 "version": 1
@@ -545,7 +576,7 @@
                                         [
                                             "Capell\\Core\\ThemeStudio\\Data\\ThemePresetData",
                                             {
-                                                "description": "Ember visual preset for warm charcoal surfaces, molten amber accents, and a denser, high-energy operations console for automation, incident response, and security workflows.",
+                                                "description": "Warm charcoal and glowing amber, with tighter spacing and larger headings.",
                                                 "key": "ember",
                                                 "layout": null,
                                                 "name": "Ember",
@@ -576,7 +607,7 @@
                                         [
                                             "Capell\\Core\\ThemeStudio\\Data\\ThemePresetData",
                                             {
-                                                "description": "Daylight visual preset for pale surfaces, ink text and the same product windows, workflow rails and roadmaps as Platform, for teams that present on light screens.",
+                                                "description": "Pale from the first screen, with ink text and blue accents.",
                                                 "key": "daylight",
                                                 "layout": null,
                                                 "name": "Daylight",
@@ -610,11 +641,11 @@
                                     "previewImage": "/vendor/capell/themes/platform.webp",
                                     "runtime": "blade",
                                     "tags": [
-                                        "Dark SaaS",
-                                        "Product System",
-                                        "Workflows",
-                                        "Automation",
-                                        "Security"
+                                        "Product",
+                                        "Software",
+                                        "Photography",
+                                        "Pricing",
+                                        "Bar chart"
                                     ]
                                 }
                             ]
@@ -640,11 +671,62 @@
                                         "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-sparkles",
                                 "name": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
                                     {
                                         "key": "AgentsAutomation",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "AgentsAutomation",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.platform.bar-chart": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "BarChart",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "icon": "heroicon-o-chart-bar",
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "BarChart",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "BarChart",
                                         "line": {
                                             "object": "Closure"
                                         }
@@ -669,7 +751,18 @@
                                         "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-megaphone",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "ChangelogIntegrations",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
                                     {
@@ -698,7 +791,18 @@
                                         "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-list-bullet",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "ContentListing",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
                                     {
@@ -727,7 +831,18 @@
                                         "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-cursor-arrow-rays",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "Cta",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
                                     {
@@ -756,7 +871,18 @@
                                         "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-rocket-launch",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "Hero",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
                                     {
@@ -785,7 +911,18 @@
                                         "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-envelope",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "Newsletter",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
                                     {
@@ -814,7 +951,18 @@
                                         "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-map",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "PlanningRoadmap",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
                                     {
@@ -843,7 +991,18 @@
                                         "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-chat-bubble-left-right",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "Proof",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
                                     {
@@ -872,7 +1031,18 @@
                                         "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-shield-check",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "SecurityProof",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
                                     {
@@ -901,7 +1071,18 @@
                                         "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-photo",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "SystemHero",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
                                     {
@@ -930,7 +1111,18 @@
                                         "pattern": "/^Platform [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-clock",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
+                                    {
+                                        "key": "WorkflowRails",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemePlatform\\PlatformThemeServiceProvider():string",
                                     {
@@ -1056,6 +1248,19 @@
                             "assetComponent": null,
                             "blade": "capell-theme-platform::widget.section",
                             "contribution": null,
+                            "key": "capell.widget.platform.bar-chart",
+                            "livewire": null,
+                            "type": "layout-widget",
+                            "viewDataResolver": null
+                        }
+                    ],
+                    [
+                        "Capell\\Core\\Data\\RenderableDefinitionData",
+                        {
+                            "adminPreview": null,
+                            "assetComponent": null,
+                            "blade": "capell-theme-platform::widget.section",
+                            "contribution": null,
                             "key": "capell.widget.platform.content-listing",
                             "livewire": null,
                             "type": "layout-widget",
@@ -1089,6 +1294,16 @@
                         }
                     ]
                 ],
+                "tagged-consumers": {
+                    "capell.widget_schema.extenders": [
+                        "Capell\\ThemePlatform\\Filament\\Extenders\\PlatformWidgetContentExtender"
+                    ]
+                },
+                "tags": {
+                    "capell.widget_schema.extenders": [
+                        "Capell\\ThemePlatform\\Filament\\Extenders\\PlatformWidgetContentExtender"
+                    ]
+                },
                 "vendor-assets": [
                     [
                         "Capell\\Core\\Data\\VendorAssetData",
@@ -1123,6 +1338,16 @@
                 "config-values": {
                     "app.providers": [
                         "Capell\\ThemePlatform\\PlatformThemeServiceProvider"
+                    ]
+                },
+                "tagged-consumers": {
+                    "capell.widget_schema.extenders": [
+                        "Capell\\ThemePlatform\\Filament\\Extenders\\PlatformWidgetContentExtender"
+                    ]
+                },
+                "tags": {
+                    "capell.widget_schema.extenders": [
+                        "Capell\\ThemePlatform\\Filament\\Extenders\\PlatformWidgetContentExtender"
                     ]
                 }
             },
@@ -1187,6 +1412,14 @@
                 [
                     "content-widget",
                     "renderable:layout-widget:capell.widget.platform.proof",
+                    "Capell\\Core\\Data\\RenderableDefinitionData",
+                    "Capell\\Core\\Support\\Renderables\\RenderableRegistry",
+                    "runtime",
+                    "context"
+                ],
+                [
+                    "content-widget",
+                    "renderable:layout-widget:capell.widget.platform.bar-chart",
                     "Capell\\Core\\Data\\RenderableDefinitionData",
                     "Capell\\Core\\Support\\Renderables\\RenderableRegistry",
                     "runtime",

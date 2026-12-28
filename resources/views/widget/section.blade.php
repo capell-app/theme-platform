@@ -12,6 +12,7 @@
         'planning-roadmap',
         'security-proof',
         'proof',
+        'bar-chart',
         'content-listing',
         'newsletter',
         'cta',

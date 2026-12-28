@@ -4,16 +4,102 @@
             "id": "first-screen/platform",
             "file": "publishes/demo-media/first-screen.webp",
             "role": "first-screen",
-            "width": 1600,
-            "height": 900,
-            "sha256": "442e37fc91a10137ad93a0c85405215b8febaf842bc6f6cc4a0051973d904148",
-            "licence": "Capell-owned original artwork",
-            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "width": 1920,
+            "height": 1440,
+            "sha256": "6aa3bed3ee35503802fb085d57f6962fbb8b00472cafa2ba0306ff1a0dab6dcd",
+            "licence": "CC0 1.0",
+            "rights": "Dedicated to the public domain by its maker; no credit is required.",
             "provenance": {
-                "provider": "codex",
-                "model": "codex image_generation",
-                "prompt": "a server room aisle with cool blue light, abstract and clean; wide hero image. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
-                "generatedAt": "2026-11-15"
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Artisan_Loaves_of_Bread_(Unsplash).jpg",
+                "maker": "Drew Coffman",
+                "subject": "Baskets of bread on a bakery shelf under a single lamp",
+                "retrievedAt": "2026-12-25"
+            }
+        },
+        {
+            "id": "pool/bakery/day-1",
+            "file": "publishes/demo-media/bakery/day-1.webp",
+            "role": "section",
+            "width": 1920,
+            "height": 1422,
+            "sha256": "fa2ced33317da6bba74829bfe9180463d2aa70b8a648251966e744b77e11d320",
+            "licence": "CC0 1.0",
+            "rights": "Dedicated to the public domain by its maker; no credit is required.",
+            "provenance": {
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Bread_at_a_Bakery_(Unsplash).jpg",
+                "maker": "Roman Kraft",
+                "subject": "A bakery counter piled with loaves",
+                "retrievedAt": "2026-12-25"
+            }
+        },
+        {
+            "id": "pool/bakery/dough-1",
+            "file": "publishes/demo-media/bakery/dough-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 1200,
+            "sha256": "af223eb41614df3fd6df763da8488018ec3b23903f7e11bb3e9010cefaee4e5a",
+            "licence": "CC0 1.0",
+            "rights": "Dedicated to the public domain by its maker; no credit is required.",
+            "provenance": {
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Making_Bread_(Unsplash).jpg",
+                "maker": "Gaelle Marcel",
+                "subject": "A hand lifts wet dough out of a glass bowl",
+                "retrievedAt": "2026-12-25"
+            }
+        },
+        {
+            "id": "pool/bakery/counter-1",
+            "file": "publishes/demo-media/bakery/counter-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 1067,
+            "sha256": "cc7a60acd37c5fb8d47e5844ba79e16d023f621f3fd1c4d091736c8fa6e3ee23",
+            "licence": "CC0 1.0",
+            "rights": "Dedicated to the public domain by its maker; no credit is required.",
+            "provenance": {
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:The_Bakery_(Unsplash).jpg",
+                "maker": "Rhett Noonan",
+                "subject": "Croissants and pastries on a marble counter",
+                "retrievedAt": "2026-12-25"
+            }
+        },
+        {
+            "id": "pool/bakery/trays-1",
+            "file": "publishes/demo-media/bakery/trays-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 1067,
+            "sha256": "fc5a8d5cb6c18c19fc527733833660091eca548185096ebfe50589da913696da",
+            "licence": "CC0 1.0",
+            "rights": "Dedicated to the public domain by its maker; no credit is required.",
+            "provenance": {
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Trays_of_Baked_Goods_(Unsplash).jpg",
+                "maker": "Greta Punch",
+                "subject": "Trays of buns, rolls and pastries on bakery shelves",
+                "retrievedAt": "2026-12-25"
+            }
+        },
+        {
+            "id": "pool/bakery/shelf-1",
+            "file": "publishes/demo-media/bakery/shelf-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 1065,
+            "sha256": "b69a31842bac0c62d439927b9312b419a63d70275f91a4b341a7f2785e516577",
+            "licence": "CC0 1.0",
+            "rights": "Dedicated to the public domain by its maker; no credit is required.",
+            "provenance": {
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Loaves_of_Bread_(Unsplash).jpg",
+                "maker": "Clark Young",
+                "subject": "Loaves of bread on dark wooden shelves",
+                "retrievedAt": "2026-12-25"
             }
         }
     ]

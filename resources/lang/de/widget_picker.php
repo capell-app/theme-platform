@@ -4,47 +4,63 @@ declare(strict_types=1);
 
 return [
     'Hero' => [
-        'name' => 'Produkt-Hero',
-        'description' => 'Fügt eine große Eröffnungsüberschrift mit kurzer Einleitung und Schaltflächen hinzu.',
+        'name' => 'Einstieg',
+        'description' => 'Fügt den Einstieg einer Seite hinzu: große Überschrift, Schaltflächen und ein Foto oder eine Ansicht Ihres Produkts.',
+        'words' => 'Überschrift Banner oben Titel Produkt Foto',
     ],
     'SystemHero' => [
-        'name' => 'Systemübersicht-Hero',
-        'description' => 'Fügt eine Eröffnungsüberschrift neben einem Diagramm hinzu, das zeigt, wie das Produkt zusammenpasst.',
+        'name' => 'Bildzeile',
+        'description' => 'Fügt ein Bild neben oder über einer Überschrift hinzu, auf Wunsch mit Uhrzeit und kleiner Ansicht Ihres Produkts.',
+        'words' => 'Foto Zeile Text daneben',
     ],
     'ChangelogIntegrations' => [
-        'name' => 'Updates und Integrationen',
-        'description' => 'Fügt aktuelle Produkt-Updates neben den verbundenen Tools hinzu.',
+        'name' => 'Neues vom Produkt',
+        'description' => 'Fügt Änderungen untereinander hinzu, jede mit Datum und Bild.',
+        'words' => 'Updates Neuigkeiten Änderungen Versionen',
     ],
     'WorkflowRails' => [
-        'name' => 'Workflow-Schritte',
-        'description' => 'Fügt eine Reihe von Stufen hinzu, die zeigen, wie Arbeit durch das Produkt läuft.',
+        'name' => 'Schritte oder Zeitplan',
+        'description' => 'Fügt Schritte in Zeilen oder auf den Stunden eines Tages hinzu.',
+        'words' => 'Ablauf Stufen so funktioniert es Stunden',
     ],
     'AgentsAutomation' => [
-        'name' => 'Automatisierung und Agenten',
-        'description' => 'Fügt einen Abschnitt hinzu, der erklärt, was das Produkt automatisch für Sie erledigen kann.',
+        'name' => 'Was es für Sie erledigt',
+        'description' => 'Fügt kurze Erklärungen nebeneinander hinzu.',
+        'words' => 'Funktionen Automatisierung KI Aufgaben',
     ],
     'PlanningRoadmap' => [
-        'name' => 'Roadmap',
-        'description' => 'Fügt hinzu, was geplant, in Arbeit und ausgeliefert ist.',
+        'name' => 'Was als Nächstes kommt',
+        'description' => 'Fügt Spalten für Geplantes, Laufendes und Fertiges hinzu.',
+        'words' => 'Roadmap Pläne Zukunft demnächst',
     ],
     'SecurityProof' => [
-        'name' => 'Sicherheit und Vertrauen',
-        'description' => 'Fügt die Prüfungen, Standards und Schutzmaßnahmen hinzu, die Kundendaten schützen.',
+        'name' => 'Schutz',
+        'description' => 'Fügt hinzu, wie Sie Daten und Zugänge schützen, jeweils mit Erklärung.',
+        'words' => 'Sicherheit Datenschutz Vertrauen Richtlinien',
     ],
     'Proof' => [
-        'name' => 'Belege',
-        'description' => 'Fügt Zahlen, Zitate und Ergebnisse hinzu, die Besuchern zeigen, warum sie Ihnen vertrauen können.',
+        'name' => 'Zitat oder kurze Fakten',
+        'description' => 'Fügt die Worte eines Kunden in großer Schrift oder Fakten nebeneinander hinzu.',
+        'words' => 'Bewertung Kundenstimme Kunden Zahlen Beleg',
+    ],
+    'BarChart' => [
+        'name' => 'Balkendiagramm',
+        'description' => 'Fügt ein kleines Balkendiagramm aus Ihren Zahlen hinzu, mit einem oder zwei Teilen je Balken.',
+        'words' => 'Grafik Statistik Zahlen Daten',
     ],
     'ContentListing' => [
-        'name' => 'Inhaltsliste',
-        'description' => 'Fügt eine Liste von Seiten oder Artikeln als Karten oder Zeilen hinzu.',
+        'name' => 'Liste',
+        'description' => 'Fügt Seiten, Artikel oder Produkte untereinander hinzu, mit Datum oder Preis und Bild.',
+        'words' => 'Blog Neuigkeiten Beiträge Produkte Preise',
     ],
     'Newsletter' => [
         'name' => 'Newsletter-Anmeldung',
         'description' => 'Fügt ein E-Mail-Feld hinzu, damit Besucher Neuigkeiten abonnieren können.',
+        'words' => 'E-Mail abonnieren Updates',
     ],
     'Cta' => [
-        'name' => 'Handlungsaufforderung',
-        'description' => 'Fügt einen Abschlusstext mit einer Schaltfläche hinzu, die Besuchern sagt, was als Nächstes zu tun ist.',
+        'name' => 'Preis oder Abschluss',
+        'description' => 'Fügt ein Band mit großem Preis oder Abschlusstext und einer Schaltfläche hinzu.',
+        'words' => 'Aufruf Schaltfläche kaufen testen nächster Schritt',
     ],
 ];

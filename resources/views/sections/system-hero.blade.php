@@ -1,68 +1,60 @@
 @php
-    use Capell\Core\Support\Security\PublicUrlSanitizer;
+    use Capell\ThemePlatform\Enums\SectionTone;
+    use Capell\ThemePlatform\Support\ProductPanel;
+    use Capell\ThemePlatform\Support\SectionContent;
 
-    $heading = data_get($section, 'heading');
-    $summary = data_get($section, 'summary');
-    $items = collect(data_get($section, 'items', []));
-    $mediaUrl = PublicUrlSanitizer::sanitize(data_get($section, 'image', data_get($section, 'imageUrl')));
-    $mediaAlt = data_get($section, 'imageAlt', $heading ?? '');
+    $items = SectionContent::rows($section, 'items');
+    $panel = ProductPanel::from($section);
+    $picture = SectionContent::picture($section, 'image', 'imageUrl');
+    $pictureAlt = SectionContent::words($section, 'imageAlt', 'heading');
+    $buttons = SectionContent::buttons($section);
+    $isWide = $picture !== null && data_get($section, 'variant') === 'wide';
+    $hasWords = SectionContent::words($section, 'heading', 'title', 'summary', 'time') !== '';
 @endphp
 
-@if ($items->isNotEmpty())
-    <section
-        id="system-hero"
-        class="dps-section"
+@if ($hasWords || $items !== [] || $picture !== null || $panel !== null)
+    <x-capell-theme-platform::band
+        :$section
+        name="system-hero"
+        :tone="SectionTone::Sunrise"
+        :level="$headingLevel ?? 'h2'"
+        :beside="! $isWide"
+        @class(['dps-scene', 'dps-scene-wide' => $isWide])
     >
-        <div class="dps-section-inner">
-            <p class="dps-kicker">{{ __('capell-theme-platform::sections.featured.kicker') }}</p>
-            @if (filled($heading))
-                <{{ $headingLevel ?? 'h2' }}
-                    >{{ $heading }}</{{ $headingLevel ?? 'h2' }}
-                >
-            @endif
-            @if (filled($summary))
-                <p class="dps-lede">{{ $summary }}</p>
-            @endif
+        @if ($buttons !== [])
+            <x-slot:head>
+                <x-capell-theme-platform::buttons :$buttons />
+            </x-slot>
+        @endif
 
-            <div class="dps-system-split dps-hero-body">
-                <div class="dps-window">
-                    <div class="dps-window-chrome">
-                        <span class="dps-window-dot"></span>
-                        <span class="dps-window-dot"></span>
-                        <span class="dps-window-dot"></span>
-                    </div>
-
-                    @if (filled($mediaUrl))
-                        <x-capell::image-source
-                            :image="$mediaUrl"
-                            alt="{{ $mediaAlt }}"
-                            loading="eager"
-                            fetchpriority="high"
-                            decoding="async"
-                            class="dps-window-media"
-                        />
-                    @else
-                        <div
-                            class="dps-window-media dps-window-media-empty"
-                            aria-hidden="true"
-                        ></div>
-                    @endif
-                </div>
-
-                <div class="dps-stack">
-                    @foreach ($items as $item)
-                        <article class="dps-surface-card">
-                            <span class="dps-surface-index">
-                                {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}
-                            </span>
-                            <h3>
-                                {{ data_get($item, 'title', data_get($item, 'name', '')) }}
-                            </h3>
-                            <p>{{ data_get($item, 'summary', '') }}</p>
-                        </article>
-                    @endforeach
-                </div>
+        @if ($picture !== null || $panel !== null)
+            <div class="dps-scene-picture">
+                @if ($picture !== null)
+                    <x-capell::image-source
+                        :image="$picture"
+                        alt="{{ $pictureAlt }}"
+                        loading="lazy"
+                        decoding="async"
+                        class="dps-scene-media"
+                    />
+                @endif
+                @if ($panel !== null)
+                    <x-capell-theme-platform::panel :$panel />
+                @endif
             </div>
-        </div>
-    </section>
+        @endif
+
+        @if ($items !== [])
+            <ul class="dps-pairs">
+                @foreach ($items as $item)
+                    <li class="dps-point">
+                        <h3>
+                            {{ SectionContent::words($item, 'title', 'name') }}
+                        </h3>
+                        <p>{{ SectionContent::words($item, 'summary', 'description') }}</p>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
+    </x-capell-theme-platform::band>
 @endif

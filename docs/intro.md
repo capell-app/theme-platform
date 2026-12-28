@@ -1,5 +1,9 @@
-A software company that sells to teams gets a home page where a framed window with a title bar shows the product, beside a headline you write. The window holds a picture you add, or a small table of integrations with a status for each, typed in by you.
+A software company gets a home page that tells one working day of its customers. It opens at night, with a photograph and a screen of the product written as text, and the background changes from dusk to daylight as you read down the page.
 
-Further blocks cover workflow steps, automation, a changelog and a security section. You write every heading and entry, including the label beside each changelog entry and the roadmap columns, such as Now, Next and Later. The small labels above most blocks, such as Security proof, are fixed wording. You place the blocks in Layout Builder, the page builder. A block left empty shows nothing. The exceptions are the latest content list, which says nothing has been published yet, and the newsletter block, which needs the Newsletter package and prints the label Product updates. Without footer blocks of your own, the footer shows only your site title.
+Every section can carry a time of day and one of seven backgrounds. You choose the background for each section, and the text on it stays readable.
 
-Platform, the default look, is dark, with near-white text and periwinkle blue accents on a blue-tinted black. Ember is dark too, in burnt orange and light orange on a brown-tinted black. Daylight is the light look, with ink text on a pale blue-white page.
+You place the sections in Layout Builder, the page builder, and fill in their words and pictures there. There are sections for a timetable, a customer's words, wide pictures and one price, and for a small bar chart. Others hold updates, plans, safeguards and a list of pages. The bar chart draws up to 12 bars from numbers you type in, and a screen reader reads them as a table.
+
+A section left empty shows nothing. The exceptions are the list of pages, which says nothing has been published yet, and the newsletter section, which needs the Newsletter package.
+
+Platform, the default look, is night plum with dawn rose and lamp yellow. Ember is dark, in burnt orange. Daylight is the light look, with ink text on a pale blue-white page. Each look has a dark mode.

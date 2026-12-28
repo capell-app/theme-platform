@@ -1,6 +1,6 @@
 ## What this theme gives you
 
-A sleek, near-black look for software products and platforms. It gives your site a refined, product-led direction tuned for system and automation tools.
+A home page told as one working day, from a night photograph to daylight, for software that people use while they work.
 
 ## How to use it
 
@@ -15,19 +15,19 @@ To recover the previous design, reopen the previous theme's management entry, se
 
 ## What it adds
 
-- System heroes, workflow rails, and planning roadmaps.
-- Changelog, integrations, and security-proof sections.
-- Product heroes, agent and automation cards, proof and calls to action, with portable demo content.
+- A photograph with a screen of the product, a timetable, a customer's words, wide pictures, a small bar chart and one price.
+- Sections for updates, a list of pages, plans, safeguards, automation and a newsletter.
+- A time of day and a background, from night to daylight, for every section. Both are your choice.
 
 ## Good to know
 
 - Built on **Foundation Theme** - install that first.
 - Private theme preview keeps the current site theme selected until you choose **Apply**.
 - Your text and images stay yours; the theme only changes the design.
-- Sections show only the content you add. A section placed without its items stays hidden from visitors, and a button without a link is left out.
+- Sections show only the content you add, and everything you wrote before this look is still there. A section placed without its items stays hidden from visitors, and a button without a link is left out.
 
 ## Try fictional demo content safely
 
 Use private theme Preview for existing content. Ask a developer to follow [safe demo setup](../../theme-foundation/docs/demo-setup.md) in a disposable local site when you want fictional sample pages instead.
 
-A scoped demo run writes sample pages, widgets and demo layouts, including on repeats, and can adopt the site recovery page. An unscoped run refuses existing sites; a scoped run preserves site configuration unless the developer deliberately chooses the documented overwrite option. Review the target, languages and domains together before setup.
+A scoped demo run writes sample pages, sections and demo layouts for that site, and can fill the site recovery page while it still has its first text. A repeat refreshes what nobody has changed and leaves everything else alone. An unscoped run refuses existing sites; a scoped run preserves site configuration unless the developer deliberately chooses the documented overwrite option. Review the target, languages and domains together before setup.

@@ -10,15 +10,17 @@ use Capell\Core\Facades\CapellCore;
 use Capell\Core\Models\Theme;
 use Capell\Core\Support\Renderables\RenderableRegistry;
 use Capell\Core\ThemeStudio\Data\ThemeDefinitionData;
-use Capell\Core\ThemeStudio\Data\ThemeFrontendBuildAssetsData;
 use Capell\Core\ThemeStudio\Data\ThemePresetData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
+use Capell\FoundationTheme\Support\Assets\PackagedThemeStylesheet;
 use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
 use Capell\FoundationTheme\Support\Providers\AbstractThemeServiceProvider;
 use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
 use Capell\FoundationTheme\Support\Providers\RegistersOptionalThemeSectionAvailability;
 use Capell\FoundationTheme\Support\Providers\RegistersWidgetPickerCopy;
+use Capell\LayoutBuilder\Contracts\Extenders\WidgetContentExtender;
 use Capell\ThemePlatform\Enums\WidgetComponentEnum;
+use Capell\ThemePlatform\Filament\Extenders\PlatformWidgetContentExtender;
 use Capell\ThemePlatform\Providers\ConsoleServiceProvider;
 use Capell\ThemePlatform\Support\Interceptors\Themes\PlatformThemeInterceptor;
 use Override;
@@ -33,8 +35,6 @@ final class PlatformThemeServiceProvider extends AbstractThemeServiceProvider
 
     public const string CSS_SOURCE = 'resources/css/theme-platform.css';
 
-    public const string CSS_BUILD_INPUT = 'resources/css/capell/themes/platform.css';
-
     public const string CSS_CONDITION = 'theme-css:platform';
 
     public static string $packageName = 'capell-app/theme-platform';
@@ -44,25 +44,25 @@ final class PlatformThemeServiceProvider extends AbstractThemeServiceProvider
         return new ThemeDefinitionData(
             key: self::THEME_KEY,
             name: 'Platform',
-            description: 'Dark product-UI shells with refined borders for SaaS, in the default Platform look, an Ember variant and a light Daylight variant. Roadmaps, changelogs and security proof sit in the same product windows.',
+            description: 'For software products, with a large photograph, the product on a screen and one price.',
             package: self::$packageName,
             previewImage: '/vendor/capell/themes/platform.webp',
-            tags: ['Dark SaaS', 'Product System', 'Workflows', 'Automation', 'Security'],
-            bestFit: ['Product-led SaaS', 'Workflow platforms', 'Technical operations tools', 'AI-assisted work products', 'Team planning systems'],
+            tags: ['Product', 'Software', 'Photography', 'Pricing', 'Bar chart'],
+            bestFit: ['Software for one trade', 'Workflow products', 'Planning and ordering tools', 'Subscription products', 'Products used through the working day'],
             presets: [
                 new ThemePresetData(
                     key: self::THEME_KEY,
                     name: 'Platform',
-                    description: 'Platform visual preset for near-black surfaces, refined grey borders, soft functional glows, detailed product UI shells, workflow rails, automation, planning roadmaps, changelog, integrations, customer proof, and security.',
+                    description: 'Night plum, dawn rose and lamp yellow, with a heavy serif for headings.',
                     previewImage: '/vendor/capell/themes/platform.webp',
                     values: [
-                        'primaryColor' => '#6478ed',
-                        'accentColor' => '#8b9cff',
-                        'neutralColor' => '#c8cedf',
-                        'surfaceColor' => '#090a10',
-                        'foregroundColor' => '#f4f6ff',
-                        'headingFont' => 'sora',
-                        'bodyFont' => 'inter',
+                        'primaryColor' => '#e58aa0',
+                        'accentColor' => '#ffb54a',
+                        'neutralColor' => '#d6ecfa',
+                        'surfaceColor' => '#1c1a38',
+                        'foregroundColor' => '#fffaf2',
+                        'headingFont' => 'source-serif',
+                        'bodyFont' => 'source-sans',
                         'spacing' => 'balanced',
                         'alignment' => 'left',
                         'cardStyle' => 'bordered',
@@ -79,7 +79,7 @@ final class PlatformThemeServiceProvider extends AbstractThemeServiceProvider
                 new ThemePresetData(
                     key: 'ember',
                     name: 'Ember',
-                    description: 'Ember visual preset for warm charcoal surfaces, molten amber accents, and a denser, high-energy operations console for automation, incident response, and security workflows.',
+                    description: 'Warm charcoal and glowing amber, with tighter spacing and larger headings.',
                     previewImage: '/vendor/capell/themes/platform.webp',
                     values: [
                         'primaryColor' => '#d96f3d',
@@ -104,7 +104,7 @@ final class PlatformThemeServiceProvider extends AbstractThemeServiceProvider
                 new ThemePresetData(
                     key: 'daylight',
                     name: 'Daylight',
-                    description: 'Daylight visual preset for pale surfaces, ink text and the same product windows, workflow rails and roadmaps as Platform, for teams that present on light screens.',
+                    description: 'Pale from the first screen, with ink text and blue accents.',
                     previewImage: '/vendor/capell/themes/platform.webp',
                     values: [
                         'primaryColor' => '#3a4bc4',
@@ -128,18 +128,14 @@ final class PlatformThemeServiceProvider extends AbstractThemeServiceProvider
                     ],
                 ),
             ],
-            includedSections: ['navigation', 'hero', 'system-hero', 'workflow-rails', 'agents-automation', 'planning-roadmap', 'changelog-integrations', 'security-proof', 'proof', 'content-listing', 'newsletter', 'cta', 'footer'],
-            assets: [],
+            includedSections: ['navigation', 'hero', 'system-hero', 'workflow-rails', 'agents-automation', 'planning-roadmap', 'changelog-integrations', 'security-proof', 'proof', 'bar-chart', 'content-listing', 'newsletter', 'cta', 'footer'],
+            assets: ['css' => PackagedThemeStylesheet::publicPath(self::THEME_KEY)],
             runtime: FrontendRuntime::Blade,
             frontend: [
+                'runtime' => ['uses_foundation_script' => true],
                 'editor' => StandardThemeEditorSchema::withExtraTokens(
                     groups: ['identity' => ['windowChrome']],
                     tokens: ['windowChrome' => ['options' => ['none', 'frame', 'titlebar']]],
-                ),
-                'assets' => new ThemeFrontendBuildAssetsData(
-                    cssSource: self::CSS_SOURCE,
-                    cssBuildInput: self::CSS_BUILD_INPUT,
-                    condition: self::CSS_CONDITION,
                 ),
             ],
             extends: 'default',
@@ -152,6 +148,7 @@ final class PlatformThemeServiceProvider extends AbstractThemeServiceProvider
         parent::register();
 
         $this->app->register(ConsoleServiceProvider::class);
+        $this->app->tag(PlatformWidgetContentExtender::class, WidgetContentExtender::TAG);
     }
 
     #[Override]
@@ -182,7 +179,7 @@ final class PlatformThemeServiceProvider extends AbstractThemeServiceProvider
         }
 
         // After the theme's translations are loaded, so the registry reads them even when it was resolved first.
-        $this->registerWidgetPickerCopy('capell-theme-platform', 'Platform', array_column(WidgetComponentEnum::cases(), 'value', 'name'), static fn (string $key, string $field): mixed => trans('capell-theme-platform::widget_picker.' . $key . '.' . $field));
+        $this->registerWidgetPickerCopy('capell-theme-platform', 'Platform', array_column(WidgetComponentEnum::cases(), 'value', 'name'), static fn (string $key, string $field): mixed => trans('capell-theme-platform::widget_picker.' . $key . '.' . $field), array_combine(array_column(WidgetComponentEnum::cases(), 'name'), array_map(static fn (WidgetComponentEnum $widget): string => $widget->icon(), WidgetComponentEnum::cases())));
 
         $this->registerModelInterceptors();
     }

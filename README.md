@@ -2,15 +2,19 @@
 
 <!-- prettier-ignore-start -->
 
-A software company that sells to teams gets a home page where a framed window with a title bar shows the product, beside a headline you write. The window holds a picture you add, or a small table of integrations with a status for each, typed in by you.
+A software company gets a home page that tells one working day of its customers. It opens at night, with a photograph and a screen of the product written as text, and the background changes from dusk to daylight as you read down the page.
 
-Further blocks cover workflow steps, automation, a changelog and a security section. You write every heading and entry, including the label beside each changelog entry and the roadmap columns, such as Now, Next and Later. The small labels above most blocks, such as Security proof, are fixed wording. You place the blocks in Layout Builder, the page builder. A block left empty shows nothing. The exceptions are the latest content list, which says nothing has been published yet, and the newsletter block, which needs the Newsletter package and prints the label Product updates. Without footer blocks of your own, the footer shows only your site title.
+Every section can carry a time of day and one of seven backgrounds. You choose the background for each section, and the text on it stays readable.
 
-Platform, the default look, is dark, with near-white text and periwinkle blue accents on a blue-tinted black. Ember is dark too, in burnt orange and light orange on a brown-tinted black. Daylight is the light look, with ink text on a pale blue-white page.
+You place the sections in Layout Builder, the page builder, and fill in their words and pictures there. There are sections for a timetable, a customer's words, wide pictures and one price, and for a small bar chart. Others hold updates, plans, safeguards and a list of pages. The bar chart draws up to 12 bars from numbers you type in, and a screen reader reads them as a table.
+
+A section left empty shows nothing. The exceptions are the list of pages, which says nothing has been published yet, and the newsletter section, which needs the Newsletter package.
+
+Platform, the default look, is night plum with dawn rose and lamp yellow. Ember is dark, in burnt orange. Daylight is the light look, with ink text on a pale blue-white page. Each look has a dark mode.
 
 - **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/theme-platform).
 - **Licence:** Published under MIT in `composer.json`.
-- **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.87`, `capell-app/theme-foundation ^1.0`, `capell-app/frontend ^1.0`, `capell-app/layout-builder ^1.0.65`.
+- **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.87`, `capell-app/theme-foundation ^1.0.66`, `capell-app/frontend ^1.0`, `capell-app/layout-builder ^1.0.67`.
 - **Install:** `composer require capell-app/theme-platform`.
 
 ## Quick Start
@@ -29,7 +33,7 @@ The layout-native provider registers typed bespoke widget keys through the share
 
 ## Limits And Pitfalls
 
-- Install the required Capell packages at the versions in `composer.json`: `capell-app/core ^1.0.87`, `capell-app/theme-foundation ^1.0`, `capell-app/frontend ^1.0`, `capell-app/layout-builder ^1.0.65`.
+- Install the required Capell packages at the versions in `composer.json`: `capell-app/core ^1.0.87`, `capell-app/theme-foundation ^1.0.66`, `capell-app/frontend ^1.0`, `capell-app/layout-builder ^1.0.67`.
 - Keep public Blade and cached HTML free of authoring markers, model IDs, permissions, signed editor URLs, and lazy database queries.
 - Custom write integrations must preserve invalidation for `theme-platform` cache tags.
 
@@ -71,9 +75,20 @@ The layout-native provider registers typed bespoke widget keys through the share
 
 ## Upgrading
 
-No manual steps between minor versions.
-
 Read [CHANGELOG.md](CHANGELOG.md) before upgrading.
+
+### Unreleased: Upgrade note: the look changes, your content stays
+
+- Words, pictures, links and menus that you stored are still shown, and saving a section in the new fields keeps them.
+- If your own styles use class names such as `.dps-window-bar` or `.dps-fragment`, check them against the new views. Those names are gone.
+- The pictures of the old demo stay in your media library if you installed it.
+
+### Unreleased: Upgrade note: your header and footer now come from your site
+
+- The header and footer show your site's own logo, menus and contact details. If you added your own menu or contact block to the header or footer in Layout Builder, both now appear. Remove your block to show them once.
+- On your own pages these class names are gone: `.dps-navbar` and `.dps-footer`, and every name that begins with them, such as `.dps-navbar-links` and `.dps-footer-grid`. If your own styles use them, use `.dps-site-header` and `.dps-site-footer` instead. Pages of the theme's demo keep the old names.
+- If your project has its own copy of the theme's header or footer view, it keeps working and keeps its old look. Compare it with the new view to get your own logo and menus there.
+- Update with `composer update capell-app/theme-platform --with-all-dependencies`, so the matching Foundation comes with it. Then run `php artisan capell:upgrade`, which also clears the stored copies of your pages.
 
 ## Next Steps
 
@@ -85,6 +100,6 @@ Read [CHANGELOG.md](CHANGELOG.md) before upgrading.
 - [Capell content language plan](../../docs/CONTENT_LANGUAGE_PLAN.md)
 - [Capell documentation design system](../../docs/DESIGN_SYSTEM.md)
 - [Capell and package ERD notes](../../docs/erd/capell-and-package-erds.md)
-- Related packages: [Foundation Theme](../theme-foundation/README.md), [Layout Builder](../layout-builder/README.md), [Newsletter](../newsletter/README.md).
+- Related packages: [Foundation Theme](../theme-foundation/README.md), [Layout Builder](../layout-builder/README.md), [Form Builder](../form-builder/README.md), [Newsletter](../newsletter/README.md).
 
 <!-- prettier-ignore-end -->

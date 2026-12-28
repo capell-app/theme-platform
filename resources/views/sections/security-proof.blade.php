@@ -1,50 +1,48 @@
 @php
-    $items = collect(data_get($section, 'items', []));
-    $badgeMeta = data_get($section, 'badges');
-    $badges = collect(is_array($badgeMeta) ? $badgeMeta : [])
-        ->filter(static fn (mixed $badge): bool => is_string($badge) && filled($badge))
-        ->values();
-    $evidenceLabel = (string) data_get($section, 'evidence_label', __('capell-theme-platform::sections.authors.evidence_label'));
+    use Capell\ThemePlatform\Enums\SectionTone;
+    use Capell\ThemePlatform\Support\SectionContent;
+
+    $items = SectionContent::rows($section, 'items');
+    $badges = array_filter(array_map(static fn (array $badge): string => SectionContent::words($badge, 'title', 'label'), SectionContent::rows($section, 'badges')));
+    $badgesLabel = SectionContent::words($section, 'evidence_label');
 @endphp
 
-@if ($items->isNotEmpty())
-    <section
-        id="security-proof"
-        class="dps-section dps-section-field"
+@if ($items !== [] || $badges !== [])
+    <x-capell-theme-platform::band
+        :$section
+        name="security-proof"
+        :tone="SectionTone::Night"
+        beside
     >
-        <div class="dps-section-inner">
-            <p class="dps-kicker">{{ __('capell-theme-platform::sections.authors.kicker') }}</p>
-            @if (filled(data_get($section, 'heading')))
-                <h2>{{ data_get($section, 'heading') }}</h2>
-            @endif
-            @if (filled(data_get($section, 'summary')))
-                <p class="dps-lede">{{ data_get($section, 'summary') }}</p>
-            @endif
-
-            @if ($badges->isNotEmpty())
+        @if ($badges !== [])
+            <x-slot:head>
                 <ul
                     class="dps-badge-row"
-                    aria-label="{{ $evidenceLabel }}"
+                    @if ($badgesLabel !== '') aria-label="{{ $badgesLabel }}" @endif
                 >
                     @foreach ($badges as $badge)
                         <li class="dps-badge">{{ $badge }}</li>
                     @endforeach
                 </ul>
-            @endif
+            </x-slot>
+        @endif
 
-            <div class="dps-grid dps-section-body">
+        @if ($items !== [])
+            <ul class="dps-rows">
                 @foreach ($items as $item)
-                    <article class="dps-card">
+                    <li class="dps-rows-row">
                         <h3>
-                            {{ data_get($item, 'title', data_get($item, 'name', '')) }}
+                            {{ SectionContent::words($item, 'title', 'name') }}
                         </h3>
-                        <p>{{ data_get($item, 'summary', '') }}</p>
-                        @if (filled(data_get($item, 'meta')))
-                            <p class="dps-meta">{{ data_get($item, 'meta') }}</p>
-                        @endif
-                    </article>
+                        <div>
+                            <p>{{ SectionContent::words($item, 'summary', 'description') }}</p>
+                            @if (filled(SectionContent::words($item, 'meta')))
+                                <p class="dps-meta">{{ SectionContent::words($item, 'meta') }}</p>
+                            @endif
+                        </div>
+                    </li>
                 @endforeach
-            </div>
-        </div>
-    </section>
+            </ul>
+        @endif
+    </x-capell-theme-platform::band>
 @endif

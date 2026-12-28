@@ -4,47 +4,63 @@ declare(strict_types=1);
 
 return [
     'Hero' => [
-        'name' => 'Product hero',
-        'description' => 'Adds a large opening headline with a short intro and buttons.',
+        'name' => 'Opening',
+        'description' => 'Adds the opening of a page: a large heading, buttons, and a photograph or a screen of your product.',
+        'words' => 'headline banner hero top title product photo',
     ],
     'SystemHero' => [
-        'name' => 'System overview hero',
-        'description' => 'Adds an opening headline beside a diagram of how the product fits together.',
+        'name' => 'Picture row',
+        'description' => 'Adds a picture beside or above a heading, with a time of day and a small screen of your product if you like.',
+        'words' => 'image photo row text beside',
     ],
     'ChangelogIntegrations' => [
-        'name' => 'Updates and integrations',
-        'description' => 'Adds recent product updates beside the tools you connect to.',
+        'name' => 'News of the product',
+        'description' => 'Adds changes under each other, each with its date and a picture.',
+        'words' => 'updates changelog changes releases',
     ],
     'WorkflowRails' => [
-        'name' => 'Workflow steps',
-        'description' => 'Adds a row of stages that show how work moves through the product.',
+        'name' => 'Steps or timetable',
+        'description' => 'Adds steps in rows, or on the hours of a day.',
+        'words' => 'process stages how it works schedule hours',
     ],
     'AgentsAutomation' => [
-        'name' => 'Automation and agents',
-        'description' => 'Adds a section that explains what the product can do for you automatically.',
+        'name' => 'What it does for you',
+        'description' => 'Adds short explanations side by side.',
+        'words' => 'features automation ai tasks explanations',
     ],
     'PlanningRoadmap' => [
-        'name' => 'Roadmap',
-        'description' => 'Adds what is planned, in progress and shipped.',
+        'name' => 'What comes next',
+        'description' => 'Adds columns for what is planned, in progress and finished.',
+        'words' => 'roadmap plans future coming soon',
     ],
     'SecurityProof' => [
-        'name' => 'Security and trust',
-        'description' => 'Adds the checks, standards and safeguards that protect customer data.',
+        'name' => 'Safeguards',
+        'description' => 'Adds how you look after data and access, each with its explanation.',
+        'words' => 'security safety privacy trust compliance',
     ],
     'Proof' => [
-        'name' => 'Proof points',
-        'description' => 'Adds figures, quotes and results that show visitors why they can trust you.',
+        'name' => 'Quote or short facts',
+        'description' => 'Adds the words of a customer in large type, or facts side by side.',
+        'words' => 'testimonial review customers numbers proof',
+    ],
+    'BarChart' => [
+        'name' => 'Bar chart',
+        'description' => 'Adds a small bar chart from the numbers you type, with one or two parts in each bar.',
+        'words' => 'graph statistics numbers data',
     ],
     'ContentListing' => [
-        'name' => 'Content listing',
-        'description' => 'Adds a list of pages or articles as cards or rows.',
+        'name' => 'List',
+        'description' => 'Adds pages, articles or products under each other, with a date or price and a picture.',
+        'words' => 'blog news posts products pages prices',
     ],
     'Newsletter' => [
         'name' => 'Newsletter sign-up',
         'description' => 'Adds an email box so visitors can subscribe to updates.',
+        'words' => 'email subscribe updates',
     ],
     'Cta' => [
-        'name' => 'Call to action',
-        'description' => 'Adds a closing message with a button that tells visitors what to do next.',
+        'name' => 'Price or closing message',
+        'description' => 'Adds a band with a large price or a closing message, and a button.',
+        'words' => 'call to action button buy pricing next step',
     ],
 ];

@@ -6,974 +6,501 @@ namespace Capell\ThemePlatform\Support\Demo;
 
 use Capell\Core\Enums\LayoutEnum;
 use Capell\Core\Enums\PageTypeEnum;
+use Capell\Core\Facades\CapellCore;
+use Capell\FoundationTheme\Actions\BuildThemeDemoFormSectionAction;
 use Capell\FoundationTheme\Contracts\ProvidesThemeDemoContent;
-use Capell\FoundationTheme\Support\Demo\ThemeDemoMedia;
+use Capell\FoundationTheme\Enums\FoundationSectionWidgetComponentEnum;
+use Capell\FoundationTheme\Support\Demo\SelfHostedDemoMedia;
 use Capell\FoundationTheme\Support\Demo\ThemeDemoPageDefinition;
 use Capell\ThemePlatform\Enums\WidgetComponentEnum;
-use Capell\ThemePlatform\PlatformThemeServiceProvider;
+use Capell\ThemePlatform\Support\SectionContent;
+use Override;
 
 /**
- * Complete, vertical-authentic demo content for the Platform theme.
+ * The website of "Loafwright", an invented planning tool for small bakeries.
  *
- * Platform is definition-only: every surface renders through the shared
- * `x-capell::layout` pipeline, while every buyer-visible section uses a new,
- * package-owned `capell.widget.platform.*` key. This keeps Platform art
- * direction complete without replacing any shared Foundation renderable.
- *
- * The page's portable content follows the owned hero. All authored section
- * copy is live. The contact surface uses a direct email action and the shared
- * query-free newsletter integration instead of pretending the theme owns a
- * request backend. Navigation and footer remain on the scoped Platform Theme
- * chrome interceptor.
+ * Its home page is one working day: it opens in the dark at 3.40am, and the background of each section follows the
+ * hours until the shop has closed. Every section is a widget of this theme with its words stored in it, except the
+ * contact form, which is Foundation's. The header and the footer are stored with the layout of each page.
  */
 final class PlatformDemoContent implements ProvidesThemeDemoContent
 {
-    private const string BRAND = 'Northwind System';
+    private const string BRAND = 'Loafwright';
 
     private const string HOME_URL = '/theme-platform';
 
-    private const string SOLUTIONS_EMAIL = 'solutions@northwind-system.example';
+    private const string STORIES_URL = '/theme-platform-directory';
 
-    /**
-     * Platform section types that {@see sectionCopy()} may contain and that
-     * this class turns into real, surface-scoped widget instances.
-     *
-     * @var array<string, WidgetComponentEnum>
-     */
-    private const array SECTION_WIDGETS = [
-        'hero' => WidgetComponentEnum::Hero,
-        'system-hero' => WidgetComponentEnum::SystemHero,
-        'changelog-integrations' => WidgetComponentEnum::ChangelogIntegrations,
-        'workflow-rails' => WidgetComponentEnum::WorkflowRails,
-        'agents-automation' => WidgetComponentEnum::AgentsAutomation,
-        'planning-roadmap' => WidgetComponentEnum::PlanningRoadmap,
-        'security-proof' => WidgetComponentEnum::SecurityProof,
-        'proof' => WidgetComponentEnum::Proof,
-        'content-listing' => WidgetComponentEnum::ContentListing,
-        'newsletter' => WidgetComponentEnum::Newsletter,
-        'cta' => WidgetComponentEnum::Cta,
-    ];
+    private const string PRICES_URL = '/theme-platform-cta';
 
-    /**
-     * @return array<int, ThemeDemoPageDefinition>
-     */
+    private const string CONTACT_URL = '/theme-platform-contact';
+
+    private const string PHONE = '01632 960 340';
+
+    private const string EMAIL = 'hello@loafwright.example';
+
+    /** @return array<int, ThemeDemoPageDefinition> */
+    #[Override]
     public function definitions(string $themeKey, string $themeName, string $baseUrl): array
     {
-        $media = ThemeDemoMedia::groupedForTheme($themeKey);
-
         return [
-            $this->homepage($themeKey, $media),
-            $this->directory($themeKey, $media),
-            $this->detail($themeKey, $media),
-            $this->contact($themeKey, $media),
-            $this->empty($themeKey, $media),
-            $this->notFound($themeKey, $media),
-            $this->cta($themeKey, $media),
+            $this->page('homepage', 'Home', self::BRAND . ', production planning for small bakeries', 'Orders, sales and the weather become one bake list, on the kitchen wall before the first shift.', type: PageTypeEnum::Home, layout: LayoutEnum::Home),
+            $this->page('directory', 'Stories', 'Stories from the night shift', 'How bakeries plan, count and sleep a little longer.', layout: LayoutEnum::Results),
+            ...array_map(fn (array $story): ThemeDemoPageDefinition => $this->page($story['surface'], $story['title'], $story['title'], $story['summary'], $story['text'], $story['picture']), PlatformDemoStories::all()),
+            $this->page('contact', 'Contact', 'Try it in your kitchen', 'Tell us about your bakery, or ring us from 3am.', layout: LayoutEnum::System),
+            $this->page('empty', 'No results', 'No story has those words', 'Try one plain word, such as rye or rain, or open the full list.'),
+            $this->page('not-found', 'Page not found', 'Nothing on this shelf', 'The page has moved, or the address was typed wrong.', type: PageTypeEnum::NotFound, layout: LayoutEnum::System),
+            $this->page('cta', 'Prices', 'One price for each shop', 'What Loafwright costs, and what is in it.'),
         ];
     }
 
     /**
-     * Buyer-visible per-surface section copy, in public reading order. Every
-     * returned type is persisted as a package-owned Layout Builder widget.
+     * The sections of a page in reading order. Each one is stored as a widget of its own.
      *
      * @return list<array<string, mixed>>
      */
     public function sectionCopy(string $surface): array
     {
-        $themeKey = PlatformThemeServiceProvider::THEME_KEY;
-        $media = ThemeDemoMedia::groupedForTheme($themeKey);
+        foreach (PlatformDemoStories::all() as $story) {
+            if ($story['surface'] === $surface) {
+                return $this->story($story);
+            }
+        }
 
         return match ($surface) {
-            'homepage' => [
-                $this->heroSection(
-                    kicker: 'Product operating system',
-                    heading: 'The operating surface your product team runs on',
-                    summary: 'Triage the inbox, move issues, ship the roadmap, and let automation handle the rest. Northwind System keeps every workflow in one fast workspace built for focus.',
-                    media: $media,
-                    mediaKey: 'hero',
-                    mediaAlt: 'Northwind System workspace showing the inbox and triage view',
-                    primaryUrl: '/theme-' . $themeKey . '-contact',
-                    secondaryUrl: '#workflow-rails',
-                    secondaryLabel: 'Explore workflows',
-                    fragment: [
-                        'title' => 'Integrations',
-                        'finding' => 'Tidewater Alerts loses access in 3 days and pauses 2 workflows.',
-                        'rows' => [
-                            ['name' => 'Halyard Billing', 'status' => 'Connected', 'detail' => 'Synced 2 minutes ago', 'tone' => 'ok'],
-                            ['name' => 'Quillfeather CRM', 'status' => 'Connected', 'detail' => 'Synced 9 minutes ago', 'tone' => 'ok'],
-                            ['name' => 'Tidewater Alerts', 'status' => 'Needs attention', 'detail' => 'Access token expires in 3 days', 'tone' => 'warn'],
-                            ['name' => 'Marlowe Data Export', 'status' => 'Paused', 'detail' => 'Waiting on Tidewater Alerts', 'tone' => 'error'],
-                        ],
-                    ],
-                ),
-                $this->systemHeroSection(
-                    heading: 'A workspace built around how teams actually ship',
-                    summary: 'Three connected surfaces — work, planning, and automation — that keep engineers, PMs, and operators in the same context.',
-                    media: $media,
-                    mediaKey: 'detail',
-                ),
-                $this->workflowRailsSection(
-                    heading: 'Workflows that move work without the busywork',
-                    summary: 'Rails for triage, review, release, and incident response — each one a clear path through the system.',
-                ),
-                $this->agentsAutomationSection(
-                    heading: 'Agents and automation that do the repetitive work',
-                    summary: 'Set the rules once. Automation routes issues, drafts updates, and closes the loop while the team stays focused.',
-                ),
-                $this->planningRoadmapSection(
-                    heading: 'Planning and roadmap that stay honest',
-                    summary: 'Every roadmap item traces back to the work in flight, so the plan never drifts from reality.',
-                    url: '#planning-roadmap',
-                ),
-                $this->changelogIntegrationsSection(
-                    heading: 'Changelog and integrations, always in sync',
-                    summary: 'Ship notes write themselves and every tool the team relies on is wired in.',
-                    media: $media,
-                ),
-                $this->securityProofSection(
-                    heading: 'Security review, organised for real decisions',
-                    summary: 'Identity, audit, data handling, and reliability evidence arranged around the questions security teams ask first.',
-                ),
-                $this->proofSection(
-                    heading: 'What teams can evaluate in one guided pilot',
-                    summary: 'Concrete workflow signals to verify before expanding beyond the first team.',
-                ),
-                $this->ctaSection(
-                    heading: 'See your team in the system',
-                    summary: 'Book a 30-minute walkthrough and we will map your workflows onto Northwind System live.',
-                    primaryUrl: '/theme-' . $themeKey . '-contact',
-                    secondaryUrl: '#workflow-rails',
-                    secondaryLabel: 'Explore workflows',
-                ),
-            ],
+            'homepage' => $this->day(),
             'directory' => [
-                $this->heroSection(
-                    kicker: 'Workflow library',
-                    heading: 'Every workflow in the system, ready to run',
-                    summary: 'Filter by surface — inbox, issues, roadmap, automation, or security — and drop a workflow into your workspace in a click.',
-                    media: $media,
-                    mediaKey: 'listing',
-                    mediaAlt: 'Northwind System workflow library',
-                    primaryUrl: '/theme-' . $themeKey . '-contact',
-                ),
-                $this->workflowRailsSection(
-                    heading: 'Featured workflows',
-                    summary: 'The rails teams reach for first.',
-                ),
-                $this->contentListingSection(
-                    heading: 'More from the workflow library',
-                    summary: 'Automation recipes, integration templates, and security playbooks.',
-                    media: $media,
-                ),
-                $this->ctaSection(
-                    heading: 'Found a workflow that fits?',
-                    summary: 'Tell us how your team works today and we will wire the right workflows into a trial workspace.',
-                    primaryUrl: '/theme-' . $themeKey . '-contact',
-                    secondaryUrl: '#workflow-rails',
-                    secondaryLabel: 'Back to featured workflows',
-                ),
-            ],
-            'detail' => [
-                $this->heroSection(
-                    kicker: 'Evaluation scenario',
-                    heading: 'Follow a representative release workflow from intake to shipped notes',
-                    summary: 'This guided scenario shows how a hardware and software team can replace fragmented handoffs with one traceable operating flow.',
-                    media: $media,
-                    mediaKey: 'detail',
-                    mediaAlt: 'Product team reviewing a release workflow in Northwind System',
-                    primaryUrl: '/theme-' . $themeKey . '-contact',
-                    secondaryUrl: '#system-hero',
-                    secondaryLabel: 'See how it works',
-                ),
-                $this->systemHeroSection(
-                    heading: 'What to evaluate when the work moves into one system',
-                    summary: 'Follow ownership, automation, and planning signals through the same release scenario.',
-                    media: $media,
-                    mediaKey: 'proof',
-                ),
-                $this->agentsAutomationSection(
-                    heading: 'Automation took the repetitive load off the team',
-                    summary: 'Routing, triage, and status updates moved to automation so engineers stayed in flow.',
-                ),
-                $this->planningRoadmapSection(
-                    heading: 'Planning the team could trust again',
-                    summary: 'The roadmap finally matched the work in flight, week over week.',
-                    url: '#planning-roadmap',
-                ),
-                $this->ctaSection(
-                    heading: 'Map your own release workflow',
-                    summary: 'Most teams start with a guided pilot on one workflow. Tell us yours and we will scope it.',
-                    primaryUrl: '/theme-' . $themeKey . '-contact',
-                    secondaryUrl: '#agents-automation',
-                    secondaryLabel: 'See the automation',
-                ),
+                [
+                    'type' => 'hero',
+                    'heading' => 'Stories from the night shift',
+                    'summary' => 'How bakeries plan, count and sleep a little longer.',
+                    'backLabel' => 'Home',
+                    'backUrl' => self::HOME_URL,
+                ],
+                $this->stories(),
+                $this->price(),
             ],
             'contact' => [
-                $this->heroSection(
-                    kicker: 'Talk to us',
-                    heading: 'Request a demo of the product system',
-                    summary: 'No slide deck. A solutions engineer maps your inbox, issues, and roadmap onto Northwind System and answers the security questions up front. We reply within one working day.',
-                    media: $media,
-                    mediaKey: 'contact',
-                    mediaAlt: 'Northwind System solutions team on a call',
-                    primaryUrl: 'mailto:' . self::SOLUTIONS_EMAIL,
-                    primaryLabel: 'Email solutions',
-                    secondaryUrl: '#newsletter',
-                    secondaryLabel: 'Join the newsletter',
-                ),
-                $this->systemHeroSection(
-                    heading: 'What a demo actually covers',
-                    summary: 'Three surfaces, your data shape, and the security review — no fluff.',
-                    media: $media,
-                    mediaKey: 'cta',
-                ),
-                $this->securityProofSection(
-                    heading: 'The security questions, answered first',
-                    summary: 'The controls and evidence security teams ask for before a trial begins.',
-                ),
-                $this->newsletterSection(
-                    heading: 'Prefer to just follow along?',
-                    summary: 'Join the list and get changelog notes and workflow ideas before your first call.',
-                ),
+                [
+                    'type' => 'hero',
+                    'heading' => 'Try it in your kitchen',
+                    'summary' => 'Tell us how you bake. We set up your oven and your recipes with you, on the phone or on the form below.',
+                    'actions' => [['label' => 'Ring ' . self::PHONE, 'url' => 'tel:01632960340', 'style' => 'primary']],
+                    'backLabel' => 'Home',
+                    'backUrl' => self::HOME_URL,
+                ],
+                $this->form(),
+                [
+                    'type' => 'system-hero',
+                    'tone' => 'day',
+                    'heading' => 'What happens next',
+                    'summary' => 'We ring you on a weekday between 1pm and 4pm, when the ovens are off.',
+                    'image' => self::picture('counter'),
+                    'imageAlt' => 'Croissants and pastries on a marble counter',
+                    'items' => [
+                        ['title' => 'Day 1', 'summary' => 'You tell us your oven, your recipes and your usual week.'],
+                        ['title' => 'Day 2', 'summary' => 'Your first bake list is on the tablet at 3am.'],
+                        ['title' => 'Day 30', 'summary' => 'You decide. If you stop, your numbers are yours to take along.'],
+                    ],
+                ],
             ],
             'empty' => [
-                $this->heroSection(
-                    kicker: 'Workflow library',
-                    heading: 'No workflows match that filter — yet',
-                    summary: 'Nothing is wired to this surface in your workspace. Clear the filter to see everything, or ask us to build the workflow you need.',
-                    media: [],
-                    mediaKey: 'hero',
-                    mediaAlt: null,
-                    primaryUrl: '#workflow-rails',
-                    primaryLabel: 'View all workflows',
-                    secondaryUrl: '/theme-' . $themeKey . '-contact',
-                    secondaryLabel: 'Request a demo',
-                    withMedia: false,
-                ),
-                $this->emptyStateListingCopy(),
-                $this->workflowRailsSection(
-                    heading: 'Popular workflows to start from',
-                    summary: 'The rails most teams turn on in week one.',
-                ),
-                $this->ctaSection(
-                    heading: 'Need a workflow that is not here?',
-                    summary: 'Describe how your team works and we will build the workflow into your trial.',
-                    primaryUrl: '/theme-' . $themeKey . '-contact',
-                    secondaryUrl: '/',
-                    secondaryLabel: 'Back to home',
-                ),
+                [
+                    'type' => 'hero',
+                    'heading' => 'No story has those words',
+                    'summary' => 'Try one plain word, such as rye or rain, or open the full list.',
+                    'actions' => [
+                        ['label' => 'See every story', 'url' => self::STORIES_URL, 'style' => 'primary'],
+                        ['label' => 'Ask us', 'url' => self::CONTACT_URL, 'style' => 'secondary'],
+                    ],
+                ],
+                [...$this->stories(), 'heading' => 'The newest stories'],
             ],
             'not-found' => [
-                $this->heroSection(
-                    kicker: '404',
-                    heading: 'This route is not in the system',
-                    summary: 'The link is broken or the page has moved. Head back to the homepage, or talk to us about a demo.',
-                    media: [],
-                    mediaKey: 'hero',
-                    mediaAlt: null,
-                    primaryUrl: '/',
-                    primaryLabel: 'Back to home',
-                    secondaryUrl: '/theme-' . $themeKey . '-contact',
-                    secondaryLabel: 'Request a demo',
-                    withMedia: false,
-                ),
-                $this->ctaSection(
-                    heading: 'Still looking for something?',
-                    summary: 'Tell us what you needed and we will route you to the right surface.',
-                    primaryUrl: '/theme-' . $themeKey . '-contact',
-                    secondaryUrl: '/',
-                    secondaryLabel: 'Back to home',
-                ),
+                [
+                    'type' => 'hero',
+                    'variant' => 'photograph',
+                    'heading' => 'Nothing on this shelf',
+                    'summary' => 'The page has moved, or the address was typed wrong.',
+                    'actions' => [
+                        ['label' => 'Back to the start', 'url' => self::HOME_URL, 'style' => 'primary'],
+                        ['label' => 'Read the stories', 'url' => self::STORIES_URL, 'style' => 'secondary'],
+                    ],
+                    'mediaUrl' => self::picture('shelf'),
+                    'mediaAlt' => 'Loaves of bread on dark wooden shelves',
+                    'caption' => '',
+                ],
             ],
             'cta' => [
-                $this->heroSection(
-                    kicker: 'Get started',
-                    heading: 'Run your whole team on one product system',
-                    summary: 'Move triage, planning, automation, and release onto a single surface — and give security the evidence they need on day one.',
-                    media: $media,
-                    mediaKey: 'cta',
-                    mediaAlt: 'Northwind System workspace ready to configure',
-                    primaryUrl: '/theme-' . $themeKey . '-contact',
-                    secondaryUrl: 'mailto:' . self::SOLUTIONS_EMAIL,
-                    secondaryLabel: 'Email solutions',
-                ),
-                $this->securityProofSection(
-                    heading: 'The evidence procurement asks to review',
-                    summary: 'Everything security and IT review before a rollout.',
-                ),
-                $this->proofSection(
-                    heading: 'Why teams move to Northwind System',
-                    summary: 'The workflow signals worth verifying during a pilot.',
-                ),
-                $this->ctaSection(
-                    heading: 'One pilot away',
-                    summary: 'Start a guided pilot on a single workflow and expand once the team feels the difference.',
-                    primaryUrl: '/theme-' . $themeKey . '-contact',
-                    secondaryUrl: 'mailto:' . self::SOLUTIONS_EMAIL,
-                    secondaryLabel: 'Email solutions',
-                ),
+                [
+                    'type' => 'hero',
+                    'heading' => 'One price for each shop',
+                    'summary' => 'No charge per person, no charge per loaf. The first 30 days cost nothing.',
+                    'backLabel' => 'Home',
+                    'backUrl' => self::HOME_URL,
+                ],
+                $this->price(),
+                [
+                    'type' => 'agents-automation',
+                    'heading' => 'Everything is in it',
+                    'items' => [
+                        ['title' => 'The bake list', 'summary' => 'A new list every night at 3am, on the wall, the tablet and your phone.', 'meta' => 'For each shop'],
+                        ['title' => 'The oven plan', 'summary' => 'Up to three ovens, with the order that fits your doughs.', 'meta' => 'Changes when a dough is slow'],
+                        ['title' => 'Your till', 'summary' => 'Sales arrive every five minutes. Without a till you type four numbers a day.', 'meta' => 'No new till needed'],
+                        ['title' => 'Someone on the phone', 'summary' => 'We answer from 3am, because that is when you need us.', 'meta' => self::PHONE],
+                    ],
+                ],
+                [
+                    'type' => 'security-proof',
+                    'tone' => 'night',
+                    'heading' => 'Your numbers stay yours',
+                    'summary' => 'What we keep, and what happens to it when you go.',
+                    'items' => [
+                        ['title' => 'What we store', 'summary' => 'Your recipes, your sales and your counts. No names of your customers.'],
+                        ['title' => 'Who sees it', 'summary' => 'You, and the people you add. We look only when you ask for help.'],
+                        ['title' => 'When you stop', 'summary' => 'You download everything as a spreadsheet. We delete our copy after 30 days.'],
+                    ],
+                ],
+                [
+                    'type' => 'cta',
+                    'tone' => 'rose',
+                    'heading' => 'Still guessing baguettes?',
+                    'summary' => 'Tell us about your bakery. We ring you when the ovens are off.',
+                    'actions' => [['label' => 'Try it for 30 days', 'url' => self::CONTACT_URL, 'style' => 'primary']],
+                ],
             ],
             default => [],
         };
     }
 
-    /**
-     * The empty surface's deliberately item-free listing state, distinct from
-     * the populated library builder used by the other surfaces.
-     *
-     * @return array<string, mixed>
-     */
-    public function emptyStateListingCopy(): array
+    private static function picture(string $group): ?string
     {
+        return SelfHostedDemoMedia::poolUrl('bakery', $group, 1);
+    }
+
+    /**
+     * The home page, from the dark kitchen to the closed shop.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function day(): array
+    {
+        return [
+            [
+                'type' => 'hero',
+                'variant' => 'photograph',
+                'heading' => 'By 3.40am you know what to bake',
+                'summary' => 'Loafwright turns orders, sales and the weather into one bake list for small bakeries. It is on the kitchen wall before the first shift.',
+                'actions' => [
+                    ['label' => 'Try it for 30 days', 'url' => self::CONTACT_URL, 'style' => 'primary'],
+                    ['label' => 'Read how others bake', 'url' => self::STORIES_URL, 'style' => 'secondary'],
+                ],
+                'mediaUrl' => SelfHostedDemoMedia::firstScreenUrl('platform'),
+                'mediaAlt' => 'Baskets of bread on a bakery shelf under a single lamp',
+                'caption' => '',
+                'fragment' => [
+                    'title' => "Thursday's bake",
+                    'time' => '3.40am',
+                    'finding' => 'Rain until noon: 12 fewer baguettes than last Thursday',
+                    'rows' => [
+                        ['name' => 'White sourdough', 'status' => '64', 'tone' => 'done'],
+                        ['name' => 'Seeded rye', 'status' => '28', 'tone' => 'done'],
+                        ['name' => 'Baguette', 'status' => '90', 'tone' => 'open'],
+                        ['name' => 'Cheese scone', 'status' => '48', 'tone' => 'open'],
+                        ['name' => 'Cinnamon bun', 'status' => '72', 'tone' => 'open'],
+                    ],
+                ],
+            ],
+            [
+                'type' => 'workflow-rails',
+                'variant' => 'timetable',
+                'tone' => 'dusk',
+                'time' => '5.30',
+                'heading' => 'One oven, four doughs, no clashes',
+                'summary' => 'Give Loafwright your oven and your recipes once. It works out the order, and moves everything along when a dough is slow to rise.',
+                'items' => [
+                    ['title' => 'Sourdough', 'starts' => '04:00', 'ends' => '05:20'],
+                    ['title' => 'Rye', 'starts' => '05:20', 'ends' => '06:10'],
+                    ['title' => 'Baguettes', 'starts' => '06:20', 'ends' => '07:00'],
+                    ['title' => 'Buns', 'starts' => '07:00', 'ends' => '07:50'],
+                ],
+            ],
+            [
+                'type' => 'proof',
+                'variant' => 'quote',
+                'tone' => 'rose',
+                'items' => [
+                    ['value' => 'I used to lie awake guessing baguettes. Now the list is on the wall when I come in, and I sleep.', 'label' => 'Agnes Mbeki, Fennel Row bakery, Hexham'],
+                ],
+            ],
+            [
+                'type' => 'system-hero',
+                'variant' => 'wide',
+                'tone' => 'sunrise',
+                'time' => '7.30',
+                'heading' => 'The shop opens and the count starts',
+                'summary' => 'Your till tells Loafwright what sells. When buns run low, the kitchen sees it before the queue does.',
+                'image' => self::picture('day'),
+                'imageAlt' => 'Bakery counter piled with loaves as the shop opens',
+                'fragment' => [
+                    'rows' => [
+                        ['name' => 'White sourdough', 'status' => '31 left'],
+                        ['name' => 'Baguette', 'status' => '44 left'],
+                        ['name' => 'Cinnamon bun', 'status' => '6 left', 'tone' => 'error'],
+                    ],
+                ],
+            ],
+            [
+                'type' => 'bar-chart',
+                'tone' => 'morning',
+                'time' => '2pm',
+                'heading' => "What was left over sets tomorrow's list",
+                'summary' => "Count the shelf once, at closing. Tomorrow's numbers change on their own.",
+                'firstName' => 'Sold',
+                'secondName' => 'Left over',
+                'bars' => [
+                    ['label' => 'Mon', 'first' => 250, 'second' => 92],
+                    ['label' => 'Tue', 'first' => 262, 'second' => 74],
+                    ['label' => 'Wed', 'first' => 270, 'second' => 52],
+                    ['label' => 'Thu', 'first' => 282, 'second' => 36],
+                    ['label' => 'Fri', 'first' => 330, 'second' => 22],
+                    ['label' => 'Sat', 'first' => 372, 'second' => 14],
+                ],
+            ],
+            [
+                'type' => 'system-hero',
+                'tone' => 'night',
+                'time' => '8pm',
+                'heading' => 'The dough rests, and so do you',
+                'summary' => 'The list for tomorrow is written while you sleep. Change it from your phone if the school rings about sandwiches.',
+                'image' => self::picture('dough'),
+                'imageAlt' => 'A hand lifts wet dough out of a glass bowl',
+            ],
+            $this->price(),
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    private function price(): array
+    {
+        return [
+            'type' => 'cta',
+            'price' => '£38',
+            'heading' => 'a month for each shop, everything included',
+            'summary' => 'No charge per person. Stop whenever you like. The first 30 days cost nothing.',
+            'actions' => [['label' => 'Try it for 30 days', 'url' => self::CONTACT_URL, 'style' => 'primary']],
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    private function stories(?string $except = null): array
+    {
+        $stories = array_values(array_filter(PlatformDemoStories::all(), static fn (array $story): bool => $story['surface'] !== $except));
+
         return [
             'type' => 'content-listing',
-            'heading' => 'Nothing to show on this surface',
-            'summary' => 'When workflows are wired to this surface they appear here, most recent first.',
-            'items' => [],
+            'tone' => 'day',
+            'items' => array_map(static fn (array $story): array => [
+                'title' => $story['title'],
+                'summary' => $story['summary'],
+                'meta' => $story['date'],
+                'url' => self::HOME_URL . '-' . $story['surface'],
+                'image' => self::picture($story['picture']),
+                'imageAlt' => $story['alt'],
+            ], $stories),
         ];
     }
 
     /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
+     * @param  array{surface: string, title: string, summary: string, date: string, author: string, picture: string, alt: string, text: string}  $story
+     * @return list<array<string, mixed>>
      */
-    private function homepage(string $themeKey, array $media): ThemeDemoPageDefinition
-    {
-        return new ThemeDemoPageDefinition(
-            surface: 'homepage',
-            name: self::BRAND . ' Home',
-            title: self::BRAND . ' — The operating surface for product teams',
-            slug: 'theme-' . $themeKey,
-            content: $this->prose(
-                'One surface for the whole product team',
-                'Northwind System brings inboxes, issues, roadmaps, automation, integrations, and security into a single workspace teams operate in all day.',
-            ),
-            renderData: [
-                'summary' => 'Northwind System is the operating surface where product teams run workflows, automation, roadmaps, and security proof from one place.',
-                'navigation' => $this->navigation(),
-                'footer' => $this->footer(),
-                'sections' => $this->sectionCopy('homepage'),
-            ],
-            type: PageTypeEnum::Home,
-            layout: LayoutEnum::Home,
-            containers: $this->containers('homepage'),
-            widgets: $this->widgets('homepage'),
-        );
-    }
-
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function directory(string $themeKey, array $media): ThemeDemoPageDefinition
-    {
-        return new ThemeDemoPageDefinition(
-            surface: 'directory',
-            name: self::BRAND . ' Workflows',
-            title: 'Workflows — ' . self::BRAND,
-            slug: 'theme-' . $themeKey . '-directory',
-            content: $this->prose(
-                'Every workflow in the system',
-                'Browse the workflows, automations, and integrations teams run on Northwind System, organised by the surface they touch.',
-            ),
-            renderData: [
-                'summary' => 'A scannable index of the workflows, automation runs, and integrations available across Northwind System.',
-                'navigation' => $this->navigation(),
-                'footer' => $this->footer(),
-                'sections' => $this->sectionCopy('directory'),
-            ],
-            layout: LayoutEnum::Results,
-            containers: $this->containers('directory'),
-            widgets: $this->widgets('directory'),
-        );
-    }
-
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function detail(string $themeKey, array $media): ThemeDemoPageDefinition
-    {
-        return new ThemeDemoPageDefinition(
-            surface: 'detail',
-            name: self::BRAND . ' Workflow Scenario',
-            title: 'Release workflow evaluation | ' . self::BRAND,
-            slug: 'theme-' . $themeKey . '-detail',
-            content: $this->prose(
-                'How a product team can simplify release coordination',
-                'A representative hardware and software workflow showing triage, planning, and release in one system.',
-            ),
-            renderData: [
-                'summary' => 'An evaluation scenario for consolidating triage, planning, and release into a traceable workflow.',
-                'navigation' => $this->navigation(),
-                'footer' => $this->footer(),
-                'sections' => $this->sectionCopy('detail'),
-            ],
-            containers: $this->containers('detail'),
-            widgets: $this->widgets('detail'),
-        );
-    }
-
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function contact(string $themeKey, array $media): ThemeDemoPageDefinition
-    {
-        return new ThemeDemoPageDefinition(
-            surface: 'contact',
-            name: self::BRAND . ' Demo',
-            title: 'Request a demo — ' . self::BRAND,
-            slug: 'theme-' . $themeKey . '-contact',
-            content: $this->prose(
-                'Request a demo',
-                'Tell us how your team works today and a solutions engineer will map your workflows onto Northwind System live.',
-            ),
-            renderData: [
-                'summary' => 'Request a demo and a solutions engineer will walk your team through the system on your own workflows.',
-                'navigation' => $this->navigation(),
-                'footer' => $this->footer(),
-                'sections' => $this->sectionCopy('contact'),
-            ],
-            layout: LayoutEnum::System,
-            containers: $this->containers('contact'),
-            widgets: $this->widgets('contact'),
-        );
-    }
-
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function empty(string $themeKey, array $media): ThemeDemoPageDefinition
-    {
-        return new ThemeDemoPageDefinition(
-            surface: 'empty',
-            name: self::BRAND . ' No Results',
-            title: 'No matching workflows — ' . self::BRAND,
-            slug: 'theme-' . $themeKey . '-empty',
-            content: $this->prose(
-                'No workflows match that filter',
-                'A graceful empty state for a filtered workflow library with no matching results.',
-            ),
-            renderData: [
-                'summary' => 'No workflows match that filter yet — but the system can still point your team somewhere useful.',
-                'navigation' => $this->navigation(),
-                'footer' => $this->footer(),
-                'sections' => $this->sectionCopy('empty'),
-            ],
-            containers: $this->containers('empty'),
-            widgets: $this->widgets('empty'),
-        );
-    }
-
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function notFound(string $themeKey, array $media): ThemeDemoPageDefinition
-    {
-        return new ThemeDemoPageDefinition(
-            surface: 'not-found',
-            name: self::BRAND . ' 404',
-            title: 'Page not found — ' . self::BRAND,
-            slug: 'theme-' . $themeKey . '-404',
-            content: $this->recoveryProse(),
-            renderData: [
-                'summary' => 'That page has moved or never existed — here is the way back into the system.',
-                'navigation' => $this->navigation(),
-                'footer' => $this->footer(),
-                'sections' => $this->sectionCopy('not-found'),
-            ],
-            type: PageTypeEnum::NotFound,
-            layout: LayoutEnum::System,
-            containers: $this->containers('not-found'),
-            widgets: $this->widgets('not-found'),
-        );
-    }
-
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function cta(string $themeKey, array $media): ThemeDemoPageDefinition
-    {
-        return new ThemeDemoPageDefinition(
-            surface: 'cta',
-            name: self::BRAND . ' Get Started',
-            title: 'Run your team on the system — ' . self::BRAND,
-            slug: 'theme-' . $themeKey . '-cta',
-            content: $this->prose(
-                'Ready to run your team on one system?',
-                'A focused conversion page inviting teams to start a guided pilot on Northwind System.',
-            ),
-            renderData: [
-                'summary' => 'Ready to run your team on one system? Start a guided pilot on Northwind System.',
-                'navigation' => $this->navigation(),
-                'footer' => $this->footer(),
-                'sections' => $this->sectionCopy('cta'),
-            ],
-            containers: $this->containers('cta'),
-            widgets: $this->widgets('cta'),
-        );
-    }
-
-    /**
-     * @return array<string, array<string, mixed>>
-     */
-    private function containers(string $surface): array
-    {
-        $widgets = [];
-        $pageContentInserted = false;
-
-        foreach ($this->sectionsForSurface($surface) as $section) {
-            $widgets[] = [
-                'widget_key' => $section['key'],
-                'occurrence' => 1,
-            ];
-
-            if (($section['meta']['type'] ?? null) === 'hero') {
-                $widgets[] = $this->pageContentWidgetReference();
-                $pageContentInserted = true;
-            }
-        }
-
-        if (! $pageContentInserted) {
-            array_unshift($widgets, $this->pageContentWidgetReference());
-        }
-
-        return [
-            'header' => [
-                'meta' => ['navigation' => $this->navigation()],
-                'widgets' => [],
-            ],
-            'main' => [
-                'meta' => ['html_class' => 'dps-shell'],
-                'widgets' => $widgets,
-            ],
-            'footer' => [
-                'meta' => ['footer' => $this->footer()],
-                'widgets' => [],
-            ],
-        ];
-    }
-
-    /**
-     * @return list<array{method: string, args?: array<array-key, mixed>}>
-     */
-    private function widgets(string $surface): array
-    {
-        $widgets = [
-            ['method' => 'pageContentWidget'],
-        ];
-
-        foreach ($this->sectionsForSurface($surface) as $section) {
-            $widgets[] = [
-                'method' => 'bespokeContentWidget',
-                'args' => [
-                    $section['key'],
-                    $section['name'],
-                    $section['component'],
-                    $section['meta'],
-                ],
-            ];
-        }
-
-        return $widgets;
-    }
-
-    /**
-     * @return list<array{key: string, name: string, component: string, meta: array<string, mixed>}>
-     */
-    private function sectionsForSurface(string $surface): array
-    {
-        $resolvedSections = [];
-        $occurrenceByType = [];
-
-        foreach ($this->sectionCopy($surface) as $section) {
-            $type = $section['type'] ?? null;
-
-            if (! is_string($type) || ! array_key_exists($type, self::SECTION_WIDGETS)) {
-                continue;
-            }
-
-            $occurrenceByType[$type] = ($occurrenceByType[$type] ?? 0) + 1;
-            $occurrence = $occurrenceByType[$type];
-            $component = self::SECTION_WIDGETS[$type];
-
-            $resolvedSections[] = [
-                'key' => sprintf('platform-%s-%s-%d', $type, $surface, $occurrence),
-                'name' => sprintf('Platform %s (%s)', ucwords(str_replace('-', ' ', $type)), $surface),
-                'component' => $component->value,
-                'meta' => $section,
-            ];
-        }
-
-        return $resolvedSections;
-    }
-
-    /**
-     * Keep portable page copy immediately after the owned hero without
-     * repeating the page title as a second primary heading.
-     *
-     * @return array{widget_key: string, occurrence: int, meta: array{page_content: list<string>}}
-     */
-    private function pageContentWidgetReference(): array
+    private function story(array $story): array
     {
         return [
-            'widget_key' => 'page-content',
-            'occurrence' => 1,
-            'meta' => ['page_content' => ['content']],
+            [
+                'type' => 'hero',
+                'kicker' => $story['date'] . ', by ' . $story['author'],
+                'heading' => $story['title'],
+                'summary' => $story['summary'],
+                'backLabel' => 'All stories',
+                'backUrl' => self::STORIES_URL,
+            ],
+            [...$this->stories($story['surface']), 'heading' => 'Read on'],
+            $this->price(),
         ];
     }
 
-    /**
-     * @param  array<string, list<string>>  $media
-     * @param  array{title?: string, finding?: string, rows: list<array{name: string, status: string, detail: string, tone: string}>}|null  $fragment
-     * @return array<string, mixed>
-     */
-    private function heroSection(
-        string $kicker,
-        string $heading,
-        string $summary,
-        array $media,
-        string $mediaKey,
-        ?string $mediaAlt,
-        string $primaryUrl,
-        string $secondaryUrl = '',
-        string $secondaryLabel = '',
-        string $primaryLabel = 'Request a demo',
-        bool $withMedia = true,
-        ?array $fragment = null,
-    ): array {
-        $actions = [
-            ['label' => $primaryLabel, 'url' => $primaryUrl, 'style' => 'primary'],
-        ];
-
-        if ($secondaryUrl !== '' && $secondaryLabel !== '') {
-            $actions[] = ['label' => $secondaryLabel, 'url' => $secondaryUrl, 'style' => 'secondary'];
-        }
-
+    /** @return array<string, mixed> */
+    private function form(): array
+    {
         $section = [
-            'type' => 'hero',
-            'kicker' => $kicker,
-            'heading' => $heading,
-            'summary' => $summary,
-            'actions' => $actions,
+            ...BuildThemeDemoFormSectionAction::run(
+                themeKey: 'platform',
+                heading: 'Write to us',
+                summary: 'How many shops, which oven, and what you bake most. That is enough to begin.',
+                fallbackUrl: 'mailto:' . self::EMAIL,
+                fallbackLabel: 'Write to us',
+                successMessage: 'Thank you. We ring you on the next weekday between 1pm and 4pm.',
+            ),
+            'type' => 'contact-split',
+            'form_name' => 'Your bakery',
+            'form_description' => 'Please fill in every field.',
+            'fallback_message' => 'Write to ' . self::EMAIL . ' and we ring you back.',
+            'address_lines' => [self::BRAND, 'The Old Granary, Mill Wharf', 'Hexham', self::PHONE],
         ];
 
-        if ($fragment !== null) {
-            $section['fragment'] = $fragment;
+        $fields = $section['fields'];
+
+        foreach (SectionContent::rows($section, 'fields') as $position => $field) {
+            if (SectionContent::words($field, 'name') === 'enquiry_type') {
+                data_set($fields, $position . '.label', 'How many shops?');
+                data_set($fields, $position . '.options', ['one' => 'One', 'few' => 'Two to five', 'many' => 'More than five']);
+            }
         }
 
-        if ($withMedia) {
-            $section['mediaUrl'] = $media[$mediaKey][0] ?? null;
-            $section['mediaAlt'] = $mediaAlt;
+        $section['fields'] = $fields;
+
+        if (! CapellCore::isPackageAvailable('capell-app/form-builder')) {
+            unset($section['form_handle']);
         }
 
         return $section;
     }
 
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     * @return array<string, mixed>
-     */
-    private function systemHeroSection(string $heading, string $summary, array $media, string $mediaKey): array
+    private function page(string $surface, string $name, string $title, string $summary, string $content = '', string $picture = 'day', PageTypeEnum $type = PageTypeEnum::Default, LayoutEnum $layout = LayoutEnum::Default): ThemeDemoPageDefinition
     {
-        $image = $media[$mediaKey][0] ?? $media['hero'][0];
-
-        return [
-            'type' => 'system-hero',
-            'heading' => $heading,
-            'summary' => $summary,
-            'image' => $image,
-            'imageAlt' => 'Northwind System workspace surface',
-            'items' => [
-                ['title' => 'Work surface', 'summary' => 'Inbox, issues, and reviews in one triage view, so nothing waits in a second tool.'],
-                ['title' => 'Planning surface', 'summary' => 'Roadmaps and cycles that draw straight from the work in flight, never a stale copy.'],
-                ['title' => 'Automation surface', 'summary' => 'Rules and agents that route, draft, and close work the moment conditions are met.'],
+        return new ThemeDemoPageDefinition(
+            surface: $surface,
+            name: self::BRAND . ' ' . $name,
+            title: $title,
+            slug: ltrim(self::HOME_URL, '/') . match ($surface) {
+                'homepage' => '',
+                'not-found' => '-404',
+                default => '-' . $surface,
+            },
+            content: $content,
+            renderData: [
+                'summary' => $summary,
+                'page_image' => 'bakery/' . $picture . '-1',
+                'navigation' => $this->navigation(),
+                'footer' => $this->footer(),
+                'sections' => $this->sectionCopy($surface),
             ],
-        ];
+            type: $type,
+            layout: $layout,
+            containers: $this->containers($surface),
+            widgets: $this->widgets($surface),
+        );
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    private function workflowRailsSection(string $heading, string $summary): array
+    /** @return array<string, array<string, mixed>> */
+    private function containers(string $surface): array
     {
-        return [
-            'type' => 'workflow-rails',
-            'heading' => $heading,
-            'summary' => $summary,
-            'items' => [
-                ['title' => 'Triage rail', 'summary' => 'New issues land, get scored, and route to the right owner before standup.'],
-                ['title' => 'Review rail', 'summary' => 'Pull requests and design reviews queue with context and clear next actions.'],
-                ['title' => 'Release rail', 'summary' => 'Cut a release, generate notes, and notify every channel from one action.'],
-                ['title' => 'Incident rail', 'summary' => 'Declare, assign, and timeline an incident without leaving the workspace.'],
-            ],
-        ];
-    }
+        $widgets = array_map(static fn (array $section): array => ['widget_key' => $section['key'], 'occurrence' => 1], $this->sections($surface));
 
-    /**
-     * @return array<string, mixed>
-     */
-    private function agentsAutomationSection(string $heading, string $summary): array
-    {
-        return [
-            'type' => 'agents-automation',
-            'heading' => $heading,
-            'summary' => $summary,
-            'items' => [
-                ['title' => 'Triage agent', 'summary' => 'Reads incoming issues, sets priority and labels, and assigns the right team.', 'meta' => 'Runs on every new issue', 'care_note' => 'Reversible · audited'],
-                ['title' => 'Standup digest', 'summary' => 'Drafts a daily summary of what moved, what stalled, and what needs a decision.', 'meta' => 'Scheduled · 09:00 local', 'care_note' => 'Posts to your channel'],
-                ['title' => 'Release notes writer', 'summary' => 'Turns merged work into clean changelog entries the moment a release is cut.', 'meta' => 'Triggered on release', 'care_note' => 'Editable before publish'],
-            ],
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function planningRoadmapSection(string $heading, string $summary, string $url): array
-    {
-        return [
-            'type' => 'planning-roadmap',
-            'heading' => $heading,
-            'summary' => $summary,
-            'url' => $url,
-            'label' => 'View the full roadmap',
-            'items' => [
-                ['title' => 'Now', 'summary' => 'Inbox triage and review rails shipping to every workspace this cycle.'],
-                ['title' => 'Next', 'summary' => 'Automation marketplace and shared agent templates for cross-team workflows.'],
-                ['title' => 'Later', 'summary' => 'Custom security evidence packs and per-region data residency controls.'],
-            ],
-        ];
-    }
-
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     * @return array<string, mixed>
-     */
-    private function changelogIntegrationsSection(string $heading, string $summary, array $media): array
-    {
-        $images = array_values(array_unique(array_merge($media['listing'], $media['proof'])));
-
-        $entries = [
-            ['title' => 'Linked to your repos', 'summary' => 'Two-way sync with your code host keeps issues, branches, and PRs in step.', 'meta' => 'v4.8'],
-            ['title' => 'Wired into chat', 'summary' => 'Chat notifications fire from the same rules that move the work.', 'meta' => 'v4.7'],
-            ['title' => 'Auto-written changelog', 'summary' => 'Every release ships with notes generated from the work that landed in it.', 'meta' => 'v4.6'],
-        ];
-
-        $items = [];
-
-        foreach ($entries as $index => $entry) {
-            $image = $images[$index % max(count($images), 1)] ?? null;
-            $items[] = [
-                ...$entry,
-                'image' => $image,
-                'imageAlt' => $entry['title'],
-            ];
+        // Every page opens with a section that carries its only main heading, so the text follows without one. Core puts
+        // words of its own on an error page without any, and the opening has said it already.
+        if ($surface !== 'not-found') {
+            array_splice($widgets, 1, 0, [['widget_key' => 'page-content', 'occurrence' => 1, 'meta' => ['page_content' => ['content']]]]);
         }
 
         return [
-            'type' => 'changelog-integrations',
-            'heading' => $heading,
-            'summary' => $summary,
-            'items' => $items,
+            'header' => ['meta' => ['navigation' => $this->navigation()], 'widgets' => []],
+            'main' => ['meta' => ['html_class' => 'dps-shell'], 'widgets' => $widgets],
+            'footer' => ['meta' => ['footer' => $this->footer()], 'widgets' => []],
         ];
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    private function securityProofSection(string $heading, string $summary): array
+    /** @return list<array{method: string, args?: array<array-key, mixed>}> */
+    private function widgets(string $surface): array
     {
         return [
-            'type' => 'security-proof',
-            'heading' => $heading,
-            'summary' => $summary,
-            'evidence_label' => 'Procurement evidence categories',
-            'badges' => [
-                'Identity review',
-                'Audit review',
-                'Data review',
-                'Reliability review',
-            ],
-            'items' => [
-                [
-                    'title' => 'Identity and access',
-                    'summary' => "Map sign-in, provisioning, role boundaries, and access review against the buyer's identity requirements.",
-                    'meta' => 'Configuration walkthrough',
-                ],
-                [
-                    'title' => 'Audit and change history',
-                    'summary' => 'Walk through the events, exports, and review points available for operational investigation.',
-                    'meta' => 'Export and retention review',
-                ],
-                [
-                    'title' => 'Data governance',
-                    'summary' => 'Review retention, subprocessors, regional handling, and deletion expectations before a pilot starts.',
-                    'meta' => 'Policy and vendor review',
-                ],
-            ],
+            ['method' => 'pageContentWidget'],
+            ...array_map(static fn (array $section): array => [
+                'method' => 'bespokeContentWidget',
+                'args' => [$section['key'], $section['name'], $section['component'], $section['meta']],
+            ], $this->sections($surface)),
         ];
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    private function proofSection(string $heading, string $summary): array
+    /** @return list<array{key: string, name: string, component: string, meta: array<string, mixed>}> */
+    private function sections(string $surface): array
     {
-        return [
-            'type' => 'proof',
-            'heading' => $heading,
-            'summary' => $summary,
-            'items' => [
-                ['value' => 'Traceable', 'label' => 'Every roadmap promise links back to owned work and a visible release decision.'],
-                ['value' => 'Reversible', 'label' => 'Automated actions expose their changes, review points, and recovery path.'],
-                ['value' => 'Responsive', 'label' => 'A solutions engineer maps the pilot around the team\'s real workflow and review needs.'],
-            ],
-        ];
-    }
+        $sections = [];
+        $times = [];
 
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     * @return array<string, mixed>
-     */
-    private function contentListingSection(string $heading, string $summary, array $media): array
-    {
-        $images = array_values(array_unique(array_merge($media['listing'], $media['proof'])));
+        foreach ($this->sectionCopy($surface) as $section) {
+            $type = is_string($section['type']) ? $section['type'] : '';
+            $times[$type] = ($times[$type] ?? 0) + 1;
+            $component = $type === 'contact-split'
+                ? FoundationSectionWidgetComponentEnum::ContactSplit->value
+                : WidgetComponentEnum::from('capell.widget.platform.' . $type)->value;
 
-        $entries = [
-            ['title' => 'Auto-route incoming issues', 'category' => 'Automation', 'summary' => 'Score, label, and assign new issues the moment they land in the inbox.'],
-            ['title' => 'Sync issues with your code host', 'category' => 'Integration', 'summary' => 'Keep branches, pull requests, and issues in step across both tools.'],
-            ['title' => 'Security review playbook', 'category' => 'Security', 'summary' => 'A repeatable checklist that gathers the evidence procurement asks for.'],
-        ];
-
-        $items = [];
-
-        foreach ($entries as $index => $entry) {
-            $image = $images[$index % max(count($images), 1)] ?? null;
-            $items[] = [
-                ...$entry,
-                'url' => '#workflow-rails',
-                'image' => $image,
-                'imageAlt' => $entry['title'],
+            $sections[] = [
+                'key' => sprintf('platform-%s-%s-%d', $type, $surface, $times[$type]),
+                'name' => sprintf('Platform %s (%s)', ucwords(str_replace('-', ' ', $type)), $surface),
+                'component' => $component,
+                'meta' => $section,
             ];
         }
 
-        return [
-            'type' => 'content-listing',
-            'kicker' => 'Workflow library',
-            'heading' => $heading,
-            'summary' => $summary,
-            'items' => $items,
-        ];
+        return $sections;
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    private function newsletterSection(string $heading, string $summary): array
-    {
-        return [
-            'type' => 'newsletter',
-            'heading' => $heading,
-            'summary' => $summary,
-            'action' => '#newsletter',
-            'email_label' => 'Email address',
-            'button' => 'Subscribe',
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function ctaSection(string $heading, string $summary, string $primaryUrl, string $secondaryUrl, string $secondaryLabel): array
-    {
-        return [
-            'type' => 'cta',
-            'heading' => $heading,
-            'summary' => $summary,
-            'url' => $primaryUrl,
-            'label' => 'Request a demo',
-            'actions' => [
-                ['label' => 'Request a demo', 'url' => $primaryUrl, 'style' => 'primary'],
-                ['label' => $secondaryLabel, 'url' => $secondaryUrl, 'style' => 'secondary'],
-            ],
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
+    /** @return array<string, mixed> */
     private function navigation(): array
     {
         return [
             'brand' => self::BRAND,
-            'brandName' => self::BRAND,
             'homeUrl' => self::HOME_URL,
             'items' => [
-                ['label' => 'Workflows', 'url' => self::HOME_URL . '#workflow-rails'],
-                ['label' => 'Workflow library', 'url' => self::HOME_URL . '-directory'],
-                ['label' => 'Integrations', 'url' => self::HOME_URL . '#changelog-integrations'],
-                ['label' => 'Security', 'url' => self::HOME_URL . '#security-proof'],
+                ['label' => 'A working day', 'url' => self::HOME_URL . '#workflow-rails'],
+                ['label' => 'Prices', 'url' => self::PRICES_URL],
+                ['label' => 'Stories', 'url' => self::STORIES_URL],
+                ['label' => 'Contact', 'url' => self::CONTACT_URL],
             ],
-            'ctaLabel' => 'Request a demo',
-            'ctaUrl' => '/theme-platform-contact',
-            'consultationUrl' => '/theme-platform-contact',
+            'ctaLabel' => 'Try it free',
+            'ctaUrl' => self::CONTACT_URL,
         ];
     }
 
-    /**
-     * @return array<string, mixed>
-     */
+    /** @return array<string, mixed> */
     private function footer(): array
     {
-        $columns = [
-            [
-                'heading' => 'Product',
-                'title' => 'Product',
-                'links' => [
-                    ['label' => 'Workflows', 'url' => self::HOME_URL . '#workflow-rails'],
-                    ['label' => 'Workflow library', 'url' => self::HOME_URL . '-directory'],
-                    ['label' => 'Integrations', 'url' => self::HOME_URL . '#changelog-integrations'],
-                ],
-            ],
-            [
-                'heading' => 'Trust',
-                'title' => 'Trust',
-                'links' => [
-                    ['label' => 'Security', 'url' => self::HOME_URL . '#security-proof'],
-                    ['label' => 'Workflow scenario', 'url' => '/theme-platform-detail'],
-                    ['label' => 'Changelog', 'url' => self::HOME_URL . '#changelog-integrations'],
-                ],
-            ],
-            [
-                'heading' => 'Company',
-                'title' => 'Company',
-                'links' => [
-                    ['label' => 'Request a demo', 'url' => '/theme-platform-contact'],
-                    ['label' => self::SOLUTIONS_EMAIL, 'url' => 'mailto:' . self::SOLUTIONS_EMAIL],
-                ],
-            ],
-        ];
-
         return [
             'brand' => self::BRAND,
-            'brandName' => self::BRAND,
-            'summary' => 'The operating surface for product teams. Workflows, automation, roadmaps, and security in one place.',
-            'items' => $columns,
-            'columns' => $columns,
-            'note' => self::BRAND . '. The operating surface for product teams.',
+            'summary' => 'Ring us from 3am:',
+            'contactLinks' => [
+                ['label' => self::PHONE, 'url' => 'tel:01632960340'],
+                ['label' => self::EMAIL, 'url' => 'mailto:' . self::EMAIL],
+            ],
+            'note' => '© ' . now()->year . ' ' . self::BRAND . ' Ltd',
+            'legalLinks' => [
+                ['label' => 'What we store', 'url' => self::PRICES_URL . '#security-proof'],
+            ],
+            'items' => [
+                [
+                    'title' => 'Product',
+                    'links' => [
+                        ['label' => 'Oven plan', 'url' => self::HOME_URL . '#workflow-rails'],
+                        ['label' => 'Shelf count', 'url' => self::HOME_URL . '#bar-chart'],
+                        ['label' => 'Prices', 'url' => self::PRICES_URL],
+                    ],
+                ],
+                [
+                    'title' => 'Stories',
+                    'links' => array_map(static fn (array $story): array => ['label' => $story['title'], 'url' => self::HOME_URL . '-' . $story['surface']], PlatformDemoStories::all()),
+                ],
+                [
+                    'title' => 'Help',
+                    'links' => [
+                        ['label' => 'Setting up', 'url' => self::CONTACT_URL . '#system-hero'],
+                        ['label' => 'Your numbers', 'url' => self::PRICES_URL . '#security-proof'],
+                        ['label' => 'Contact', 'url' => self::CONTACT_URL],
+                    ],
+                ],
+            ],
         ];
-    }
-
-    private function prose(string $heading, string $summary): string
-    {
-        return sprintf('<h2>%s</h2><p>%s</p>', e($heading), e($summary));
-    }
-
-    private function recoveryProse(): string
-    {
-        return '<p>Pick a route back into the system:</p>'
-            . '<ul>'
-            . '<li><a href="/theme-platform">Back to Northwind System</a></li>'
-            . '<li><a href="/theme-platform-directory">Browse the workflow library</a></li>'
-            . '<li><a href="/theme-platform-contact">Request a guided demo</a></li>'
-            . '</ul>';
     }
 }

@@ -22,6 +22,11 @@ Theme Platform is an **Available** Capell theme in the **Capell Themes** product
 - `Capell\ThemePlatform\PlatformThemeServiceProvider`
 - `Capell\ThemePlatform\Providers\ConsoleServiceProvider`
 
+### Filament classes
+
+- `PlatformWidgetContentExtender`
+- `StoredContent`
+
 ### Actions
 
 - `InstallPlatformThemeDemoAction`
@@ -47,10 +52,15 @@ Theme Platform is an **Available** Capell theme in the **Capell Themes** product
 
 ### Blade views
 
+- `packages/theme-platform/resources/views/components/band.blade.php`
+- `packages/theme-platform/resources/views/components/buttons.blade.php`
+- `packages/theme-platform/resources/views/components/entries.blade.php`
+- `packages/theme-platform/resources/views/components/links.blade.php`
+- `packages/theme-platform/resources/views/components/panel.blade.php`
 - `packages/theme-platform/resources/views/footer.blade.php`
 - `packages/theme-platform/resources/views/header/index.blade.php`
-- `packages/theme-platform/resources/views/page.blade.php`
 - `packages/theme-platform/resources/views/sections/agents-automation.blade.php`
+- `packages/theme-platform/resources/views/sections/bar-chart.blade.php`
 - `packages/theme-platform/resources/views/sections/changelog-integrations.blade.php`
 - `packages/theme-platform/resources/views/sections/content-listing.blade.php`
 - `packages/theme-platform/resources/views/sections/cta.blade.php`

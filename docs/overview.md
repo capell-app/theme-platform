@@ -2,15 +2,19 @@
 
 <!-- prettier-ignore-start -->
 
-A software company that sells to teams gets a home page where a framed window with a title bar shows the product, beside a headline you write. The window holds a picture you add, or a small table of integrations with a status for each, typed in by you.
+A software company gets a home page that tells one working day of its customers. It opens at night, with a photograph and a screen of the product written as text, and the background changes from dusk to daylight as you read down the page.
 
-Further blocks cover workflow steps, automation, a changelog and a security section. You write every heading and entry, including the label beside each changelog entry and the roadmap columns, such as Now, Next and Later. The small labels above most blocks, such as Security proof, are fixed wording. You place the blocks in Layout Builder, the page builder. A block left empty shows nothing. The exceptions are the latest content list, which says nothing has been published yet, and the newsletter block, which needs the Newsletter package and prints the label Product updates. Without footer blocks of your own, the footer shows only your site title.
+Every section can carry a time of day and one of seven backgrounds. You choose the background for each section, and the text on it stays readable.
 
-Platform, the default look, is dark, with near-white text and periwinkle blue accents on a blue-tinted black. Ember is dark too, in burnt orange and light orange on a brown-tinted black. Daylight is the light look, with ink text on a pale blue-white page.
+You place the sections in Layout Builder, the page builder, and fill in their words and pictures there. There are sections for a timetable, a customer's words, wide pictures and one price, and for a small bar chart. Others hold updates, plans, safeguards and a list of pages. The bar chart draws up to 12 bars from numbers you type in, and a screen reader reads them as a table.
+
+A section left empty shows nothing. The exceptions are the list of pages, which says nothing has been published yet, and the newsletter section, which needs the Newsletter package.
+
+Platform, the default look, is night plum with dawn rose and lamp yellow. Ember is dark, in burnt orange. Daylight is the light look, with ink text on a pale blue-white page. Each look has a dark mode.
 
 ## What this theme gives you
 
-A sleek, near-black look for software products and platforms. It gives your site a refined, product-led direction tuned for system and automation tools.
+A home page told as one working day, from a night photograph to daylight, for software that people use while they work.
 
 ## How to use it
 
@@ -25,22 +29,22 @@ To recover the previous design, reopen the previous theme's management entry, se
 
 ## What it adds
 
-- System heroes, workflow rails, and planning roadmaps.
-- Changelog, integrations, and security-proof sections.
-- Product heroes, agent and automation cards, proof and calls to action, with portable demo content.
+- A photograph with a screen of the product, a timetable, a customer's words, wide pictures, a small bar chart and one price.
+- Sections for updates, a list of pages, plans, safeguards, automation and a newsletter.
+- A time of day and a background, from night to daylight, for every section. Both are your choice.
 
 ## Good to know
 
 - Built on **Foundation Theme** - install that first.
 - Private theme preview keeps the current site theme selected until you choose **Apply**.
 - Your text and images stay yours; the theme only changes the design.
-- Sections show only the content you add. A section placed without its items stays hidden from visitors, and a button without a link is left out.
+- Sections show only the content you add, and everything you wrote before this look is still there. A section placed without its items stays hidden from visitors, and a button without a link is left out.
 
 ## Try fictional demo content safely
 
 Use private theme Preview for existing content. Ask a developer to follow [safe demo setup](../../theme-foundation/docs/demo-setup.md) in a disposable local site when you want fictional sample pages instead.
 
-A scoped demo run writes sample pages, widgets and demo layouts, including on repeats, and can adopt the site recovery page. An unscoped run refuses existing sites; a scoped run preserves site configuration unless the developer deliberately chooses the documented overwrite option. Review the target, languages and domains together before setup.
+A scoped demo run writes sample pages, sections and demo layouts for that site, and can fill the site recovery page while it still has its first text. A repeat refreshes what nobody has changed and leaves everything else alone. An unscoped run refuses existing sites; a scoped run preserves site configuration unless the developer deliberately chooses the documented overwrite option. Review the target, languages and domains together before setup.
 
 ---
 

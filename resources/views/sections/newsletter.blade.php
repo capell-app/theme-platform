@@ -1,41 +1,40 @@
-<section
-    id="newsletter"
-    class="dps-section dps-section-field"
+@php
+    use Capell\ThemePlatform\Enums\SectionTone;
+    use Capell\ThemePlatform\Support\SectionContent;
+
+    $words = static fn (string $key, string $line): string => SectionContent::words($section, $key) ?: (string) __('capell-theme-platform::sections.newsletter.' . $line);
+@endphp
+
+<x-capell-theme-platform::band
+    :section="[...(array) $section, 'heading' => $words('heading', 'heading')]"
+    name="newsletter"
+    :tone="SectionTone::Rose"
+    beside
 >
-    <div class="dps-section-inner dps-split">
-        <div>
-            <p class="dps-kicker">{{ __('capell-theme-platform::sections.newsletter.kicker') }}</p>
-            <h2>
-                {{ data_get($section, 'heading', __('capell-theme-platform::sections.newsletter.heading')) }}
-            </h2>
-            @if (filled(data_get($section, 'summary')))
-                <p class="dps-lede">{{ data_get($section, 'summary') }}</p>
-            @endif
-        </div>
-        <x-capell::newsletter-form
-            :fallback-action="(string) data_get($section, 'action', '')"
-            class="dps-form"
+    <x-capell::newsletter-form
+        :fallback-action="SectionContent::words($section, 'action')"
+        class="dps-form"
+    >
+        <label
+            for="dps-newsletter-email"
+            >{{ $words('email_label', 'email_label') }}</label
         >
-            <label for="dps-newsletter-email">
-                {{ data_get($section, 'email_label', __('capell-theme-platform::sections.newsletter.email_label')) }}
-            </label>
-            <input
-                id="dps-newsletter-email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                placeholder="{{ __('capell-theme-platform::sections.newsletter.placeholder') }}"
-                required
-            />
-            <button
-                class="dps-button"
-                type="submit"
-            >
-                {{ data_get($section, 'button', __('capell-theme-platform::sections.newsletter.button')) }}
-            </button>
-            @if (filled(data_get($section, 'note')))
-                <p class="dps-form-note">{{ data_get($section, 'note') }}</p>
-            @endif
-        </x-capell::newsletter-form>
-    </div>
-</section>
+        <input
+            id="dps-newsletter-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="{{ __('capell-theme-platform::sections.newsletter.placeholder') }}"
+            required
+        />
+        <button
+            class="dps-button"
+            type="submit"
+        >
+            {{ $words('button', 'button') }}
+        </button>
+        @if (SectionContent::words($section, 'note') !== '')
+            <p class="dps-form-note">{{ SectionContent::words($section, 'note') }}</p>
+        @endif
+    </x-capell::newsletter-form>
+</x-capell-theme-platform::band>

@@ -14,7 +14,6 @@ final class ThemePlatformHealthCheck implements ChecksExtensionHealth
 {
     /** @var list<string> */
     private const array REQUIRED_VIEW_FILES = [
-        'resources/views/page.blade.php',
         'resources/views/sections/navigation.blade.php',
         'resources/views/sections/hero.blade.php',
         'resources/views/sections/system-hero.blade.php',
@@ -24,10 +23,17 @@ final class ThemePlatformHealthCheck implements ChecksExtensionHealth
         'resources/views/sections/changelog-integrations.blade.php',
         'resources/views/sections/security-proof.blade.php',
         'resources/views/sections/proof.blade.php',
+        'resources/views/sections/bar-chart.blade.php',
         'resources/views/sections/content-listing.blade.php',
         'resources/views/sections/newsletter.blade.php',
         'resources/views/sections/cta.blade.php',
         'resources/views/sections/footer.blade.php',
+        // The parts that every section is made of.
+        'resources/views/components/band.blade.php',
+        'resources/views/components/buttons.blade.php',
+        'resources/views/components/entries.blade.php',
+        'resources/views/components/links.blade.php',
+        'resources/views/components/panel.blade.php',
         // Layout-native chrome and the validated package widget dispatcher.
         'resources/views/header/index.blade.php',
         'resources/views/footer.blade.php',
