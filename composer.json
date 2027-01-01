@@ -6,9 +6,9 @@
     "require": {
         "php": "^8.4",
         "capell-app/core": "^1.0.87",
-        "capell-app/theme-foundation": "^1.0.66",
+        "capell-app/theme-foundation": "^1.0.67",
         "capell-app/frontend": "^1.0",
-        "capell-app/layout-builder": "^1.0.67"
+        "capell-app/layout-builder": "^1.0.68"
     },
     "suggest": {
         "capell-app/form-builder": "Shows a form on the contact page of the demo.",

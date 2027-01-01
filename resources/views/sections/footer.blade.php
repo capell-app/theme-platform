@@ -47,7 +47,10 @@
             </div>
 
             @if ($note !== '' || $legalLinks !== [])
-                <div class="dps-footer-base">
+                <div
+                    class="dps-footer-base"
+                    data-privacy-consent-place
+                >
                     @if ($note !== '')
                         <p>{{ $note }}</p>
                     @endif

@@ -36,6 +36,7 @@ beforeEach(function (): void {
     $provider = new PlatformThemeServiceProvider(app());
     $provider->register();
     $provider->boot(resolve(ThemeRegistry::class));
+
     test()->actingAsAdmin();
 });
 
@@ -75,20 +76,14 @@ function platformStillHolds(mixed $saved, mixed $stored): bool
 
     $saved = is_array($saved) ? (array_is_list($stored) ? array_values($saved) : $saved) : [];
 
-    foreach ($stored as $key => $value) {
-        if (! array_key_exists($key, $saved) || ! platformStillHolds($saved[$key], $value)) {
-            return false;
-        }
-    }
-
-    return true;
+    return array_all($stored, fn ($value, $key): bool => array_key_exists($key, $saved) && platformStillHolds($saved[$key], $value));
 }
 
 /** @return array<string, array{array<string, mixed>&array{type: string}}> */
 function platformStoredSections(): array
 {
     /** @var array<string, array<string, mixed>&array{type: string}> $stored */
-    $stored = json_decode((string) file_get_contents(dirname(__DIR__) . '/Fixtures/sections-made-before.json'), true, flags: JSON_THROW_ON_ERROR);
+    $stored = json_decode((string) file_get_contents(__DIR__ . '/../Fixtures/sections-made-before.json'), true, flags: JSON_THROW_ON_ERROR);
 
     return array_map(static fn (array $section): array => [$section], $stored);
 }
@@ -133,20 +128,21 @@ it('refuses an unsafe address that the owner types, and keeps the one that was s
 
 it('saves the time, the background and the numbers of a bar chart', function (): void {
     [$editor, $widget] = platformOpenedSection(WidgetComponentEnum::BarChart->value, ['heading' => 'Left over', 'bars' => [['label' => 'Mon', 'first' => 30, 'second' => 4]]]);
-    $rows = $editor->get('inspectorWidgetData.meta.bars');
-    $row = 'inspectorWidgetData.meta.bars.' . array_key_first(is_array($rows) ? $rows : []);
+    $row = static fn (): string => 'inspectorWidgetData.meta.bars.' . array_key_first((array) $editor->get('inspectorWidgetData.meta.bars'));
 
-    $editor->set('inspectorWidgetData.meta.time', '2pm')
-        ->set('inspectorWidgetData.meta.tone', SectionTone::Lamp->value)
-        ->set($row . '.first', '44.5')
-        ->call('saveInspectorWidget')
-        ->assertHasNoErrors();
+    // The numbers stand beside the page, the look in the full-screen form.
+    $editor->set($row() . '.first', '44.5')
+        ->call('editInspectorWidgetFullScreen')
+        ->set('mountedActions.0.data.meta.time', '2pm')
+        ->set('mountedActions.0.data.meta.tone', SectionTone::Lamp->value)
+        ->callMountedAction()
+        ->assertHasNoActionErrors();
 
     $html = view('capell-theme-platform::sections.bar-chart', ['section' => $widget->refresh()->meta])->render();
 
     expect($html)->toContain('dps-tone-lamp')->toContain('2pm')->toContain('44.5');
 
-    $editor->set($row . '.first', 'many')->call('saveInspectorWidget')->assertHasErrors();
+    $editor->set($row() . '.first', 'many')->call('saveInspectorWidget')->assertHasErrors();
 });
 
 it('shows at most six fields of a section at first, and no name twice', function (WidgetComponentEnum $component): void {
@@ -159,8 +155,9 @@ it('says in the panel of a hero what is chosen, and how much its product screen 
     [$editor] = platformOpenedSection(WidgetComponentEnum::Hero->value, ['heading' => 'Heading', 'variant' => 'photograph', 'backLabel' => 'To the start', 'fragment' => ['rows' => [['name' => 'Rye'], ['name' => 'Spelt']]]]);
     $line = static fn (string $words): string => 'title="' . e($words) . '"';
 
+    // Its style is changed in the full-screen form, and the panel names what is chosen there.
     expect($editor->html())
-        ->toContain($line(__('capell-theme-platform::widget_form.style_photograph') . ', ' . __('capell-theme-platform::widget_form.tone_night')))
+        ->toContain(e(__('capell-theme-platform::widget_form.style') . ': ' . __('capell-theme-platform::widget_form.style_photograph')))
         ->toContain($line('To the start'))
         ->toContain($line('2 rows'));
 });

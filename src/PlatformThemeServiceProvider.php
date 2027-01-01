@@ -132,6 +132,7 @@ final class PlatformThemeServiceProvider extends AbstractThemeServiceProvider
             assets: ['css' => PackagedThemeStylesheet::publicPath(self::THEME_KEY)],
             runtime: FrontendRuntime::Blade,
             frontend: [
+                'colourUses' => ['primaryColor' => 'capell-theme-platform::theme.primary_colour_use'],
                 'runtime' => ['uses_foundation_script' => true],
                 'editor' => StandardThemeEditorSchema::withExtraTokens(
                     groups: ['identity' => ['windowChrome']],
@@ -179,7 +180,7 @@ final class PlatformThemeServiceProvider extends AbstractThemeServiceProvider
         }
 
         // After the theme's translations are loaded, so the registry reads them even when it was resolved first.
-        $this->registerWidgetPickerCopy('capell-theme-platform', 'Platform', array_column(WidgetComponentEnum::cases(), 'value', 'name'), static fn (string $key, string $field): mixed => trans('capell-theme-platform::widget_picker.' . $key . '.' . $field), array_combine(array_column(WidgetComponentEnum::cases(), 'name'), array_map(static fn (WidgetComponentEnum $widget): string => $widget->icon(), WidgetComponentEnum::cases())));
+        $this->registerWidgetPickerCopy('capell-theme-platform', 'Platform', array_column(WidgetComponentEnum::cases(), 'value', 'name'), static fn (string $key, string $field): mixed => trans('capell-theme-platform::widget_picker.' . $key . '.' . $field), array_combine(array_column(WidgetComponentEnum::cases(), 'name'), array_map(static fn (WidgetComponentEnum $widget): string => $widget->icon(), WidgetComponentEnum::cases())), []);
 
         $this->registerModelInterceptors();
     }

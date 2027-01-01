@@ -2,9 +2,17 @@
 
 ## Unreleased
 
+- The form of a widget no longer offers words, buttons or a picture that its page does not show. What was already filled in stays.
+- With Privacy Centre, the **Cookie settings** link stands with the legal links at the foot of the page.
+- The space between the sections is about a third smaller on a wide window.
+- The picture that opens a page's text stands beside the words as soon as there is room for both, also on a tablet. The other half of the page was empty.
+- The search page and the opening have the ground of the other pages, light and dark. In dark mode search was brown.
+- The title of a page is never too large for its column. A long word could break in the middle.
+- The header stays on one line with a long name or long menu words. What does not fit goes into the menu.
 - Links in written text keep this theme's own colour in dark mode.
 - With the Daylight look, a site's own logo can be read on the header and footer. They are dark in light mode too, and the logo was chosen for a pale page.
 - The picture that opens a page's text stays inside its column on a phone. In a layout with side space its right edge was cut off.
+- The colours window of the visual editor says what **Primary colour** is for: the evening backgrounds, and links and small marks on pale sections.
 - The form of a section shows its words, buttons and picture first. Style, time of day, background colours and the small line are under **Look**, the screen of the product has a group of its own, and the way back is offered on every page but the home page, or where it holds words.
 - The theme's listing names Form Builder, which the contact page of its demo uses when it is installed.
 - The label above a heading is as large as the text of its section. It was a little smaller.
@@ -35,7 +43,7 @@
 - Every page shows the site's own name, logo, menus, footer text, contact details and social links. A block prints only the words you gave it, so its small heading and button labels no longer appear by themselves.
 - The theme's own styles work as soon as it is applied, without building the front end again, and the site's own stylesheet stays linked.
 - The logo suits the colour behind it. On a dark header or footer your inverted logo is shown. Without one, the ordinary logo stands on a white plate.
-- Requires Theme Foundation 1.0.66 or later, which has a class this theme uses.
+- Requires Theme Foundation 1.0.67 or later, which has a class this theme uses.
 - Your own pages take the colours of the chosen palette between the header and footer. In light mode their headings were nearly white on a pale page.
 - The phone menu closes with Escape and when a visitor chooses a link.
 

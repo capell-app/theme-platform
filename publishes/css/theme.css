@@ -144,6 +144,72 @@ html:not(.dark) .site-logo--light-mode-on-black,
         background: var(--site-chrome-paper);
     }
 }
+/*
+ * One column for a whole page of a child theme. Its sections have a width and side space of their own, and the site's
+ * header and footer, the opening of a page, the breadcrumb and Foundation's widgets start and end on the same lines.
+ * A theme names both as --site-column and --site-gutter. A width that an owner chose has another class and stays.
+ */
+:is(
+        .capell-product-header__inner,
+        .capell-product-footer > div,
+        .capell-footer-sub-footer > div,
+        .widget > div,
+        .hero-item div,
+        .search-main
+    ).px-\[6\%\].xl\:container {
+    margin-inline: auto;
+    max-width: var(--site-column);
+    padding-inline: var(--site-gutter);
+    width: 100%;
+}
+
+/* Under a breadcrumb the page's text follows at once, without the space it needs under a header. */
+.capell-widget-runtime:has(.capell-page-breadcrumbs)
+    + .capell-widget-runtime
+    .capell-page-content
+    > div {
+    padding-block-start: 0;
+}
+
+/* The big opening of a page takes these when nobody chose colours for it. */
+body:has(.rco-shell, .rr-shell, .dps-shell, .eser-shell) {
+    --site-opening-paper: var(--foundation-page-bg);
+    --site-opening-accent: var(--foundation-primary-action);
+    --site-opening-ink: var(--foundation-heading-fg);
+}
+
+/* Knowledge's column; the other themes name theirs in their own stylesheet. */
+body:has(.rr-shell) {
+    --site-column: 90rem;
+    --site-gutter: clamp(1.25rem, 4.45vw, 4rem);
+}
+
+body:has(.dps-shell) {
+    --site-column: 82.5rem;
+    --site-gutter: clamp(1.25rem, 4.5vw, 3.75rem);
+}
+
+/* The whole page has one ground, also where Foundation or another package draws: the opening, a page's text, search. */
+body:has(.dps-shell) {
+    --foundation-page-bg: var(--dps-warm);
+    --foundation-surface-bg: var(--dps-sheet);
+    --foundation-card-bg: var(--dps-sheet);
+    --foundation-muted-bg: var(--dps-noon);
+    --foundation-heading-fg: var(--dps-ink);
+    --foundation-body-fg: var(--dps-ink);
+    --foundation-muted-fg: color-mix(
+        in srgb,
+        var(--dps-ink) 80%,
+        var(--dps-warm)
+    );
+    --foundation-border: color-mix(
+        in srgb,
+        var(--dps-ink) 24%,
+        var(--dps-warm)
+    );
+    --foundation-primary-action: var(--dps-ink-mark);
+    --foundation-primary-action-fg: var(--dps-warm);
+}
 
 /*
  * Platform: one working day. A page opens at night, and each section stands on
@@ -179,6 +245,9 @@ body:has(.dps-shell) {
     --dps-lamp: #ffb54a;
     --dps-ink: #221d3a;
     --dps-ink-mark: #84304f;
+
+    /* The accent in the heading of a page, which stands on the daylight. */
+    --heading-accent: var(--dps-ink-mark);
     --dps-ink-soft: color-mix(in srgb, var(--dps-ink) 86%, transparent);
 
     /* The main button on dark, and on light. */
@@ -618,7 +687,7 @@ body:has(.dps-shell)
     container: dps-section / inline-size;
     margin-inline: auto;
     max-width: var(--dps-width);
-    padding: calc(clamp(3.75rem, 8vw, 7rem) * var(--dps-space))
+    padding: calc(clamp(2.75rem, 5.5vw, 4.5rem) * var(--dps-space))
         var(--dps-gutter);
 }
 
@@ -1830,7 +1899,11 @@ body:has(.dps-shell)
 }
 
 body:has(.dps-shell) .capell-standard-page-content > h1 {
-    font-size: calc(clamp(2.5rem, 5vw, 4.25rem) * var(--dps-heading-scale));
+    /* Never larger than its own column has room for, so a long word keeps in one piece. */
+    font-size: min(
+        calc(clamp(2.5rem, 5vw, 4.25rem) * var(--dps-heading-scale)),
+        11cqi
+    );
     line-height: 1.04;
     margin-block: 0 1.25rem;
 }
@@ -1879,6 +1952,38 @@ body:has(.dps-shell)
     inline-size: min(48rem, 100vw - var(--dps-gutter) * 2, 100cqi);
     margin: 0 0 clamp(1.75rem, 3vw, 2.75rem);
     max-inline-size: none;
+}
+
+/* With room for both, the picture stands beside the words. Above them it left the other half of the page empty. */
+@container capell-page (min-width: 44rem) {
+    body:has(.dps-shell)
+        .capell-page-content
+        .capell-standard-page-content:has(> img.object-cover:first-child) {
+        display: flow-root;
+        max-width: none;
+    }
+
+    body:has(.dps-shell)
+        .capell-standard-page-content:has(> img.object-cover:first-child)
+        > :not(img:first-child) {
+        max-inline-size: 39rem;
+    }
+
+    body:has(.dps-shell)
+        .capell-standard-page-content
+        > img.object-cover:first-child {
+        float: inline-end;
+        inline-size: max(40%, 100% - 43rem);
+        margin: 0 0 1.5rem;
+        margin-inline-start: 2.5rem;
+    }
+
+    body:has(.dps-shell)
+        .capell-standard-page-content
+        > img.object-cover:first-child
+        + * {
+        margin-block-start: 0;
+    }
 }
 
 /* ------------------------------------------------------------------ header */

@@ -18,7 +18,10 @@
         class="{{ $embedded ? 'dps-navbar-navigation' : 'dps-navbar' }}"
         aria-label="{{ __('capell-theme-platform::sections.navigation.aria_label') }}"
     >
-        <div class="dps-navbar-inner">
+        <div
+            class="dps-navbar-inner"
+            data-header-row
+        >
             @if ($brand !== '')
                 <a
                     class="dps-navbar-brand"
@@ -56,6 +59,7 @@
                     @if ($hasButton)
                         <a
                             class="dps-button"
+                            data-header-part="copied"
                             href="{{ $button[1] }}"
                         >
                             {{ $button[0] }}
@@ -73,4 +77,6 @@
             !!}
         </div>
     </nav>
+
+    @include('capell-theme-foundation::theme.partials.header-fit')
 @endif

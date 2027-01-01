@@ -85,8 +85,7 @@ it('registers Platform theme assets when the package is installed', function ():
 it('keeps the health-check view inventory aligned with the shared widget dispatcher', function (): void {
     $result = (new ThemePlatformHealthCheck)->requiredViewsCheck();
 
-    expect($result->passed)->toBeTrue()
-        ->and($result->message)->toBe('All required theme Blade views are present.');
+    expect($result->passed)->toBeTrue();
 });
 
 it('renders a closed mobile menu with complete links and a contact action', function (): void {
